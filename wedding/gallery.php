@@ -42,6 +42,22 @@ if (is_file($captionsFile)) {
 
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
+// Width/height of a photo as it will be displayed (accounts for phone
+// photos stored sideways with an EXIF rotation flag). Lets the layout
+// reserve the right space before the image downloads.
+function photoSize($path) {
+    $info = @getimagesize($path);
+    if (!$info) return null;
+    [$w, $h] = $info;
+    if (function_exists('exif_read_data') && preg_match('/\.jpe?g$/i', $path)) {
+        $exif = @exif_read_data($path);
+        if (!empty($exif['Orientation']) && $exif['Orientation'] >= 5) {
+            [$w, $h] = [$h, $w];
+        }
+    }
+    return [$w, $h];
+}
+
 include($_SERVER['DOCUMENT_ROOT'] . "/wedding/includes/header.php");
 ?>
 
@@ -62,10 +78,12 @@ include($_SERVER['DOCUMENT_ROOT'] . "/wedding/includes/header.php");
                 $en  = is_array($cap) ? ($cap['en'] ?? '') : '';
                 $es  = is_array($cap) ? ($cap['es'] ?? $en) : '';
                 $alt = $en !== '' ? $en : "Zachary & Alina";
+                $size = photoSize($galleryDir . "/" . $file);
+                $dims = $size ? ' width="' . $size[0] . '" height="' . $size[1] . '"' : '';
             ?>
                 <figure class="photo">
                     <a class="photo-open" href="<?php echo $src; ?>" aria-label="View larger">
-                        <img src="<?php echo $src; ?>" alt="<?php echo e($alt); ?>" loading="lazy">
+                        <img src="<?php echo $src; ?>" alt="<?php echo e($alt); ?>"<?php echo $dims; ?> loading="lazy">
                     </a>
                     <?php if ($en !== ''): ?>
                         <figcaption data-en="<?php echo e($en); ?>" data-es="<?php echo e($es); ?>"><?php echo e($en); ?></figcaption>
@@ -135,6 +153,72 @@ include($_SERVER['DOCUMENT_ROOT'] . "/wedding/includes/header.php");
         var dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
         startX = null;
+    });
+})();
+</script>
+
+<script>
+/*
+ * Masonry layout: builds N columns and drops each photo (in filename order)
+ * into whichever column is currently shortest, so every column gets used
+ * and photos read roughly left-to-right. Without JS, the CSS column
+ * layout is used instead.
+ */
+(function () {
+    var gallery = document.querySelector('.photo-gallery');
+    if (!gallery) return;
+
+    var items = Array.prototype.slice.call(gallery.querySelectorAll('.photo'));
+    var MIN_COL = 220;           // keep in sync with column-width in the CSS
+    var currentCols = 0;
+
+    function gap() {
+        return parseFloat(getComputedStyle(gallery).getPropertyValue('--photo-gap')) || 18;
+    }
+
+    function columnCount() {
+        if (window.matchMedia('(max-width: 600px)').matches) return 2;
+        var g = gap();
+        return Math.max(2, Math.min(4, Math.floor((gallery.clientWidth + g) / (MIN_COL + g))));
+    }
+
+    function layout(force) {
+        var n = columnCount();
+        if (n === currentCols && !force) return;
+        currentCols = n;
+
+        gallery.classList.add('is-masonry');
+        gallery.innerHTML = '';
+        var cols = [];
+        for (var i = 0; i < n; i++) {
+            var col = document.createElement('div');
+            col.className = 'photo-col';
+            gallery.appendChild(col);
+            cols.push(col);
+        }
+        items.forEach(function (item) {
+            var shortest = cols[0];
+            for (var j = 1; j < cols.length; j++) {
+                if (cols[j].offsetHeight < shortest.offsetHeight) shortest = cols[j];
+            }
+            shortest.appendChild(item);
+        });
+    }
+
+    layout(true);
+
+    // Re-balance once if any photo lacked size info and changed height on load
+    items.forEach(function (item) {
+        var img = item.querySelector('img');
+        if (img && !img.getAttribute('width') && !img.complete) {
+            img.addEventListener('load', function () { layout(true); }, { once: true });
+        }
+    });
+
+    var timer;
+    window.addEventListener('resize', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { layout(false); }, 150);
     });
 })();
 </script>

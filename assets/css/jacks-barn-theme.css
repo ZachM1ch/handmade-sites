@@ -89,7 +89,7 @@ header.site-header {
 }
 
 .header-inner {
-    max-width: none;          /* use the full window width so the nav fits on one row */
+    max-width: 1440px;        /* wide enough for the full nav on one row, centered on big screens */
     margin: 0 auto;
     padding: 8px var(--gutter);
     display: flex;
@@ -111,8 +111,9 @@ header.site-header {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;        /* keep every link (and the language button) on one row */
+    flex: 1 1 auto;
+    justify-content: center;  /* center the links in the space beside the names */
     gap: 2px;
-    margin-left: auto;
 }
 
 .navbar a {
@@ -534,11 +535,29 @@ textarea { resize: vertical; }
 /* Masonry ("Pinterest") layout: photos keep their natural shape and
    flow into columns, filling whatever space is free. */
 .photo-gallery {
+    --photo-gap: 18px;
     column-width: 220px;
     column-count: 4;
-    column-gap: 18px;
+    column-gap: var(--photo-gap);
     margin-top: 24px;
 }
+
+/* JS masonry mode (gallery.php): photos are placed into the shortest
+   column, so all columns are always used. */
+.photo-gallery.is-masonry {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--photo-gap);
+    columns: auto;
+}
+.photo-col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--photo-gap);
+}
+.photo-gallery.is-masonry .photo { margin: 0; }
 
 /* Each photo + caption is one framed unit */
 .photo {
@@ -570,6 +589,7 @@ textarea { resize: vertical; }
     display: block;
     width: 100%;
     height: auto;
+    background: var(--parchment);   /* placeholder while large photos load */
     transition: transform .35s ease;
 }
 .photo:hover .photo-open img,
@@ -638,7 +658,7 @@ textarea { resize: vertical; }
 .photo-lightbox .lb-next  { right: 4px; top: 50%; transform: translateY(-50%); }
 
 @media (max-width: 600px) {
-    .photo-gallery { column-count: 2; column-width: auto; column-gap: 10px; }
+    .photo-gallery { --photo-gap: 10px; column-count: 2; column-width: auto; }
     .photo { margin-bottom: 10px; border-radius: 8px; }
     .photo figcaption { padding: 8px 8px 10px; font-size: .85rem; }
     .photo-lightbox img { max-width: 96vw; }
