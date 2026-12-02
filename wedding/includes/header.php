@@ -30,6 +30,7 @@ function weddingNavLink($file, $en, $es, $currentPage) {
             weddingNavLink('activities.php',     'Activities',     'Actividades',  $currentPage);
             weddingNavLink('accommodations.php', 'Accommodations', 'Alojamiento',  $currentPage);
             weddingNavLink('wedding-party.php',  'Wedding Party',  'Cortejo',      $currentPage);
+            weddingNavLink('gallery.php',        'Gallery',        'Galería',      $currentPage);
             weddingNavLink('directions.php',     'Directions',     'Direcciones',  $currentPage);
             weddingNavLink('rsvp.php',           'RSVP',           'RSVP',         $currentPage);
             weddingNavLink('registry.php',       'Registry',       'Registro',     $currentPage);
