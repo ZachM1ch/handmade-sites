@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-07"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #7</h3>
-<h1>She Would Always Call Him "T"</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #7</a></p>
+    <h1>She Would Always Call Him "T"</h1>
+</header>
+<div class="card story">
 <pre>	School was cancelled, again.  It had been snowing for nine days straight.  The temperature never got warmer, but there would always be a thick sheet of ice under the freshly laid snow along the roads.  “Too dangerous for students to travel on”, the principal said.  It wasn’t just us, it was also all the nearby schools in the county from what I heard.  I’d bet all of New Jersey and New York and Pennsylvania had school closings.  Mom and Dad said we’d probably not get a spring break anymore… and that if this kept going on that we’d get days added onto the end of the school year.  I was pretty upset thinking about that to be honest.  I didn’t do anything to cause this… I wasn’t skipping school… I was a good student.  I did my homework, I got good grades.  Unlike my little… brother, Thomas.  He was infuriating, especially during the snow days.  We were supposed to go out and have fun and enjoy ourselves and just… love… the snow.  I know I did.  Yet, he was bumbling around like he didn’t know how to feel about the darn stuff.  <i>I, for one,</i> was obsessed with snow.  Mom and Dad hated it.  It made going to work basically impossible so they stayed home most of the time unless the roads had been cleared early.  On those occasions they let us stay home alone together as long as I looked after… Thomas.  What did they take him for?  He wasn’t a baby anymore!  He’s been growing up!  He didn’t need a babysitter, but even if that were the case, I certainly did not want to be one.  
 
 	God, Thomas just… couldn’t get it through his head that snow is <i>good</i>.  It’s <i>pretty</i>.  It’s <i>fun</i>.  But when I went outside to go <i>enjoy it</i>, dad would send him off with me.  I couldn’t just enjoy it.  It would make me roll my eyes every time.  I’d go off and do my own thing only to get hollered at from an unhappy parent tapping their foot on the deck.  Each time, I’d groan and trudge over to… him across the pale abyss.  And so I would TRY to engage, but every time it was met with inefficiency.  We started trying to build an igloo, but I was faster and would get worn out because I was doing all the work.  It was frustrating.  It wasn’t <i>fun</i>.  We would have a snowball fight, but the moment I hit… him in the face, nothing but tears as far as the eye could see.  Somebody would think the kid sprung a leak.  If I got hit in the face with a ball of sweet powdery snow, I’d be happy about it.  I LOVED the stuff.  Winter was my favorite time of year.  Snow was my favorite.  The way the light blinded you during the daytime from the sun reflecting off of its fresh untarnished surface, the way it crunched when it was finally underfoot, the way it felt on my tongue when I ate a mouth full of it.  I would have snow year round if I could help it.
@@ -58,9 +60,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="06.php">← Previous Story</a>
-	<a href="08.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="06.php">← Previous Story</a>
+	<a class="next" href="08.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

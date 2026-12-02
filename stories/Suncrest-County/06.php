@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-06"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #6</h3>
-<h1>Pablo's Picnic</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #6</a></p>
+    <h1>Pablo's Picnic</h1>
+</header>
+<div class="card story">
 <pre><i style="font-family: Courier New;">The Sun is not closer.  There, now I’ve said it.</i>
 
 	It was an election year last year.  Pablo sat quietly, his eyes closed with his fingers pinching his scrunched up face, forcing more wrinkles to develop along the sides of his eyes, while pressing his body as deep into the wooden park bench he could.  He had little desire to stand up and leave Yellow Tree Park on his day off, opting to spend some time enjoying the last of the kind summer breeze before its comfort gave way to harsh autumn winds.  However, he increasingly wanted to be away from the conversation he overheard loudly just a few feet away near an old chess board carved into a stone table.  He tried gathering his thoughts over the raising volume of the conversation, debating whether or not he should bike across town to Red Face Park and spend his day there instead.  The tension in his expression eased somewhat as he considered the prospect.  <i>I could grab a sub at the place down the street along my way and have a little picnic under a tree,</i> he thought to himself, still debating his next course of action even though he knew he had already planted the much greater seed of an idea in his mind that would no doubt grow large enough that he’d soon beg his body to fall in line and carry out the bloom.  He lowered his hand from his un-scrunched face and opened his eyes again to survey the area once more just to be sure.  The sudden exposure to light from having his eyes clamped shut for so long was as if he had stared directly into the Sun momentarily.  By the time his eyes adjusted, he became acutely aware of the presence of the conversation once more.  A third person had entered the equation, walking over to the two loud individuals.  The moment she stuck a picket sign into the hardening soil, Pablo abandoned Yellow Tree Park.
@@ -70,9 +72,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="05.php">← Previous Story</a>
-	<a href="07.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="05.php">← Previous Story</a>
+	<a class="next" href="07.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

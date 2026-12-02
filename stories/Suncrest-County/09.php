@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-09"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #9</h3>
-<h1>Recovered Item 9C</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #9</a></p>
+    <h1>Recovered Item 9C</h1>
+</header>
+<div class="card story">
 
 <pre>	Recovered Item 9S: A 5 page document titled “A Comprehensive Timeline of Particularly Poignant Points in New Jersey History” written by Kathy S. Carter [likely a pseudonym given surviving county records].
 
@@ -31,9 +33,10 @@
 
 </div>
 
-<nav>
-    <a href="08.php">← Previous Story</a>
-	<!--<a href="10.php">Next Story →</a>-->
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="08.php">← Previous Story</a>
+	<!--<a class="next" href="10.php">Next Story →</a>-->
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

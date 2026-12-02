@@ -1,3 +1,13 @@
+<?php
+$currentPage = basename(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+if ($currentPage === '' || $currentPage === 'wedding') $currentPage = 'index.php';
+
+function weddingNavLink($file, $en, $es, $currentPage) {
+    $href = ($file === 'index.php') ? '/wedding/' : '/wedding/' . $file;
+    $current = ($file === $currentPage) ? ' aria-current="page"' : '';
+    echo '<a href="' . $href . '"' . $current . ' data-en="' . $en . '" data-es="' . $es . '">' . $en . "</a>\n";
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,24 +15,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($pageTitle) ? $pageTitle . " | Zachary & Alina's Wedding" : "Zachary & Alina's Wedding"; ?></title>
     <link rel="stylesheet" href="/assets/css/jacks-barn-theme.css">
+    <script src="/assets/js/nav.js" defer></script>
 </head>
 <body>
 
-<header>
-    <nav class="navbar">
-        <a href="/wedding/" data-en="Home" data-es="Inicio">Home</a>
-        <a href="/wedding/timeline.php" data-en="Timeline" data-es="Cronograma">Timeline</a>
-        <a href="/wedding/activities.php" data-en="Activities" data-es="Actividades">Activities</a>
-        <a href="/wedding/accommodations.php" data-en="Accommodations" data-es="Alojamiento">Accommodations</a>
-        <a href="/wedding/wedding-party.php" data-en="Wedding Party" data-es="Cortejo">Wedding Party</a>
-        <a href="/wedding/directions.php" data-en="Directions" data-es="Direcciones">Directions</a>
-        <a href="/wedding/rsvp.php" data-en="RSVP" data-es="RSVP">RSVP</a>
-        <a href="/wedding/registry.php" data-en="Registry" data-es="Registro">Registry</a>
-        <a href="/wedding/songs.php" data-en="Song Requests" data-es="Canciones">Song Requests</a>
-        <button id="lang-toggle" onclick="toggleLang()" style="margin-left:auto; padding:5px 14px; font-weight:bold; cursor:pointer; border:2px solid #FAF7F2; background:transparent; color:#FAF7F2; border-radius:4px;"
-                onmouseover="this.style.color='darkgoldenrod'; this.style.borderColor='darkgoldenrod'"
-                onmouseout="this.style.color='#FAF7F2'; this.style.borderColor='#FAF7F2'">ESPAÑOL</button>
-    </nav>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/wedding/" data-en="Zachary &amp; Alina" data-es="Zachary y Alina">Zachary &amp; Alina</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wedding-nav" aria-label="Menu">&#9776;</button>
+        <nav class="navbar" id="wedding-nav">
+            <?php
+            weddingNavLink('index.php',          'Home',           'Inicio',       $currentPage);
+            weddingNavLink('timeline.php',       'Timeline',       'Cronograma',   $currentPage);
+            weddingNavLink('activities.php',     'Activities',     'Actividades',  $currentPage);
+            weddingNavLink('accommodations.php', 'Accommodations', 'Alojamiento',  $currentPage);
+            weddingNavLink('wedding-party.php',  'Wedding Party',  'Cortejo',      $currentPage);
+            weddingNavLink('directions.php',     'Directions',     'Direcciones',  $currentPage);
+            weddingNavLink('rsvp.php',           'RSVP',           'RSVP',         $currentPage);
+            weddingNavLink('registry.php',       'Registry',       'Registro',     $currentPage);
+            weddingNavLink('songs.php',          'Song Requests',  'Canciones',    $currentPage);
+            ?>
+            <button id="lang-toggle" class="lang-toggle" type="button" onclick="toggleLang()">ESPAÑOL</button>
+        </nav>
+    </div>
 </header>
 
 <main>

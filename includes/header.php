@@ -1,25 +1,50 @@
+<?php
+$siteName = $siteName ?? "My Website";
+
+// Highlight the nav link for the current top-level section
+$currentSection = explode('/', trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[0];
+if ($currentSection === '' || $currentSection === 'index.php') $currentSection = 'home';
+
+function navLink($href, $label, $section, $currentSection) {
+    $current = ($section === $currentSection) ? ' aria-current="page"' : '';
+    echo '<a href="' . $href . '"' . $current . '>' . $label . '</a>';
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $pageTitle ?? "My Website"; ?></title>
-    <link rel="stylesheet" href="/assets/css/coastal-dawn-theme.css">
+    <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . " | " . $siteName : $siteName; ?></title>
+    <link rel="stylesheet" href="/assets/css/site-base.css">
+    <link rel="stylesheet" id="themeStylesheet" href="/assets/css/coastal-dawn-theme.css">
+    <script>
+        // Apply the saved theme before first paint to avoid a flash of the default theme
+        try {
+            var savedTheme = localStorage.getItem('siteTheme');
+            if (savedTheme && /^[a-z0-9-]+\.css$/.test(savedTheme)) {
+                document.getElementById('themeStylesheet').href = '/assets/css/' + savedTheme;
+            }
+        } catch (e) {}
+    </script>
+    <script src="/assets/js/theme-toggle.js" defer></script>
+    <script src="/assets/js/nav.js" defer></script>
 </head>
 <body>
-<header>
-    <nav class="navbar">
-        <a href="/index.php">Home</a>
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/gallery/">Gallery</a>
-        <a href="/stories/">Stories</a>
-		<a href="/wedding/">Wedding</a>
-		
-		<!-- Theme toggle button -->
-		<button id="themeToggleBtn" class="btn">Switch Theme</button>
-
-		<!-- Load script -->
-		<script src="/assets/js/theme-toggle.js"></script>
-    </nav>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/"><?php echo $siteName; ?></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">&#9776;</button>
+        <nav class="navbar" id="site-nav">
+            <?php
+            navLink('/', 'Home', 'home', $currentSection);
+            navLink('/portfolio/', 'Portfolio', 'portfolio', $currentSection);
+            navLink('/gallery/', 'Gallery', 'gallery', $currentSection);
+            navLink('/stories/', 'Stories', 'stories', $currentSection);
+            navLink('/wedding/', 'Wedding', 'wedding', $currentSection);
+            ?>
+            <button id="themeToggleBtn" class="theme-btn" type="button" title="Switch theme">Switch Theme</button>
+        </nav>
+    </div>
 </header>
 <main>

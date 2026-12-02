@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-08"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #8</h3>
-<h1>It's 10 PM</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #8</a></p>
+    <h1>It's 10 PM</h1>
+</header>
+<div class="card story">
 <pre>	The internal cathode ray tube of the television hummed behind the crunchy old speakers that blared the sounds of a rerun of a sitcom that no one in the house particularly cared about.  The canned laughter was not accompanied by a joyous audience, but instead was barely audible to a single mother vacuuming her kitchen the next room over.  The baby blue bag slowly inflated with its gradual accumulation of dust and detritus in the corners and edges of alleyways between worn appliances.  She hummed to herself softly a tune she had heard on the wireless that morning while she carefully cut the crust off of her children’s sandwiches before they woke up for school.  The sun had been down quite a while already, but she had gotten lost in housework and missed watching the sunset entirely.  The kids were out with friends so she took the opportunity to make the most of the peace, only allowing the sounds of the crickets chirping from outside the cracked windows to comment on the quality of her cleaning.  As she maneuvered the base of the vacuum around the dining table, she felt the cord catch underneath the leg of a chair.  Initially thinking it was just minor resistance, she pushed onward only for the plug to pop out of the outlet and smack against the linoleum.
 
 	<i>“It’s 10 PM.  Do you know where your children are?”</i> 
@@ -48,9 +50,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="07.php">← Previous Story</a>
-	<a href="09.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="07.php">← Previous Story</a>
+	<a class="next" href="09.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

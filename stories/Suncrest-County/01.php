@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-01"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #1</h3>
-<h1>The New Professor in Suncrest County</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #1</a></p>
+    <h1>The New Professor in Suncrest County</h1>
+</header>
+<div class="card story">
 <pre>	There wasn’t a cloud in the sky the day I moved in.  I had heard the weather in Suncrest County could be temperamental, but I like to think it had been welcoming me in.  I carried boxes upon boxes in that late summer sun through the door of my new home.  It took hours, but all the work made it go by shockingly fast.  By the time I was finished, the movers had arrived to take their truck back.  I made sure to do a once over before letting them go and stood in front of my new home feeling proud, if not a little nervous.  I had never owned a home before.  It was always apartments in cities, never a house in the suburbs halfway across the country.  <i>I’ve got to get mom and dad out here when I can just to see how nice this place looks.</i>  I spent much of the first day unpacking and figuring out where work was.  That being a college campus a few towns over, at which I was to be a professor.  The drive wasn’t exactly short, but it would give me time to take in the scenery of the surrounding area: small towns with long strips of forest between.  
 
 	I had been flattening the boxes I was done with and putting them in the corner by the door just to get them out of the way.  Before it got dark, I tried tying them up, but the freshly waxed oak floors really made it quite the chore, sliding around and such.  Fortunately, I managed to do that before the sun went down and continued to sort through boxes and place them in piles to head to their proper rooms.  At first, all was well until I noticed a particular box was missing.  I know I packed it.  It had a big yellow flower on the side so I knew which it was.  I definitely didn’t unpack it already.  I took a quick stroll around the house to see if it had been misplaced in any of the rooms, but that was just not so.  Confused, I called up the moving company to see if they could check the truck I used.  They told me the truck was empty, which made sense since I certainly left it that way.  I decided not to stress too much about it and figured it was probably under some other boxes I hadn’t gotten to yet along the wall and called it a night.
@@ -85,8 +87,9 @@
 </pre>
 </div>
 
-<nav>
-    <a href="02.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="next" href="02.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

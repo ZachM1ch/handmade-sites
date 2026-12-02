@@ -7,43 +7,43 @@
         Here is the schedule for our wedding day. All times are approximate and subject to change.
     </p>
 
-    <table style="width:100%; border-collapse:collapse;">
-        <tr>
-            <td style="padding:10px 20px 10px 0; font-weight:bold; white-space:nowrap;">4:00 PM</td>
-            <td style="padding:10px 0;">
-                <strong data-en="Doors Open" data-es="Apertura de Puertas">Doors Open</strong><br>
+    <ol class="timeline">
+        <li>
+            <span class="time">4:00 PM</span>
+            <div>
+                <strong data-en="Doors Open" data-es="Apertura de Puertas">Doors Open</strong>
                 <span data-en="Guests are welcomed and seated." data-es="Los invitados son bienvenidos y acomodados.">Guests are welcomed and seated.</span>
-            </td>
-        </tr>
-        <tr>
-            <td style="padding:10px 20px 10px 0; font-weight:bold; white-space:nowrap;">4:30 PM</td>
-            <td style="padding:10px 0;">
-                <strong data-en="Ceremony" data-es="Ceremonia">Ceremony</strong><br>
+            </div>
+        </li>
+        <li>
+            <span class="time">4:30 PM</span>
+            <div>
+                <strong data-en="Ceremony" data-es="Ceremonia">Ceremony</strong>
                 <span data-en="The wedding ceremony begins." data-es="Comienza la ceremonia de bodas.">The wedding ceremony begins.</span>
-            </td>
-        </tr>
-        <tr>
-            <td style="padding:10px 20px 10px 0; font-weight:bold; white-space:nowrap;">5:00 PM</td>
-            <td style="padding:10px 0;">
-                <strong data-en="Cocktail Hour" data-es="Hora del Cóctel">Cocktail Hour</strong><br>
+            </div>
+        </li>
+        <li>
+            <span class="time">5:00 PM</span>
+            <div>
+                <strong data-en="Cocktail Hour" data-es="Hora del Cóctel">Cocktail Hour</strong>
                 <span data-en="Enjoy drinks and light appetizers while photos are taken." data-es="Disfruten bebidas y aperitivos mientras se toman las fotos.">Enjoy drinks and light appetizers while photos are taken.</span>
-            </td>
-        </tr>
-        <tr>
-            <td style="padding:10px 20px 10px 0; font-weight:bold; white-space:nowrap;">6:00 PM</td>
-            <td style="padding:10px 0;">
-                <strong data-en="Reception Begins" data-es="Inicio de la Recepción">Reception Begins</strong><br>
+            </div>
+        </li>
+        <li>
+            <span class="time">6:00 PM</span>
+            <div>
+                <strong data-en="Reception Begins" data-es="Inicio de la Recepción">Reception Begins</strong>
                 <span data-en="Dinner, toasts, and dancing." data-es="Cena, brindis y baile.">Dinner, toasts, and dancing.</span>
-            </td>
-        </tr>
-        <tr>
-            <td style="padding:10px 20px 10px 0; font-weight:bold; white-space:nowrap;">9:00 PM</td>
-            <td style="padding:10px 0;">
-                <strong data-en="Last Dance" data-es="Último Baile">Last Dance</strong><br>
+            </div>
+        </li>
+        <li>
+            <span class="time">9:00 PM</span>
+            <div>
+                <strong data-en="Last Dance" data-es="Último Baile">Last Dance</strong>
                 <span data-en="The celebration wraps up. Safe travels home!" data-es="La celebración llega a su fin. ¡Buen viaje a casa!">The celebration wraps up. Safe travels home!</span>
-            </td>
-        </tr>
-    </table>
+            </div>
+        </li>
+    </ol>
 </section>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/wedding/includes/footer.php"); ?>
