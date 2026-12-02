@@ -64,9 +64,9 @@ include($_SERVER['DOCUMENT_ROOT'] . "/wedding/includes/header.php");
                 $alt = $en !== '' ? $en : "Zachary & Alina";
             ?>
                 <figure class="photo">
-                    <button type="button" class="photo-open" aria-label="View larger">
+                    <a class="photo-open" href="<?php echo $src; ?>" aria-label="View larger">
                         <img src="<?php echo $src; ?>" alt="<?php echo e($alt); ?>" loading="lazy">
-                    </button>
+                    </a>
                     <?php if ($en !== ''): ?>
                         <figcaption data-en="<?php echo e($en); ?>" data-es="<?php echo e($es); ?>"><?php echo e($en); ?></figcaption>
                     <?php endif; ?>
@@ -107,7 +107,8 @@ include($_SERVER['DOCUMENT_ROOT'] . "/wedding/includes/header.php");
     }
 
     photos.forEach(function (p, i) {
-        p.querySelector('.photo-open').addEventListener('click', function () {
+        p.querySelector('.photo-open').addEventListener('click', function (e) {
+            e.preventDefault();   // without JS the link simply opens the full image
             show(i);
             box.showModal();
         });

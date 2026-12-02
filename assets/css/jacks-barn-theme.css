@@ -89,7 +89,7 @@ header.site-header {
 }
 
 .header-inner {
-    max-width: 1320px;
+    max-width: none;          /* use the full window width so the nav fits on one row */
     margin: 0 auto;
     padding: 8px var(--gutter);
     display: flex;
@@ -103,13 +103,14 @@ header.site-header {
     color: var(--cream);
     text-decoration: none;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 .brand:hover { color: var(--gold-soft); }
 
 .navbar {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;        /* keep every link (and the language button) on one row */
     gap: 2px;
     margin-left: auto;
 }
@@ -121,6 +122,7 @@ header.site-header {
     font-size: .95rem;
     padding: 6px 8px;
     border-radius: 6px;
+    white-space: nowrap;
     transition: color .2s, background-color .2s;
 }
 .navbar a:hover { color: var(--gold-soft); background: rgba(255, 255, 255, .08); }
@@ -141,6 +143,8 @@ header.site-header {
     background: transparent;
     border: 2px solid var(--cream);
     border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: color .2s, border-color .2s;
 }
@@ -160,8 +164,16 @@ header.site-header {
     cursor: pointer;
 }
 
-/* Collapse into a menu on tablets & phones (10 links won't fit) */
-@media (max-width: 1220px) {
+/* Slightly tighter nav on mid-size desktops so everything stays on one row */
+@media (min-width: 1301px) and (max-width: 1440px) {
+    .header-inner { gap: 8px; }
+    .navbar a { padding: 6px 6px; font-size: .9rem; }
+    .lang-toggle { margin-left: 4px; padding: 5px 12px; }
+}
+
+/* Collapse into a menu on tablets & phones (10 links won't fit).
+   Leaves room for the page scrollbar and wider fonts on other systems. */
+@media (max-width: 1300px) {
     .header-inner { flex-wrap: wrap; }
     .nav-toggle { display: block; }
     .navbar {
@@ -519,44 +531,61 @@ textarea { resize: vertical; }
 }
 
 /* === Photo gallery (wedding/gallery.php) === */
+/* Masonry ("Pinterest") layout: photos keep their natural shape and
+   flow into columns, filling whatever space is free. */
 .photo-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 18px;
+    column-width: 220px;
+    column-count: 4;
+    column-gap: 18px;
     margin-top: 24px;
 }
-.photo { margin: 0; display: flex; flex-direction: column; }
 
-.photo-open {
-    display: block;
+/* Each photo + caption is one framed unit */
+.photo {
+    display: inline-block;     /* keeps a card from splitting across columns */
     width: 100%;
-    padding: 0;
+    margin: 0 0 18px;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
     background: #fff;
     border: 1px solid var(--border);
     border-bottom: 4px solid var(--gold);
     border-radius: var(--radius);
+    overflow: hidden;          /* clip the photo to the rounded frame */
+    isolation: isolate;        /* makes the clipping reliable in mobile Safari */
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s;
+}
+.photo:hover,
+.photo:focus-within {
+    box-shadow: 0 4px 8px rgba(42, 33, 24, .10), 0 12px 28px rgba(42, 33, 24, .16);
+}
+
+.photo-open {
+    display: block;
     overflow: hidden;
     cursor: zoom-in;
-    box-shadow: var(--shadow);
-    transition: transform .2s, box-shadow .2s;
-}
-.photo-open:hover,
-.photo-open:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(42, 33, 24, .10), 0 12px 28px rgba(42, 33, 24, .16);
 }
 .photo-open img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: auto;
+    transition: transform .35s ease;
 }
+.photo:hover .photo-open img,
+.photo-open:focus-visible img {
+    transform: scale(1.04);
+}
+.photo-open:focus-visible { outline-offset: -3px; }
+
 .photo figcaption {
-    margin-top: 8px;
+    padding: 10px 14px 12px;
     text-align: center;
     font-family: var(--font-serif);
     font-style: italic;
+    line-height: 1.4;
     color: var(--jewel-amethyst);
+    border-top: 1px solid var(--border);
 }
 .card .photo-empty {
     text-align: center;
@@ -609,8 +638,9 @@ textarea { resize: vertical; }
 .photo-lightbox .lb-next  { right: 4px; top: 50%; transform: translateY(-50%); }
 
 @media (max-width: 600px) {
-    .photo-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .photo figcaption { font-size: .85rem; }
+    .photo-gallery { column-count: 2; column-width: auto; column-gap: 10px; }
+    .photo { margin-bottom: 10px; border-radius: 8px; }
+    .photo figcaption { padding: 8px 8px 10px; font-size: .85rem; }
     .photo-lightbox img { max-width: 96vw; }
     .photo-lightbox .lb-prev,
     .photo-lightbox .lb-next { top: auto; bottom: 12px; transform: none; }
