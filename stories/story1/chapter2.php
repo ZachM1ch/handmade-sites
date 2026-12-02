@@ -3,8 +3,8 @@
 <h1>Chapter 2</h1>
 <p>More story text...</p>
 
-<nav>
-    <a href="chapter1.php">← Previous Chapter</a>
+<nav class="story-nav">
+    <a class="prev" href="chapter1.php">← Previous Chapter</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

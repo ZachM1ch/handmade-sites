@@ -1,17 +1,24 @@
 <?php $pageTitle = "Bread Boy"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h1>Bread Boy</h1>
-<p>Bread Boy started as the final project for a game development course at the County College of Morris in 2021.  Since its publication <br>
-on the popular independent game development platform, itch.io, it has been updated and tweaked following the feedback of the <br>
-small community that has played it, thus creating the current iteration of it that can be seen today.<br>
-<br>Languages and Tools Used: Unity and C#</p>
+<header class="page-hero" style="--hero-img: url('/assets/images/projects/bb_back.png')">
+    <h1>Bread Boy</h1>
+</header>
 
-<a href="https://liminal-bridges.itch.io/bread-boy" target="_blank">
-	<button id="getItBtn" class="btn">Get It Here Now!</button>
-</a>
+<article class="card prose">
+    <p>Bread Boy started as the final project for a game development course at the County College of Morris in 2021. Since its publication
+    on the popular independent game development platform, itch.io, it has been updated and tweaked following the feedback of the
+    small community that has played it, thus creating the current iteration of it that can be seen today.</p>
 
-<a href="https://github.com/ZachM1ch/bread-boy" target="_blank">
-	<button id="githubBtn" class="btn">View on GitHub</button>
-</a>
+    <p class="tags-label">Languages and Tools Used</p>
+    <ul class="tags">
+        <li>Unity</li>
+        <li>C#</li>
+    </ul>
+
+    <div class="btn-row">
+        <a class="btn" href="https://liminal-bridges.itch.io/bread-boy" target="_blank" rel="noopener">Get It Here Now!</a>
+        <a class="btn btn-outline" href="https://github.com/ZachM1ch/bread-boy" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+</article>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

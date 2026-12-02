@@ -1,21 +1,14 @@
-// List of available themes
+// Theme switcher for the main site.
+// The saved theme is applied early by an inline script in includes/header.php;
+// this file wires up the toggle button and keeps its label in sync.
+
 const themes = [
-    'coastal-dawn-theme.css',
-    'autumn-harbor-theme.css',
-    'rosewood-vintage-theme.css',
-	'steampunk-metal-theme.css'
+    { file: 'coastal-dawn-theme.css',      name: 'Coastal Dawn' },
+    { file: 'autumn-harbor-theme.css',     name: 'Autumn Harbor' },
+    { file: 'rosewood-vintage-theme.css',  name: 'Rosewood Vintage' },
+    { file: 'steampunk-metal-theme.css',   name: 'Steampunk Metal' }
 ];
 
-// Default theme index (0 = coastal dawn)
-let currentThemeIndex = 0;
-
-// Load saved theme from localStorage if it exists
-const savedTheme = localStorage.getItem('siteTheme');
-if (savedTheme && themes.includes(savedTheme)) {
-    currentThemeIndex = themes.indexOf(savedTheme);
-}
-
-// Create <link> for theme if it doesn't exist
 let themeLink = document.getElementById('themeStylesheet');
 if (!themeLink) {
     themeLink = document.createElement('link');
@@ -24,20 +17,27 @@ if (!themeLink) {
     document.head.appendChild(themeLink);
 }
 
-// Apply current theme
+let currentThemeIndex = 0;
+try {
+    const saved = localStorage.getItem('siteTheme');
+    const idx = themes.findIndex(t => t.file === saved);
+    if (idx >= 0) currentThemeIndex = idx;
+} catch (e) {}
+
+const themeBtn = document.getElementById('themeToggleBtn');
+
 function applyTheme(index) {
-    themeLink.href = `/assets/css/${themes[index]}`;
-    localStorage.setItem('siteTheme', themes[index]);
+    themeLink.href = `/assets/css/${themes[index].file}`;
+    try { localStorage.setItem('siteTheme', themes[index].file); } catch (e) {}
+    if (themeBtn) {
+        themeBtn.textContent = `Theme: ${themes[index].name}`;
+    }
 }
 
-// Toggle to next theme
 function toggleTheme() {
     currentThemeIndex = (currentThemeIndex + 1) % themes.length;
     applyTheme(currentThemeIndex);
 }
 
-// Apply saved/default theme on page load
 applyTheme(currentThemeIndex);
-
-// Optionally: hook this to a button with id="themeToggleBtn"
-document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+themeBtn?.addEventListener('click', toggleTheme);

@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-05"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #5</h3>
-<h1>Every Third Sunday in April</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #5</a></p>
+    <h1>Every Third Sunday in April</h1>
+</header>
+<div class="card story">
 <pre>	Every third Sunday in April, there is always a small envelope that falls through the mail slot in my door.  Usually one of the corners crinkle and squish from hitting the ground first, disfiguring the parcel in a different, yet predictable way each time.  The envelopes are always yellow.  There is no return address, nor is there a recipient address.  It doesn’t even have my name on it anywhere.  The only thing reminiscent of something that traveled through the United States Postal Service is the stamp in the top right corner.  It’s always torn in half vertically right down the center and I only ever receive one of the two halves.  It seems that whoever leaves these letters at my door keeps the scarred stamps because I’ll eventually receive the full stamp in the form of either half being sent year after year.  It is always the left half first… then the right half the following April.
 
 	The paper of the envelopes are old.  They have the particular scent of a kempt library or book store that’s been around for quite some time.  The fragrance of paperback books with yellowy-brown pages and slightly curled covers… some of the parchment creased ever so slightly in an irreparable way after repeated dog-earring to hold one’s place.  I haven’t been to a library in over a decade, but that smell has cemented itself in my mind among many other core memories of my youth.  I take great care to ensure the books in my home are held in pristine condition even whilst in the act of reading them.  They do not smell like these envelopes do.
@@ -134,9 +136,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="04.php">← Previous Story</a>
-	<a href="06.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="04.php">← Previous Story</a>
+	<a class="next" href="06.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

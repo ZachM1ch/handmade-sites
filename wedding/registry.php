@@ -7,9 +7,7 @@
         Your presence at our wedding is the greatest gift of all. If you would like to give a gift, we are collecting funds for our honeymoon:
     </p>
 
-    <p>
-        <img src="..\assets\images\wedding\venmo.png" alt="Zach's Venmo">
-    </p>
+    <img class="registry-qr" src="/assets/images/wedding/venmo.png" alt="Zach's Venmo QR code" width="455" height="455">
 </section>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/wedding/includes/footer.php"); ?>

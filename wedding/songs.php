@@ -35,11 +35,11 @@ include($_SERVER['DOCUMENT_ROOT']."/wedding/includes/header.php");
     </p>
 
     <?php if ($success): ?>
-        <p data-en="Thank you for your request!" data-es="¡Gracias por su petición!">
+        <p class="notice success" data-en="Thank you for your request!" data-es="¡Gracias por su petición!">
             Thank you for your request!
         </p>
     <?php elseif ($error): ?>
-        <p data-en="Something went wrong. Please try again."
+        <p class="notice error" data-en="Something went wrong. Please try again."
            data-es="Algo salió mal. Por favor inténtelo de nuevo.">
             Something went wrong. Please try again.
         </p>
@@ -48,24 +48,22 @@ include($_SERVER['DOCUMENT_ROOT']."/wedding/includes/header.php");
     <?php if (!$success): ?>
     <form method="POST" action="/wedding/songs.php">
 
-        <p>
-            <label data-en="Your Name (optional)" data-es="Su Nombre (opcional)">Your Name (optional)</label><br>
-            <input type="text" name="name" style="width:100%; padding:8px; box-sizing:border-box;">
-        </p>
+        <div class="form-field">
+            <label for="song-name" data-en="Your Name (optional)" data-es="Su Nombre (opcional)">Your Name (optional)</label>
+            <input type="text" id="song-name" name="name" autocomplete="name">
+        </div>
 
-        <p>
-            <label data-en="Song Title *" data-es="Título de la Canción *">Song Title *</label><br>
-            <input type="text" name="song_title" required style="width:100%; padding:8px; box-sizing:border-box;">
-        </p>
+        <div class="form-field">
+            <label for="song-title" data-en="Song Title <span class='req'>*</span>" data-es="Título de la Canción <span class='req'>*</span>">Song Title <span class='req'>*</span></label>
+            <input type="text" id="song-title" name="song_title" required>
+        </div>
 
-        <p>
-            <label data-en="Artist" data-es="Artista">Artist</label><br>
-            <input type="text" name="artist" style="width:100%; padding:8px; box-sizing:border-box;">
-        </p>
+        <div class="form-field">
+            <label for="song-artist" data-en="Artist" data-es="Artista">Artist</label>
+            <input type="text" id="song-artist" name="artist">
+        </div>
 
-        <p>
-            <button type="submit" class="btn" data-en="Submit Request" data-es="Enviar Petición">Submit Request</button>
-        </p>
+        <button type="submit" class="btn" data-en="Submit Request" data-es="Enviar Petición">Submit Request</button>
 
     </form>
     <?php endif; ?>

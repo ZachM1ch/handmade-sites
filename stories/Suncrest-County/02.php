@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-02"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #2</h3>
-<h1>A Written Account on the Events of 12/21 as Witnessed by the Sole Survivor Clara Bishop</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #2</a></p>
+    <h1>A Written Account on the Events of 12/21 as Witnessed by the Sole Survivor Clara Bishop</h1>
+</header>
+<div class="card story">
 <figure>
   <img src="../../assets/images/scc02.png" alt="SCC-02">
   <figcaption style="font-family: Alegreya;">SCPD Witness Report Form</figcaption>
@@ -37,9 +39,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="01.php">← Previous Story</a>
-	<a href="03.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="01.php">← Previous Story</a>
+	<a class="next" href="03.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

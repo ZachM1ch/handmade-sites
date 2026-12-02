@@ -1,8 +1,10 @@
 <?php $pageTitle = "SCC-03"; include($_SERVER['DOCUMENT_ROOT']."/includes/header.php"); ?>
 
-<h3>Suncrest County Chronicles #3</h3>
-<h1>An Overdue Reunion</h1>
-<div class=card>
+<header class="story-header">
+    <p class="eyebrow"><a href="./">Suncrest County Chronicles #3</a></p>
+    <h1>An Overdue Reunion</h1>
+</header>
+<div class="card story">
 <pre>	The air inside the blue SUV was quiet and tentatively tense as it flew down the long wooded road, passing tall pine trees on either side.  Over four hours had passed from its departure and detour into Pennsylvania before turning towards Southern New Jersey.  Words were spoken fewer and fewer as the trip dragged on.  Stephen hadn’t opened his mouth in almost three hours now.  He felt the strange tension welling up and rolled down the front windows, his more so than the other, letting the air stir wildly.  The sudden blast of wind across the passenger seat made Andrzej send his back up in a hurry, but not all the way.  Stephen quickly apologized to his friend, this being the first time the two had seen each other in two years.  That was back in college still.  In spite of their recent communication on and off over the past few weeks, Stephen still felt uneasy about the situation.  He was excited to go camping with his best friend, though he wasn’t sure if he should consider Andrzej that anymore, or rather, if Andrzej considered him that anymore.  
 
 	Andrzej told him not to worry, after all, Stephen knew it was just a habit of his to put the window up.  They’ve known one another since third grade, of course he knew it was a habit.  Stephen thought about when they first met, a Polish immigrant from New York with a strange accent walked into his classroom with a bright red backpack clasping his hands together nervously and looking at the floor while his parents gently ushered him forward.  Young Stephen was mesmerized by the way the boy spoke and when the teacher asked if anyone would want to come show him around the school, Stephen’s hand shot up immediately.  They were inseparable ever since.  That was until the end of college.
@@ -97,9 +99,10 @@
 </pre>
 </div>
 
-<nav>
-    <a href="02.php">← Previous Story</a>
-	<a href="04.php">Next Story →</a>
+<nav class="story-nav">
+    <a class="up" href="./">Contents</a>
+    <a class="prev" href="02.php">← Previous Story</a>
+	<a class="next" href="04.php">Next Story →</a>
 </nav>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>
