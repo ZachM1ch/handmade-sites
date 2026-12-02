@@ -7,7 +7,7 @@
     </p>
 </footer>
 
-<script src="/assets/js/wedding-lang.js"></script>
+<script src="<?php echo asset('/assets/js/wedding-lang.js'); ?>"></script>
 
 </body>
 </html>

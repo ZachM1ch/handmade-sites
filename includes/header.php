@@ -1,4 +1,5 @@
 <?php
+require_once $_SERVER['DOCUMENT_ROOT'] . "/includes/asset.php";
 $siteName = $siteName ?? "My Website";
 
 // Highlight the nav link for the current top-level section
@@ -16,19 +17,20 @@ function navLink($href, $label, $section, $currentSection) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . " | " . $siteName : $siteName; ?></title>
-    <link rel="stylesheet" href="/assets/css/site-base.css">
-    <link rel="stylesheet" id="themeStylesheet" href="/assets/css/coastal-dawn-theme.css">
+    <link rel="stylesheet" href="<?php echo asset('/assets/css/site-base.css'); ?>">
+    <link rel="stylesheet" id="themeStylesheet" data-ver="<?php echo themeVersion(); ?>" href="/assets/css/coastal-dawn-theme.css?v=<?php echo themeVersion(); ?>">
     <script>
         // Apply the saved theme before first paint to avoid a flash of the default theme
         try {
             var savedTheme = localStorage.getItem('siteTheme');
             if (savedTheme && /^[a-z0-9-]+\.css$/.test(savedTheme)) {
-                document.getElementById('themeStylesheet').href = '/assets/css/' + savedTheme;
+                var earlyThemeLink = document.getElementById('themeStylesheet');
+                earlyThemeLink.href = '/assets/css/' + savedTheme + '?v=' + earlyThemeLink.getAttribute('data-ver');
             }
         } catch (e) {}
     </script>
-    <script src="/assets/js/theme-toggle.js" defer></script>
-    <script src="/assets/js/nav.js" defer></script>
+    <script src="<?php echo asset('/assets/js/theme-toggle.js'); ?>" defer></script>
+    <script src="<?php echo asset('/assets/js/nav.js'); ?>" defer></script>
 </head>
 <body>
 <header class="site-header">

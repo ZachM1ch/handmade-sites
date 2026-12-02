@@ -1,4 +1,5 @@
 <?php
+require_once $_SERVER['DOCUMENT_ROOT'] . "/includes/asset.php";
 $currentPage = basename(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
 if ($currentPage === '' || $currentPage === 'wedding') $currentPage = 'index.php';
 
@@ -14,8 +15,8 @@ function weddingNavLink($file, $en, $es, $currentPage) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($pageTitle) ? $pageTitle . " | Zachary & Alina's Wedding" : "Zachary & Alina's Wedding"; ?></title>
-    <link rel="stylesheet" href="/assets/css/jacks-barn-theme.css">
-    <script src="/assets/js/nav.js" defer></script>
+    <link rel="stylesheet" href="<?php echo asset('/assets/css/jacks-barn-theme.css'); ?>">
+    <script src="<?php echo asset('/assets/js/nav.js'); ?>" defer></script>
 </head>
 <body>
 

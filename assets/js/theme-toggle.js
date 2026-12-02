@@ -27,7 +27,8 @@ try {
 const themeBtn = document.getElementById('themeToggleBtn');
 
 function applyTheme(index) {
-    themeLink.href = `/assets/css/${themes[index].file}`;
+    const ver = themeLink.getAttribute('data-ver');
+    themeLink.href = `/assets/css/${themes[index].file}` + (ver ? `?v=${ver}` : '');
     try { localStorage.setItem('siteTheme', themes[index].file); } catch (e) {}
     if (themeBtn) {
         themeBtn.textContent = `Theme: ${themes[index].name}`;
