@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheetsmith — TTRPG Character Sheet Designer</title>
+<link rel="stylesheet" href="css/sheetsmith.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="icon-btn mobile-only" id="btnPalette" title="Elements">＋</button>
+    <div class="brand"><span class="logo">◆</span> Sheetsmith</div>
+    <input id="docName" class="docname" type="text" aria-label="Sheet name" spellcheck="false">
+    <div class="tb-group">
+      <button class="tb" id="btnNew" title="New sheet from a template">New</button>
+      <button class="tb" id="btnOpen" title="Open a .sheet file">Open</button>
+      <button class="tb" id="btnSave" title="Save as .sheet (Ctrl+S)">Save .sheet</button>
+      <div class="menu-wrap">
+        <button class="tb primary" id="btnExport">Export PDF ▾</button>
+        <div class="menu" id="exportMenu">
+          <button data-export="fillable"><b>Fillable PDF</b><small>Form fields, pre-filled with current values</small></button>
+          <button data-export="filled"><b>Print PDF</b><small>Flat, with current values printed</small></button>
+          <button data-export="blank"><b>Blank print PDF</b><small>Flat, all fields empty</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="tb-group">
+      <button class="tb icon" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+      <button class="tb icon" id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
+    </div>
+    <div class="tb-group">
+      <button class="tb icon" id="btnZoomOut" title="Zoom out">−</button>
+      <button class="tb zoom" id="zoomLabel" title="Fit page">100%</button>
+      <button class="tb icon" id="btnZoomIn" title="Zoom in">+</button>
+    </div>
+    <button class="tb" id="btnPreview" title="Preview: hide grid & handles, fill in the sheet">Preview</button>
+    <button class="icon-btn mobile-only" id="btnInspector" title="Properties">⚙</button>
+  </header>
+
+  <aside id="palette" data-tab="elements">
+    <div class="tabs"><button class="on" data-tab="elements">Elements</button><button data-tab="presets">Game presets</button></div>
+    <input id="palSearch" type="search" placeholder="Search (e.g. stress, slots, dots)…">
+    <div id="palList"></div>
+    <p class="pal-foot">Click to add at center, or drag onto the page.</p>
+  </aside>
+
+  <main id="stage">
+    <div id="pageWrap">
+      <div id="page">
+        <div id="gridLayer"></div>
+        <div id="marginGuide"></div>
+        <div id="elLayer"></div>
+        <div id="selLayer"></div>
+        <div id="guideLayer"></div>
+        <div id="marquee"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="pagebar">
+    <div id="pageTabs"></div>
+    <div class="pb-actions">
+      <button class="tb icon" id="btnPageL" title="Move page left">◀</button>
+      <button class="tb icon" id="btnPageR" title="Move page right">▶</button>
+      <button class="tb" id="btnAddPage" title="Add page">+ Page</button>
+      <button class="tb" id="btnDupPage" title="Duplicate page">Duplicate</button>
+      <button class="tb" id="btnDelPage" title="Delete page">Delete</button>
+    </div>
+  </footer>
+
+  <aside id="inspector"><div class="insp-body"></div></aside>
+</div>
+
+<input type="file" id="fileInput" accept=".sheet,application/json,.json" hidden>
+<input type="file" id="imgInput" accept="image/*" hidden>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+
+<script src="js/metrics-data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/elements.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -48,6 +48,13 @@
             <span class="tile-cta">Corkboard organizer &rarr;</span>
         </a>
     </li>
+    <li>
+        <a class="tile" href="/sheetsmith/">
+            <span class="tile-title">Sheet Maker</span>
+            <span class="tile-desc">Customizable character sheet designer.</span>
+            <span class="tile-cta">Character sheet designer &rarr;</span>
+        </a>
+    </li>
 </ul>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>
