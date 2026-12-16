@@ -823,7 +823,20 @@ async function saveFile(filename, data, mime) {
   return "";
 }
 const inClaude = () => !!(window.claude && typeof window.claude.use === "function");
-let reviewMsg = "", pendingImport = null;
+let reviewMsg = "", pendingImport = null, pendingReset = false, topMsg = "";
+/* true when nothing has been chosen yet, so loading or starting over loses nothing */
+const blankKey = s => JSON.stringify({ ...s, step: 0, stepId: "", level: null, spellUI: null, spellTarget: "" });
+const isBlank = () => blankKey(S) === blankKey(fresh());
+function applyImport(st) {
+  S = st; pendingImport = null; pendingReset = false; clampState(); spellIndex = spellNameIndex = null;
+  reviewMsg = "Character loaded."; topMsg = "";
+  go(stepIdx("review"));
+}
+function startOver() {
+  S = fresh(); pendingImport = null; pendingReset = false; clampState(); spellIndex = spellNameIndex = null;
+  reviewMsg = ""; topMsg = "";
+  go(0);
+}
 function exportData() {
   return JSON.stringify({ app: "erie-character-creator", format: 1, exported: new Date().toISOString(), setting: D.settings.title || "", character: S }, null, 2);
 }
@@ -1488,17 +1501,14 @@ const VIEWS = {
       h += `<section class="export"><h3>Save &amp; export</h3>
         <div class="row">
           <button type="button" class="btn" data-act="exp-erie">Save character (.erie)</button>
-          <label class="btn ghost file-btn">Load character<input type="file" id="imp-file" accept=".erie,.json,application/json" hidden></label>
         </div>
         <div class="row">
           <button type="button" class="btn ghost" data-act="exp-pdf">Character sheet (PDF)</button>
           <button type="button" class="btn ghost" data-act="exp-txt">Character sheet (text)</button>
           <button type="button" class="btn ghost" data-act="copy-txt">Copy sheet text</button>
         </div>
-        ${pendingImport ? `<div class="confirm"><p>Replace the current character with <b>${esc(pendingImport.name)}</b>? This can't be undone.</p>
-          <div class="row"><button type="button" class="btn" data-act="imp-yes">Replace</button><button type="button" class="btn ghost" data-act="imp-no">Cancel</button></div></div>` : ""}
         <p class="hint" id="review-msg" role="status">${esc(reviewMsg)}</p>
-        ${inClaude() ? `<p class="hint">In this preview, saved characters are named .erie.json. On your own server they're .erie files. Both load here.</p>` : ""}</section>`;
+        ${inClaude() ? `<p class="hint">In this preview, saved characters are named .erie.json. On your own server they're .erie files. Load either with “Load character” at the top.</p>` : ""}</section>`;
       h += sh.sections.map(x => `<section class="rsec"><div class="egroup-h"><h3>${esc(x.title)}</h3>${x.step >= 0 ? `<button type="button" class="btn ghost sm" data-act="go" data-v="${x.step}">Edit</button>` : ""}</div>
         ${x.abilities ? `<div class="aboxes">${x.abilities.map(a => `<div class="abox"><small>${esc(a.id)}</small><b>${a.score}</b><span>${sign(a.mod)}</span></div>`).join("")}</div>` : ""}
         <dl class="rlist">${x.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>`).join("");
@@ -1706,6 +1716,13 @@ function renderHeader() {
   $("next").hidden = S.step === STEPS.length - 1;
   $("next").textContent = S.step === STEPS.length - 2 ? "Review" : "Next";
 }
+function renderTop() {
+  const confirm = (q, yes, no, label) => `<div class="confirm"><p>${q}</p>
+    <div class="row"><button type="button" class="btn" data-act="${yes}">${label}</button><button type="button" class="btn ghost" data-act="${no}">Cancel</button></div></div>`;
+  $("topnote").innerHTML = pendingImport ? confirm(`Replace the current character with <b>${esc(pendingImport.name)}</b>? Anything not saved to a file will be lost.`, "imp-yes", "imp-no", "Replace")
+    : pendingReset ? confirm("Clear every choice and start a new character? Anything not saved to a file will be lost.", "reset-yes", "reset-no", "Start over")
+    : topMsg ? `<p class="msg">${esc(topMsg)}</p>` : "";
+}
 function renderNeed() {
   const el = $("need"); if (!el) return;
   const is = issuesOf(STEPS[S.step]);
@@ -1738,11 +1755,11 @@ function render() {
     ${v ? v.body() : `<div class="empty"><p>This step hasn't been built yet.</p></div>`}
     <div class="need" id="need" hidden></div>
     <datalist id="dl-langs">${(lists().commonLanguages || []).map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
-  renderNeed(); renderNav(); renderHeader(); renderPreview(); save();
+  renderTop(); renderNeed(); renderNav(); renderHeader(); renderPreview(); save();
 }
 function go(i) {
   S.step = Math.max(0, Math.min(STEPS.length - 1, i)); S.stepId = STEPS[S.step].id;
-  sheetOpen = false; render(); window.scrollTo(0, 0); $("main").focus({ preventScroll: true });
+  sheetOpen = false; topMsg = ""; render(); window.scrollTo(0, 0); $("main").focus({ preventScroll: true });
 }
 function openPreview() { setSheet(true); if (sheetOpen) $("preview").querySelector(".pv-close").focus(); }
 function toggleIn(list, v, max) {
@@ -1780,8 +1797,11 @@ document.addEventListener("click", e => {
       Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => { reviewMsg = "Sheet text copied."; render(); }, () => { reviewMsg = "Couldn't copy here. Use the text download instead."; render(); });
       return;
     }
-    case "imp-yes": if (pendingImport) { S = pendingImport.state; pendingImport = null; clampState(); spellIndex = spellNameIndex = null; reviewMsg = "Character loaded."; S.step = stepIdx("review"); S.stepId = "review"; } break;
-    case "imp-no": pendingImport = null; reviewMsg = ""; break;
+    case "imp-yes": if (pendingImport) return applyImport(pendingImport.state); break;
+    case "imp-no": pendingImport = null; topMsg = ""; break;
+    case "reset": if (isBlank()) return startOver(); pendingReset = true; pendingImport = null; topMsg = ""; break;
+    case "reset-yes": return startOver();
+    case "reset-no": pendingReset = false; break;
     case "spell-level": S.spellUI.level = v; break;
     case "spell-view": S.spellUI.view = v; refreshSpells(); if (!wide.matches) openPreview(); return;
     case "spell-pick": {
@@ -1862,9 +1882,11 @@ document.addEventListener("change", e => {
     f.text().then(txt => {
       let o = null; try { o = JSON.parse(txt); } catch (err) { o = null; }
       const st = o && normalizeState(o.character || o);
-      if (!st) { reviewMsg = `${f.name} isn't a character file from this app.`; pendingImport = null; }
-      else { pendingImport = { state: st, name: (st.name || "").trim() || f.name }; reviewMsg = ""; }
-      render();
+      pendingReset = false;
+      if (!st) { topMsg = `${f.name} isn't a character file from this app.`; pendingImport = null; }
+      else if (isBlank()) return applyImport(st);
+      else { pendingImport = { state: st, name: (st.name || "").trim() || f.name }; topMsg = ""; }
+      render(); window.scrollTo(0, 0);
     });
     return;
   }

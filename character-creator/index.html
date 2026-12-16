@@ -17,11 +17,18 @@
       <h1 id="title">Character creation</h1>
       <p id="subtitle" class="band-sub"></p>
     </div>
-    <p id="who" class="who"></p>
+    <div class="band-end">
+      <p id="who" class="who"></p>
+      <div class="top-actions">
+        <label class="btn band-btn file-btn">Load character<input type="file" id="imp-file" accept=".erie,.json,application/json" hidden></label>
+        <button type="button" class="btn band-btn" data-act="reset">Start over</button>
+      </div>
+    </div>
   </div>
   <svg class="wave" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 50 0 100 10 T 200 10 T 300 10 T 400 10 T 500 10 T 600 10 T 700 10 T 800 10 T 900 10 T 1000 10 T 1100 10 T 1200 10 V18 H0Z"/></svg>
 </header>
 
+<div class="topnote" id="topnote" role="status"></div>
 <div class="layout" id="layout">
   <nav class="steps" id="nav" aria-label="Steps"></nav>
   <main id="main" tabindex="-1"><p class="intro">Loading…</p></main>
