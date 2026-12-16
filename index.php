@@ -55,6 +55,13 @@
             <span class="tile-cta">Character sheet designer &rarr;</span>
         </a>
     </li>
+    <li>
+        <a class="tile" href="/character-creator/">
+            <span class="tile-title">D&D Character Creator</span>
+            <span class="tile-desc">Step by step D&D 5E character creator.</span>
+            <span class="tile-cta">Character creator &rarr;</span>
+        </a>
+    </li>
 </ul>
 
 <?php include($_SERVER['DOCUMENT_ROOT']."/includes/footer.php"); ?>

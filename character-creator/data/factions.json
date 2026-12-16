@@ -1,0 +1,269 @@
+{
+  "intro": "Factions are organizations your character can belong to. Joining one gives you its starting bonuses and the benefits of its first rank.",
+  "rankText": "Whenever you'd gain an Ability Score Improvement, you can raise your faction rank instead. Do that on the Feats step.",
+  "rankChoiceLabel": "Faction rank",
+  "noFaction": {
+    "enabled": true,
+    "name": "No faction",
+    "blurb": "Your character doesn't belong to any faction, at least not yet. Going it alone has its own benefits.",
+    "benefits": [
+      {
+        "type": "asi",
+        "choices": [
+          {
+            "id": "any",
+            "count": 1,
+            "amount": 1,
+            "from": "any",
+            "label": "+1 to an ability of your choice"
+          }
+        ]
+      },
+      {
+        "type": "proficiencyChoice",
+        "id": "skill",
+        "category": "skills",
+        "count": 1,
+        "from": "list:skills",
+        "label": "Skill proficiency"
+      },
+      {
+        "type": "proficiencyChoice",
+        "id": "weapon",
+        "category": "weapons",
+        "count": 1,
+        "from": "list:martialWeapons",
+        "label": "Martial weapon proficiency"
+      }
+    ]
+  },
+  "factions": [
+    {
+      "id": "lantern-guild",
+      "name": "The Lantern Guild",
+      "sample": true,
+      "images": [],
+      "blurb": "Sample faction. Replace with your own.",
+      "beliefs": [
+        "Knowledge should be kept safe and shared wisely.",
+        "Every road deserves a light."
+      ],
+      "leader": "Mistress Orla Venn",
+      "homeBase": "The Glasshouse, Port Erie",
+      "starterBonuses": {
+        "fixed": {
+          "WIS": 1
+        }
+      },
+      "ranks": [
+        {
+          "name": "Wick",
+          "benefits": [
+            {
+              "type": "proficiency",
+              "category": "skills",
+              "items": [
+                "Investigation"
+              ]
+            },
+            {
+              "type": "item",
+              "kind": "Equipment",
+              "items": [
+                "Guild lantern",
+                "Signet pin"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Flame",
+          "benefits": [
+            {
+              "type": "asi",
+              "choices": [
+                {
+                  "id": "mind",
+                  "count": 1,
+                  "amount": 1,
+                  "from": [
+                    "INT",
+                    "WIS"
+                  ],
+                  "label": "+1 to Intelligence or Wisdom"
+                }
+              ]
+            },
+            {
+              "type": "action",
+              "name": "Signal Flare",
+              "timing": "Bonus action, once per long rest",
+              "text": "Sample action. Replace with your own rules."
+            }
+          ]
+        },
+        {
+          "name": "Beacon",
+          "benefits": [
+            {
+              "type": "proficiency",
+              "category": "armor",
+              "items": [
+                "Medium armor"
+              ]
+            },
+            {
+              "type": "feature",
+              "name": "Safe Harbor",
+              "text": "Sample feature. Guild houses will shelter you and your companions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saltblood-company",
+      "name": "The Saltblood Company",
+      "sample": true,
+      "images": [],
+      "blurb": "Sample mercenary faction with four ranks.",
+      "beliefs": "Coin first, crew second, cause last.",
+      "leader": "Captain Dace Harrow",
+      "homeBase": "The hulk of the Red Gull",
+      "starterBonuses": {
+        "choices": [
+          {
+            "id": "body",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "STR",
+              "CON"
+            ],
+            "label": "+1 to Strength or Constitution"
+          }
+        ]
+      },
+      "ranks": [
+        {
+          "name": "Recruit",
+          "benefits": [
+            {
+              "type": "proficiencyChoice",
+              "id": "drill",
+              "category": "skills",
+              "count": 1,
+              "from": [
+                "Athletics",
+                "Intimidation",
+                "Survival"
+              ],
+              "label": "Company drill"
+            },
+            {
+              "type": "item",
+              "kind": "Weapon",
+              "items": [
+                "Boarding cutlass (scimitar)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Blade",
+          "benefits": [
+            {
+              "type": "proficiency",
+              "category": "weapons",
+              "items": [
+                "Martial weapons"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sergeant",
+          "benefits": [
+            {
+              "type": "action",
+              "name": "Rally the Line",
+              "timing": "Action",
+              "text": "Sample action."
+            }
+          ]
+        },
+        {
+          "name": "Captain",
+          "benefits": [
+            {
+              "type": "asi",
+              "fixed": {
+                "CHA": 1
+              }
+            },
+            {
+              "type": "item",
+              "kind": "Items",
+              "items": [
+                "A small ship's share of the Company's prizes"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet-hand",
+      "name": "The Quiet Hand",
+      "sample": true,
+      "images": [],
+      "blurb": "Sample faction with only two ranks.",
+      "beliefs": [
+        "What is unseen cannot be taken."
+      ],
+      "leader": "Nobody knows",
+      "homeBase": "Unknown",
+      "starterBonuses": {
+        "fixed": {
+          "DEX": 1
+        }
+      },
+      "ranks": [
+        {
+          "name": "Whisper",
+          "benefits": [
+            {
+              "type": "proficiency",
+              "category": "tools",
+              "items": [
+                "Thieves' tools"
+              ]
+            },
+            {
+              "type": "proficiencyChoice",
+              "id": "craft",
+              "category": "skills",
+              "count": 1,
+              "from": [
+                "Stealth",
+                "Deception",
+                "Sleight of Hand"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shadow",
+          "benefits": [
+            {
+              "type": "action",
+              "name": "Vanish",
+              "timing": "Reaction, once per short rest",
+              "text": "Sample action."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

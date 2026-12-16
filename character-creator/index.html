@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Character creation</title>
+<meta name="claude:search" content="A step-by-step character creation wizard for a homebrew Dungeons and Dragons setting, built from JSON data files. Players enter names and a starting level, then browse race cards and see a preview panel with art, traits, ability increases and roll tables, choosing subraces and rolling on tables. Lake-blue header, picture cards, a side preview panel on wide screens and a slide-up sheet on phones. Also called a character builder or character generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band">
+  <div class="band-in">
+    <div>
+      <h1 id="title">Character creation</h1>
+      <p id="subtitle" class="band-sub"></p>
+    </div>
+    <p id="who" class="who"></p>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 50 0 100 10 T 200 10 T 300 10 T 400 10 T 500 10 T 600 10 T 700 10 T 800 10 T 900 10 T 1000 10 T 1100 10 T 1200 10 V18 H0Z"/></svg>
+</header>
+
+<div class="layout" id="layout">
+  <nav class="steps" id="nav" aria-label="Steps"></nav>
+  <main id="main" tabindex="-1"><p class="intro">Loading…</p></main>
+  <aside class="preview" id="preview" aria-label="Details" hidden></aside>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <button type="button" class="btn ghost" data-act="back" id="back">Back</button>
+    <span class="pos" id="pos"></span>
+    <button type="button" class="btn" data-act="next" id="next">Next</button>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

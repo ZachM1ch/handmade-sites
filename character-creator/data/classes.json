@@ -1,0 +1,6366 @@
+{
+ "intro": "Choose your class. Selecting one shows its full details.",
+ "sources": {
+  "PHB": "Player's Handbook",
+  "DMG": "Dungeon Master's Guide",
+  "XGE": "Xanathar's Guide to Everything",
+  "TCE": "Tasha's Cauldron of Everything",
+  "SCAG": "Sword Coast Adventurer's Guide",
+  "EGW": "Explorer's Guide to Wildemount",
+  "GGR": "Guildmasters' Guide to Ravnica",
+  "MOT": "Mythic Odysseys of Theros",
+  "VRGR": "Van Richten's Guide to Ravenloft",
+  "FTD": "Fizban's Treasury of Dragons",
+  "DSotDQ": "Dragonlance: Shadow of the Dragon Queen"
+ },
+ "classes": [
+  {
+   "id": "artificer",
+   "name": "Artificer",
+   "hitDie": 8,
+   "blurb": "Inventors who channel magic through tools, gadgets and infused gear.",
+   "abilityProficiencies": [
+    "CON",
+    "INT"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor",
+     "Medium armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons"
+    ],
+    "tools": [
+     "Thieves' tools",
+     "Tinker's tools"
+    ],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "History",
+      "Investigation",
+      "Medicine",
+      "Nature",
+      "Perception",
+      "Sleight of Hand"
+     ]
+    },
+    {
+     "id": "tool",
+     "label": "Artisan's tools",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "A light crossbow and 20 bolts",
+     "Thieves' tools",
+     "A dungeoneer's pack"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapons",
+      "options": [
+       {
+        "label": "Any two simple weapons",
+        "specify": "Which two?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Armor",
+      "options": [
+       "Studded leather armor",
+       "Scale mail"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Artificer Specialist",
+   "features": [
+    {
+     "level": 1,
+     "name": "Magical Tinkering"
+    },
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 2,
+     "name": "Infuse Item"
+    },
+    {
+     "level": 3,
+     "name": "Artificer Specialist"
+    },
+    {
+     "level": 3,
+     "name": "The Right Tool for the Job"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 6,
+     "name": "Tool Expertise"
+    },
+    {
+     "level": 7,
+     "name": "Flash of Genius"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 10,
+     "name": "Magic Item Adept"
+    },
+    {
+     "level": 11,
+     "name": "Spell-Storing Item"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 14,
+     "name": "Magic Item Savant"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Magic Item Master"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Soul of Artifice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "infusions",
+     "label": "Infusions known",
+     "level": 2,
+     "type": "pick",
+     "count": {
+      "2": 4,
+      "6": 6,
+      "10": 8,
+      "14": 10,
+      "18": 12
+     },
+     "options": [
+      {
+       "name": "Arcane Propulsion Armor",
+       "level": 14
+      },
+      "Armor of Magical Strength",
+      {
+       "name": "Boots of the Winding Path",
+       "level": 6
+      },
+      "Enhanced Arcane Focus",
+      "Enhanced Defense",
+      "Enhanced Weapon",
+      {
+       "name": "Helm of Awareness",
+       "level": 10
+      },
+      "Homunculus Servant",
+      "Mind Sharpener",
+      {
+       "name": "Radiant Weapon",
+       "level": 6
+      },
+      "Repeating Shot",
+      "Replicate Magic Item",
+      {
+       "name": "Repulsion Shield",
+       "level": 6
+      },
+      {
+       "name": "Resistant Armor",
+       "level": 6
+      },
+      "Returning Weapon",
+      {
+       "name": "Spell-Refueling Ring",
+       "level": 6
+      }
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "alchemist",
+     "name": "Alchemist",
+     "source": "TCE",
+     "blurb": "Experts at brewing elixirs that heal, harm and transform.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Tool Proficiency"
+      },
+      {
+       "level": 3,
+       "name": "Alchemist Spells"
+      },
+      {
+       "level": 3,
+       "name": "Experimental Elixir"
+      },
+      {
+       "level": 5,
+       "name": "Alchemical Savant"
+      },
+      {
+       "level": 9,
+       "name": "Restorative Reagents"
+      },
+      {
+       "level": 15,
+       "name": "Chemical Mastery"
+      }
+     ]
+    },
+    {
+     "id": "armorer",
+     "name": "Armorer",
+     "source": "TCE",
+     "blurb": "Artificers who rebuild their armor into a second skin of arcane machinery.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Tools of the Trade"
+      },
+      {
+       "level": 3,
+       "name": "Armorer Spells"
+      },
+      {
+       "level": 3,
+       "name": "Arcane Armor"
+      },
+      {
+       "level": 3,
+       "name": "Armor Model"
+      },
+      {
+       "level": 5,
+       "name": "Extra Attack"
+      },
+      {
+       "level": 9,
+       "name": "Armor Modifications"
+      },
+      {
+       "level": 15,
+       "name": "Perfected Armor"
+      }
+     ],
+     "choices": [
+      {
+       "id": "model",
+       "label": "Armor model",
+       "level": 3,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Guardian",
+        "Infiltrator"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "artillerist",
+     "name": "Artillerist",
+     "source": "TCE",
+     "blurb": "Specialists in explosive magic and conjured cannons.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Tool Proficiency"
+      },
+      {
+       "level": 3,
+       "name": "Artillerist Spells"
+      },
+      {
+       "level": 3,
+       "name": "Eldritch Cannon"
+      },
+      {
+       "level": 5,
+       "name": "Arcane Firearm"
+      },
+      {
+       "level": 9,
+       "name": "Explosive Cannon"
+      },
+      {
+       "level": 15,
+       "name": "Fortified Position"
+      }
+     ]
+    },
+    {
+     "id": "battle-smith",
+     "name": "Battle Smith",
+     "source": "TCE",
+     "blurb": "Protectors and medics who fight beside a loyal steel defender.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Tool Proficiency"
+      },
+      {
+       "level": 3,
+       "name": "Battle Smith Spells"
+      },
+      {
+       "level": 3,
+       "name": "Battle Ready"
+      },
+      {
+       "level": 3,
+       "name": "Steel Defender"
+      },
+      {
+       "level": 5,
+       "name": "Extra Attack"
+      },
+      {
+       "level": 9,
+       "name": "Arcane Jolt"
+      },
+      {
+       "level": 15,
+       "name": "Improved Defender"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "barbarian",
+   "name": "Barbarian",
+   "hitDie": 12,
+   "blurb": "Fierce warriors who draw strength from a primal rage.",
+   "abilityProficiencies": [
+    "STR",
+    "CON"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor",
+     "Medium armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Animal Handling",
+      "Athletics",
+      "Intimidation",
+      "Nature",
+      "Perception",
+      "Survival"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "An explorer's pack",
+     "Four javelins"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Main weapon",
+      "options": [
+       "A greataxe",
+       {
+        "label": "Any martial melee weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Second weapon",
+      "options": [
+       "Two handaxes",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     }
+    ],
+    "goldAlternative": "2d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Primal Path",
+   "features": [
+    {
+     "level": 1,
+     "name": "Rage"
+    },
+    {
+     "level": 1,
+     "name": "Unarmored Defense"
+    },
+    {
+     "level": 2,
+     "name": "Reckless Attack"
+    },
+    {
+     "level": 2,
+     "name": "Danger Sense"
+    },
+    {
+     "level": 3,
+     "name": "Primal Path"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Extra Attack"
+    },
+    {
+     "level": 5,
+     "name": "Fast Movement"
+    },
+    {
+     "level": 7,
+     "name": "Feral Instinct"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 9,
+     "name": "Brutal Critical (1 die)"
+    },
+    {
+     "level": 11,
+     "name": "Relentless Rage"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 13,
+     "name": "Brutal Critical (2 dice)"
+    },
+    {
+     "level": 15,
+     "name": "Persistent Rage"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Brutal Critical (3 dice)"
+    },
+    {
+     "level": 18,
+     "name": "Indomitable Might"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Primal Champion"
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "ancestral-guardian",
+     "name": "Path of the Ancestral Guardian",
+     "source": "XGE",
+     "blurb": "Your rage calls the spirits of your ancestors to shield your allies.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Ancestral Protectors"
+      },
+      {
+       "level": 6,
+       "name": "Spirit Shield"
+      },
+      {
+       "level": 10,
+       "name": "Consult the Spirits"
+      },
+      {
+       "level": 14,
+       "name": "Vengeful Ancestors"
+      }
+     ]
+    },
+    {
+     "id": "battlerager",
+     "name": "Path of the Battlerager",
+     "source": "SCAG",
+     "blurb": "Spiked-armor brawlers who turn their whole body into a weapon.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Battlerager Armor"
+      },
+      {
+       "level": 6,
+       "name": "Reckless Abandon"
+      },
+      {
+       "level": 10,
+       "name": "Battlerager Charge"
+      },
+      {
+       "level": 14,
+       "name": "Spiked Retribution"
+      }
+     ]
+    },
+    {
+     "id": "beast",
+     "name": "Path of the Beast",
+     "source": "TCE",
+     "blurb": "A beast within reshapes your body when you rage.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Form of the Beast"
+      },
+      {
+       "level": 6,
+       "name": "Bestial Soul"
+      },
+      {
+       "level": 10,
+       "name": "Infectious Fury"
+      },
+      {
+       "level": 14,
+       "name": "Call the Hunt"
+      }
+     ]
+    },
+    {
+     "id": "berserker",
+     "name": "Path of the Berserker",
+     "source": "PHB",
+     "blurb": "Rage for its own sake, pushed into a frenzy that ignores pain.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Frenzy"
+      },
+      {
+       "level": 6,
+       "name": "Mindless Rage"
+      },
+      {
+       "level": 10,
+       "name": "Intimidating Presence"
+      },
+      {
+       "level": 14,
+       "name": "Retaliation"
+      }
+     ]
+    },
+    {
+     "id": "storm-herald",
+     "name": "Path of the Storm Herald",
+     "source": "XGE",
+     "blurb": "Your rage takes the shape of a storm that surrounds you.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Storm Aura"
+      },
+      {
+       "level": 6,
+       "name": "Storm Soul"
+      },
+      {
+       "level": 10,
+       "name": "Shielding Storm"
+      },
+      {
+       "level": 14,
+       "name": "Raging Storm"
+      }
+     ],
+     "choices": [
+      {
+       "id": "environment",
+       "label": "Storm environment",
+       "level": 3,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Desert",
+        "Sea",
+        "Tundra"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "totem-warrior",
+     "name": "Path of the Totem Warrior",
+     "source": "PHB",
+     "blurb": "A spirit animal guides and empowers your rage.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Spirit Seeker"
+      },
+      {
+       "level": 3,
+       "name": "Totem Spirit"
+      },
+      {
+       "level": 6,
+       "name": "Aspect of the Beast"
+      },
+      {
+       "level": 10,
+       "name": "Spirit Walker"
+      },
+      {
+       "level": 14,
+       "name": "Totemic Attunement"
+      }
+     ],
+     "choices": [
+      {
+       "id": "totem",
+       "label": "Totem Spirit",
+       "level": 3,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Bear",
+        "Eagle",
+        "Elk",
+        "Tiger",
+        "Wolf"
+       ]
+      },
+      {
+       "id": "aspect",
+       "label": "Aspect of the Beast",
+       "level": 6,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Bear",
+        "Eagle",
+        "Elk",
+        "Tiger",
+        "Wolf"
+       ]
+      },
+      {
+       "id": "attunement",
+       "label": "Totemic Attunement",
+       "level": 14,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Bear",
+        "Eagle",
+        "Elk",
+        "Tiger",
+        "Wolf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wild-magic",
+     "name": "Path of Wild Magic",
+     "source": "TCE",
+     "blurb": "Raw magic surges out of you whenever you rage.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Magic Awareness"
+      },
+      {
+       "level": 3,
+       "name": "Wild Surge"
+      },
+      {
+       "level": 6,
+       "name": "Bolstering Magic"
+      },
+      {
+       "level": 10,
+       "name": "Unstable Backlash"
+      },
+      {
+       "level": 14,
+       "name": "Controlled Surge"
+      }
+     ]
+    },
+    {
+     "id": "zealot",
+     "name": "Path of the Zealot",
+     "source": "XGE",
+     "blurb": "A god's fury fuels your rage, and death itself waits on your work.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Divine Fury"
+      },
+      {
+       "level": 3,
+       "name": "Warrior of the Gods"
+      },
+      {
+       "level": 6,
+       "name": "Fanatical Focus"
+      },
+      {
+       "level": 10,
+       "name": "Zealous Presence"
+      },
+      {
+       "level": 14,
+       "name": "Rage beyond Death"
+      }
+     ]
+    }
+   ],
+   "images": [],
+   "choices": []
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "hitDie": 8,
+   "blurb": "Performers whose words and music carry real magic.",
+   "abilityProficiencies": [
+    "DEX",
+    "CHA"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Hand crossbows",
+     "Longswords",
+     "Rapiers",
+     "Shortswords"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 3,
+     "from": "list:skills"
+    },
+    {
+     "id": "instruments",
+     "label": "Musical instruments",
+     "count": 3,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Leather armor",
+     "A dagger"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A rapier",
+       "A longsword",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Pack",
+      "options": [
+       "A diplomat's pack",
+       "An entertainer's pack"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Instrument",
+      "options": [
+       "A lute",
+       {
+        "label": "Any other musical instrument",
+        "specify": "Which instrument?"
+       }
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Bard College",
+   "features": [
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 1,
+     "name": "Bardic Inspiration (d6)"
+    },
+    {
+     "level": 2,
+     "name": "Jack of All Trades"
+    },
+    {
+     "level": 2,
+     "name": "Song of Rest (d6)"
+    },
+    {
+     "level": 3,
+     "name": "Bard College"
+    },
+    {
+     "level": 3,
+     "name": "Expertise"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Bardic Inspiration (d8)"
+    },
+    {
+     "level": 5,
+     "name": "Font of Inspiration"
+    },
+    {
+     "level": 6,
+     "name": "Countercharm"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 9,
+     "name": "Song of Rest (d8)"
+    },
+    {
+     "level": 10,
+     "name": "Bardic Inspiration (d10)"
+    },
+    {
+     "level": 10,
+     "name": "Expertise"
+    },
+    {
+     "level": 10,
+     "name": "Magical Secrets"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 13,
+     "name": "Song of Rest (d10)"
+    },
+    {
+     "level": 14,
+     "name": "Magical Secrets"
+    },
+    {
+     "level": 15,
+     "name": "Bardic Inspiration (d12)"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Song of Rest (d12)"
+    },
+    {
+     "level": 18,
+     "name": "Magical Secrets"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Superior Inspiration"
+    }
+   ],
+   "choices": [
+    {
+     "id": "expertise",
+     "label": "Expertise",
+     "level": 3,
+     "type": "expertise",
+     "count": {
+      "3": 2,
+      "10": 4
+     },
+     "hint": "Double your proficiency bonus for these. Pick from skills you're proficient in."
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "creation",
+     "name": "College of Creation",
+     "source": "TCE",
+     "blurb": "Bards who sing the song that made the world, and make small pieces of it.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Mote of Potential"
+      },
+      {
+       "level": 3,
+       "name": "Performance of Creation"
+      },
+      {
+       "level": 6,
+       "name": "Animating Performance"
+      },
+      {
+       "level": 14,
+       "name": "Creative Crescendo"
+      }
+     ]
+    },
+    {
+     "id": "eloquence",
+     "name": "College of Eloquence",
+     "source": "MOT",
+     "blurb": "Masters of oratory whose words can't be ignored.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Silver Tongue"
+      },
+      {
+       "level": 3,
+       "name": "Unsettling Words"
+      },
+      {
+       "level": 6,
+       "name": "Unfailing Inspiration"
+      },
+      {
+       "level": 6,
+       "name": "Universal Speech"
+      },
+      {
+       "level": 14,
+       "name": "Infectious Inspiration"
+      }
+     ]
+    },
+    {
+     "id": "glamour",
+     "name": "College of Glamour",
+     "source": "XGE",
+     "blurb": "Fey-touched performers who enthrall every audience.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Mantle of Inspiration"
+      },
+      {
+       "level": 3,
+       "name": "Enthralling Performance"
+      },
+      {
+       "level": 6,
+       "name": "Mantle of Majesty"
+      },
+      {
+       "level": 14,
+       "name": "Unbreakable Majesty"
+      }
+     ]
+    },
+    {
+     "id": "lore",
+     "name": "College of Lore",
+     "source": "PHB",
+     "blurb": "Collectors of knowledge who cut down foes with a well-placed word.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Cutting Words"
+      },
+      {
+       "level": 6,
+       "name": "Additional Magical Secrets"
+      },
+      {
+       "level": 14,
+       "name": "Peerless Skill"
+      }
+     ]
+    },
+    {
+     "id": "spirits",
+     "name": "College of Spirits",
+     "source": "VRGR",
+     "blurb": "Storytellers who channel the tales of the dead.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Guiding Whispers"
+      },
+      {
+       "level": 3,
+       "name": "Spiritual Focus"
+      },
+      {
+       "level": 3,
+       "name": "Tales from Beyond"
+      },
+      {
+       "level": 6,
+       "name": "Spirit Session"
+      },
+      {
+       "level": 14,
+       "name": "Mystical Connection"
+      }
+     ]
+    },
+    {
+     "id": "swords",
+     "name": "College of Swords",
+     "source": "XGE",
+     "blurb": "Blade-jugglers and duelists who make combat a show.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Fighting Style"
+      },
+      {
+       "level": 3,
+       "name": "Blade Flourish"
+      },
+      {
+       "level": 6,
+       "name": "Extra Attack"
+      },
+      {
+       "level": 14,
+       "name": "Master's Flourish"
+      }
+     ],
+     "choices": [
+      {
+       "id": "fighting-style",
+       "label": "Fighting Style",
+       "level": 3,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Dueling",
+        "Two-Weapon Fighting"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "valor",
+     "name": "College of Valor",
+     "source": "PHB",
+     "blurb": "Skalds who inspire heroes and fight beside them.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Combat Inspiration"
+      },
+      {
+       "level": 6,
+       "name": "Extra Attack"
+      },
+      {
+       "level": 14,
+       "name": "Battle Magic"
+      }
+     ]
+    },
+    {
+     "id": "whispers",
+     "name": "College of Whispers",
+     "source": "XGE",
+     "blurb": "Spies who trade in secrets and fear.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Psychic Blades"
+      },
+      {
+       "level": 3,
+       "name": "Words of Terror"
+      },
+      {
+       "level": 6,
+       "name": "Mantle of Whispers"
+      },
+      {
+       "level": 14,
+       "name": "Shadow Lore"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "cleric",
+   "name": "Cleric",
+   "hitDie": 8,
+   "blurb": "Priests who wield the power of their god.",
+   "abilityProficiencies": [
+    "WIS",
+    "CHA"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor",
+     "Medium armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "History",
+      "Insight",
+      "Medicine",
+      "Persuasion",
+      "Religion"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "A shield",
+     "A holy symbol"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A mace",
+       "A warhammer (if proficient)"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Armor",
+      "options": [
+       "Scale mail",
+       "Leather armor",
+       "Chain mail (if proficient)"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Ranged",
+      "options": [
+       "A light crossbow and 20 bolts",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "Pack",
+      "options": [
+       "A priest's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 1,
+   "subclassLabel": "Divine Domain",
+   "features": [
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 1,
+     "name": "Divine Domain"
+    },
+    {
+     "level": 2,
+     "name": "Channel Divinity (1/rest)"
+    },
+    {
+     "level": 2,
+     "name": "Channel Divinity: Turn Undead"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Destroy Undead (CR 1/2)"
+    },
+    {
+     "level": 6,
+     "name": "Channel Divinity (2/rest)"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Destroy Undead (CR 1)"
+    },
+    {
+     "level": 10,
+     "name": "Divine Intervention"
+    },
+    {
+     "level": 11,
+     "name": "Destroy Undead (CR 2)"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 14,
+     "name": "Destroy Undead (CR 3)"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Destroy Undead (CR 4)"
+    },
+    {
+     "level": 18,
+     "name": "Channel Divinity (3/rest)"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Divine Intervention Improvement"
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "arcana",
+     "name": "Arcana Domain",
+     "source": "SCAG",
+     "blurb": "Priests of magic itself, who see the divine in the arcane.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Arcane Initiate"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Arcane Abjuration"
+      },
+      {
+       "level": 6,
+       "name": "Spell Breaker"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Arcane Mastery"
+      }
+     ]
+    },
+    {
+     "id": "death",
+     "name": "Death Domain",
+     "source": "DMG",
+     "blurb": "Servants of the forces that end life.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 1,
+       "name": "Reaper"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Touch of Death"
+      },
+      {
+       "level": 6,
+       "name": "Inescapable Destruction"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Improved Reaper"
+      }
+     ]
+    },
+    {
+     "id": "forge",
+     "name": "Forge Domain",
+     "source": "XGE",
+     "blurb": "Smith-priests of gods of craft and fire.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 1,
+       "name": "Blessing of the Forge"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Artisan's Blessing"
+      },
+      {
+       "level": 6,
+       "name": "Soul of the Forge"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Saint of Forge and Fire"
+      }
+     ]
+    },
+    {
+     "id": "grave",
+     "name": "Grave Domain",
+     "source": "XGE",
+     "blurb": "Keepers of the line between life and death.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Circle of Mortality"
+      },
+      {
+       "level": 1,
+       "name": "Eyes of the Grave"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Path to the Grave"
+      },
+      {
+       "level": 6,
+       "name": "Sentinel at Death's Door"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Keeper of Souls"
+      }
+     ]
+    },
+    {
+     "id": "knowledge",
+     "name": "Knowledge Domain",
+     "source": "PHB",
+     "blurb": "Seekers of learning and secrets.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Blessings of Knowledge"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Knowledge of the Ages"
+      },
+      {
+       "level": 6,
+       "name": "Channel Divinity: Read Thoughts"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Visions of the Past"
+      }
+     ]
+    },
+    {
+     "id": "life",
+     "name": "Life Domain",
+     "source": "PHB",
+     "blurb": "Healers devoted to life in all its forms.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 1,
+       "name": "Disciple of Life"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Preserve Life"
+      },
+      {
+       "level": 6,
+       "name": "Blessed Healer"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Supreme Healing"
+      }
+     ]
+    },
+    {
+     "id": "light",
+     "name": "Light Domain",
+     "source": "PHB",
+     "blurb": "Bearers of radiant fire against the dark.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Cantrip"
+      },
+      {
+       "level": 1,
+       "name": "Warding Flare"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Radiance of the Dawn"
+      },
+      {
+       "level": 6,
+       "name": "Improved Flare"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Corona of Light"
+      }
+     ]
+    },
+    {
+     "id": "nature",
+     "name": "Nature Domain",
+     "source": "PHB",
+     "blurb": "Priests of the wild places and the beasts in them.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Acolyte of Nature"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Charm Animals and Plants"
+      },
+      {
+       "level": 6,
+       "name": "Dampen Elements"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Master of Nature"
+      }
+     ]
+    },
+    {
+     "id": "order",
+     "name": "Order Domain",
+     "source": "GGR",
+     "blurb": "Enforcers of law and rightful authority.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 1,
+       "name": "Voice of Authority"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Order's Demand"
+      },
+      {
+       "level": 6,
+       "name": "Embodiment of the Law"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Order's Wrath"
+      }
+     ]
+    },
+    {
+     "id": "peace",
+     "name": "Peace Domain",
+     "source": "TCE",
+     "blurb": "Peacemakers who bind allies together.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Implement of Peace"
+      },
+      {
+       "level": 1,
+       "name": "Emboldening Bond"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Balm of Peace"
+      },
+      {
+       "level": 6,
+       "name": "Protective Bond"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Expansive Bond"
+      }
+     ]
+    },
+    {
+     "id": "tempest",
+     "name": "Tempest Domain",
+     "source": "PHB",
+     "blurb": "Priests of storm, sea and sky.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 1,
+       "name": "Wrath of the Storm"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Destructive Wrath"
+      },
+      {
+       "level": 6,
+       "name": "Thunderbolt Strike"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Stormborn"
+      }
+     ]
+    },
+    {
+     "id": "trickery",
+     "name": "Trickery Domain",
+     "source": "PHB",
+     "blurb": "Servants of mischief and deception.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Blessing of the Trickster"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Invoke Duplicity"
+      },
+      {
+       "level": 6,
+       "name": "Channel Divinity: Cloak of Shadows"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Improved Duplicity"
+      }
+     ]
+    },
+    {
+     "id": "twilight",
+     "name": "Twilight Domain",
+     "source": "TCE",
+     "blurb": "Guardians of the boundary between light and dark.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 1,
+       "name": "Eyes of Night"
+      },
+      {
+       "level": 1,
+       "name": "Vigilant Blessing"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Twilight Sanctuary"
+      },
+      {
+       "level": 6,
+       "name": "Steps of Night"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Twilight Shroud"
+      }
+     ]
+    },
+    {
+     "id": "war",
+     "name": "War Domain",
+     "source": "PHB",
+     "blurb": "Champions of gods of battle.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 1,
+       "name": "War Priest"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Guided Strike"
+      },
+      {
+       "level": 6,
+       "name": "Channel Divinity: War God's Blessing"
+      },
+      {
+       "level": 8,
+       "name": "Divine Strike"
+      },
+      {
+       "level": 17,
+       "name": "Avatar of Battle"
+      }
+     ]
+    }
+   ],
+   "images": [],
+   "choices": []
+  },
+  {
+   "id": "druid",
+   "name": "Druid",
+   "hitDie": 8,
+   "blurb": "Keepers of the old faith who wield the power of nature and take the shapes of beasts.",
+   "abilityProficiencies": [
+    "INT",
+    "WIS"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor",
+     "Medium armor",
+     "Shields (non-metal)"
+    ],
+    "weapons": [
+     "Clubs",
+     "Daggers",
+     "Darts",
+     "Javelins",
+     "Maces",
+     "Quarterstaffs",
+     "Scimitars",
+     "Sickles",
+     "Slings",
+     "Spears"
+    ],
+    "tools": [
+     "Herbalism kit"
+    ],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "Animal Handling",
+      "Insight",
+      "Medicine",
+      "Nature",
+      "Perception",
+      "Religion",
+      "Survival"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Leather armor",
+     "An explorer's pack",
+     "A druidic focus"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Shield or weapon",
+      "options": [
+       "A wooden shield",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Melee weapon",
+      "options": [
+       "A scimitar",
+       {
+        "label": "Any simple melee weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     }
+    ],
+    "goldAlternative": "2d4 × 10 gp"
+   },
+   "subclassLevel": 2,
+   "subclassLabel": "Druid Circle",
+   "features": [
+    {
+     "level": 1,
+     "name": "Druidic"
+    },
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 2,
+     "name": "Wild Shape"
+    },
+    {
+     "level": 2,
+     "name": "Druid Circle"
+    },
+    {
+     "level": 4,
+     "name": "Wild Shape Improvement"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Wild Shape Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Timeless Body"
+    },
+    {
+     "level": 18,
+     "name": "Beast Spells"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Archdruid"
+    }
+   ],
+   "choices": [
+    {
+     "id": "familiar",
+     "label": "Familiar",
+     "level": 1,
+     "type": "text",
+     "optional": true,
+     "hint": "Optional. The creature and its name."
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "dreams",
+     "name": "Circle of Dreams",
+     "source": "XGE",
+     "blurb": "Druids tied to the Feywild who heal and guide.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Balm of the Summer Court"
+      },
+      {
+       "level": 6,
+       "name": "Hearth of Moonlight and Shadow"
+      },
+      {
+       "level": 10,
+       "name": "Hidden Paths"
+      },
+      {
+       "level": 14,
+       "name": "Walker in Dreams"
+      }
+     ]
+    },
+    {
+     "id": "land",
+     "name": "Circle of the Land",
+     "source": "PHB",
+     "blurb": "Mystics who draw magic from the land they were initiated in.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Bonus Cantrip"
+      },
+      {
+       "level": 2,
+       "name": "Natural Recovery"
+      },
+      {
+       "level": 3,
+       "name": "Circle Spells"
+      },
+      {
+       "level": 6,
+       "name": "Land's Stride"
+      },
+      {
+       "level": 10,
+       "name": "Nature's Ward"
+      },
+      {
+       "level": 14,
+       "name": "Nature's Sanctuary"
+      }
+     ],
+     "choices": [
+      {
+       "id": "land",
+       "label": "Circle land",
+       "level": 2,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Arctic",
+        "Coast",
+        "Desert",
+        "Forest",
+        "Grassland",
+        "Mountain",
+        "Swamp",
+        "Underdark"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "moon",
+     "name": "Circle of the Moon",
+     "source": "PHB",
+     "blurb": "Shapeshifters who take on ever more dangerous forms.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Combat Wild Shape"
+      },
+      {
+       "level": 2,
+       "name": "Circle Forms"
+      },
+      {
+       "level": 6,
+       "name": "Primal Strike"
+      },
+      {
+       "level": 10,
+       "name": "Elemental Wild Shape"
+      },
+      {
+       "level": 14,
+       "name": "Thousand Forms"
+      }
+     ]
+    },
+    {
+     "id": "shepherd",
+     "name": "Circle of the Shepherd",
+     "source": "XGE",
+     "blurb": "Protectors of beasts and fey who call on spirits for aid.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Speech of the Woods"
+      },
+      {
+       "level": 2,
+       "name": "Spirit Totem"
+      },
+      {
+       "level": 6,
+       "name": "Mighty Summoner"
+      },
+      {
+       "level": 10,
+       "name": "Guardian Spirit"
+      },
+      {
+       "level": 14,
+       "name": "Faithful Summons"
+      }
+     ]
+    },
+    {
+     "id": "spores",
+     "name": "Circle of Spores",
+     "source": "GGR",
+     "blurb": "Druids who find beauty in decay and command fungal growth.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Circle Spells"
+      },
+      {
+       "level": 2,
+       "name": "Halo of Spores"
+      },
+      {
+       "level": 2,
+       "name": "Symbiotic Entity"
+      },
+      {
+       "level": 6,
+       "name": "Fungal Infestation"
+      },
+      {
+       "level": 10,
+       "name": "Spreading Spores"
+      },
+      {
+       "level": 14,
+       "name": "Fungal Body"
+      }
+     ]
+    },
+    {
+     "id": "stars",
+     "name": "Circle of Stars",
+     "source": "TCE",
+     "blurb": "Star-readers who draw power from the constellations.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Star Map"
+      },
+      {
+       "level": 2,
+       "name": "Starry Form"
+      },
+      {
+       "level": 6,
+       "name": "Cosmic Omen"
+      },
+      {
+       "level": 10,
+       "name": "Twinkling Constellations"
+      },
+      {
+       "level": 14,
+       "name": "Full of Stars"
+      }
+     ]
+    },
+    {
+     "id": "wildfire",
+     "name": "Circle of Wildfire",
+     "source": "TCE",
+     "blurb": "Druids of fire's destruction and renewal, bonded to a wildfire spirit.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Circle Spells"
+      },
+      {
+       "level": 2,
+       "name": "Summon Wildfire Spirit"
+      },
+      {
+       "level": 6,
+       "name": "Enhanced Bond"
+      },
+      {
+       "level": 10,
+       "name": "Cauterizing Flames"
+      },
+      {
+       "level": 14,
+       "name": "Blazing Revival"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "fighter",
+   "name": "Fighter",
+   "hitDie": 10,
+   "blurb": "Masters of weapons and armor, trained for every kind of fight.",
+   "abilityProficiencies": [
+    "STR",
+    "CON"
+   ],
+   "proficiencies": {
+    "armor": [
+     "All armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Acrobatics",
+      "Animal Handling",
+      "Athletics",
+      "History",
+      "Insight",
+      "Intimidation",
+      "Perception",
+      "Survival"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Armor",
+      "options": [
+       "Chain mail",
+       "Leather armor, a longbow and 20 arrows"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Weapons",
+      "options": [
+       {
+        "label": "A martial weapon and a shield",
+        "specify": "Which weapon?"
+       },
+       {
+        "label": "Two martial weapons",
+        "specify": "Which two?"
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Ranged",
+      "options": [
+       "A light crossbow and 20 bolts",
+       "Two handaxes"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "Pack",
+      "options": [
+       "A dungeoneer's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Martial Archetype",
+   "features": [
+    {
+     "level": 1,
+     "name": "Fighting Style"
+    },
+    {
+     "level": 1,
+     "name": "Second Wind"
+    },
+    {
+     "level": 2,
+     "name": "Action Surge (one use)"
+    },
+    {
+     "level": 3,
+     "name": "Martial Archetype"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Extra Attack"
+    },
+    {
+     "level": 6,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 9,
+     "name": "Indomitable (one use)"
+    },
+    {
+     "level": 11,
+     "name": "Extra Attack (2)"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 13,
+     "name": "Indomitable (two uses)"
+    },
+    {
+     "level": 14,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Action Surge (two uses)"
+    },
+    {
+     "level": 17,
+     "name": "Indomitable (three uses)"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Extra Attack (3)"
+    }
+   ],
+   "choices": [
+    {
+     "id": "fighting-style",
+     "label": "Fighting Style",
+     "level": 1,
+     "type": "pick",
+     "count": 1,
+     "options": [
+      "Archery",
+      "Blind Fighting",
+      "Defense",
+      "Dueling",
+      "Great Weapon Fighting",
+      "Interception",
+      "Protection",
+      "Superior Technique",
+      "Thrown Weapon Fighting",
+      "Two-Weapon Fighting",
+      "Unarmed Fighting"
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "arcane-archer",
+     "name": "Arcane Archer",
+     "source": "XGE",
+     "blurb": "Archers who weave magic into every arrow.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Arcane Archer Lore"
+      },
+      {
+       "level": 3,
+       "name": "Arcane Shot"
+      },
+      {
+       "level": 7,
+       "name": "Magic Arrow"
+      },
+      {
+       "level": 7,
+       "name": "Curving Shot"
+      },
+      {
+       "level": 15,
+       "name": "Ever-Ready Shot"
+      }
+     ],
+     "choices": [
+      {
+       "id": "arcane-shots",
+       "label": "Arcane Shot options",
+       "level": 3,
+       "type": "pick",
+       "count": {
+        "3": 2,
+        "7": 3,
+        "10": 4,
+        "15": 5,
+        "18": 6
+       },
+       "options": [
+        "Banishing Arrow",
+        "Beguiling Arrow",
+        "Bursting Arrow",
+        "Enfeebling Arrow",
+        "Grasping Arrow",
+        "Piercing Arrow",
+        "Seeking Arrow",
+        "Shadow Arrow"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "banneret",
+     "name": "Banneret (Purple Dragon Knight)",
+     "source": "SCAG",
+     "blurb": "Knights who lead from the front and rally their allies.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Rallying Cry"
+      },
+      {
+       "level": 7,
+       "name": "Royal Envoy"
+      },
+      {
+       "level": 10,
+       "name": "Inspiring Surge"
+      },
+      {
+       "level": 15,
+       "name": "Bulwark"
+      }
+     ]
+    },
+    {
+     "id": "battle-master",
+     "name": "Battle Master",
+     "source": "PHB",
+     "blurb": "Tacticians who turn combat into an art of maneuvers.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Combat Superiority"
+      },
+      {
+       "level": 3,
+       "name": "Student of War"
+      },
+      {
+       "level": 7,
+       "name": "Know Your Enemy"
+      },
+      {
+       "level": 10,
+       "name": "Improved Combat Superiority"
+      },
+      {
+       "level": 15,
+       "name": "Relentless"
+      },
+      {
+       "level": 18,
+       "name": "Improved Combat Superiority (d12)"
+      }
+     ],
+     "choices": [
+      {
+       "id": "maneuvers",
+       "label": "Maneuvers",
+       "level": 3,
+       "type": "pick",
+       "count": {
+        "3": 3,
+        "7": 5,
+        "10": 7,
+        "15": 9
+       },
+       "options": [
+        "Ambush",
+        "Bait and Switch",
+        "Brace",
+        "Commander's Strike",
+        "Commanding Presence",
+        "Disarming Attack",
+        "Distracting Strike",
+        "Evasive Footwork",
+        "Feinting Attack",
+        "Goading Attack",
+        "Grappling Strike",
+        "Lunging Attack",
+        "Maneuvering Attack",
+        "Menacing Attack",
+        "Parry",
+        "Precision Attack",
+        "Pushing Attack",
+        "Quick Toss",
+        "Rally",
+        "Riposte",
+        "Sweeping Attack",
+        "Tactical Assessment",
+        "Trip Attack"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cavalier",
+     "name": "Cavalier",
+     "source": "XGE",
+     "blurb": "Mounted warriors who protect their allies and lock down foes.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 3,
+       "name": "Born to the Saddle"
+      },
+      {
+       "level": 3,
+       "name": "Unwavering Mark"
+      },
+      {
+       "level": 7,
+       "name": "Warding Maneuver"
+      },
+      {
+       "level": 10,
+       "name": "Hold the Line"
+      },
+      {
+       "level": 15,
+       "name": "Ferocious Charger"
+      },
+      {
+       "level": 18,
+       "name": "Vigilant Defender"
+      }
+     ]
+    },
+    {
+     "id": "champion",
+     "name": "Champion",
+     "source": "PHB",
+     "blurb": "Raw physical excellence honed to deadly precision.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Improved Critical"
+      },
+      {
+       "level": 7,
+       "name": "Remarkable Athlete"
+      },
+      {
+       "level": 10,
+       "name": "Additional Fighting Style"
+      },
+      {
+       "level": 15,
+       "name": "Superior Critical"
+      },
+      {
+       "level": 18,
+       "name": "Survivor"
+      }
+     ],
+     "choices": [
+      {
+       "id": "fighting-style-2",
+       "label": "Additional Fighting Style",
+       "level": 10,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Archery",
+        "Blind Fighting",
+        "Defense",
+        "Dueling",
+        "Great Weapon Fighting",
+        "Interception",
+        "Protection",
+        "Superior Technique",
+        "Thrown Weapon Fighting",
+        "Two-Weapon Fighting",
+        "Unarmed Fighting"
+       ],
+       "notSameAs": "c-fighting-style"
+      }
+     ]
+    },
+    {
+     "id": "echo-knight",
+     "name": "Echo Knight",
+     "source": "EGW",
+     "blurb": "Fighters who summon echoes of themselves from other timelines.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Manifest Echo"
+      },
+      {
+       "level": 3,
+       "name": "Unleash Incarnation"
+      },
+      {
+       "level": 7,
+       "name": "Echo Avatar"
+      },
+      {
+       "level": 10,
+       "name": "Shadow Martyr"
+      },
+      {
+       "level": 15,
+       "name": "Reclaim Potential"
+      },
+      {
+       "level": 18,
+       "name": "Legion of One"
+      }
+     ]
+    },
+    {
+     "id": "eldritch-knight",
+     "name": "Eldritch Knight",
+     "source": "PHB",
+     "blurb": "Warriors who blend martial skill with wizard magic.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Spellcasting"
+      },
+      {
+       "level": 3,
+       "name": "Weapon Bond"
+      },
+      {
+       "level": 7,
+       "name": "War Magic"
+      },
+      {
+       "level": 10,
+       "name": "Eldritch Strike"
+      },
+      {
+       "level": 15,
+       "name": "Arcane Charge"
+      },
+      {
+       "level": 18,
+       "name": "Improved War Magic"
+      }
+     ]
+    },
+    {
+     "id": "psi-warrior",
+     "name": "Psi Warrior",
+     "source": "TCE",
+     "blurb": "Fighters who back every blow with psionic force.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Psionic Power"
+      },
+      {
+       "level": 7,
+       "name": "Telekinetic Adept"
+      },
+      {
+       "level": 10,
+       "name": "Guarded Mind"
+      },
+      {
+       "level": 15,
+       "name": "Bulwark of Force"
+      },
+      {
+       "level": 18,
+       "name": "Telekinetic Master"
+      }
+     ]
+    },
+    {
+     "id": "rune-knight",
+     "name": "Rune Knight",
+     "source": "TCE",
+     "blurb": "Warriors who wield the rune magic of giants.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Rune Carver"
+      },
+      {
+       "level": 3,
+       "name": "Giant's Might"
+      },
+      {
+       "level": 7,
+       "name": "Runic Shield"
+      },
+      {
+       "level": 10,
+       "name": "Great Stature"
+      },
+      {
+       "level": 15,
+       "name": "Master of Runes"
+      },
+      {
+       "level": 18,
+       "name": "Runic Juggernaut"
+      }
+     ],
+     "choices": [
+      {
+       "id": "runes",
+       "label": "Runes",
+       "level": 3,
+       "type": "pick",
+       "count": {
+        "3": 2,
+        "7": 3,
+        "10": 4,
+        "15": 5
+       },
+       "options": [
+        "Cloud Rune",
+        "Fire Rune",
+        "Frost Rune",
+        "Stone Rune",
+        {
+         "name": "Hill Rune",
+         "level": 7
+        },
+        {
+         "name": "Storm Rune",
+         "level": 7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "samurai",
+     "name": "Samurai",
+     "source": "XGE",
+     "blurb": "Indomitable fighters driven by an unbreakable spirit.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 3,
+       "name": "Fighting Spirit"
+      },
+      {
+       "level": 7,
+       "name": "Elegant Courtier"
+      },
+      {
+       "level": 10,
+       "name": "Tireless Spirit"
+      },
+      {
+       "level": 15,
+       "name": "Rapid Strike"
+      },
+      {
+       "level": 18,
+       "name": "Strength before Death"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "monk",
+   "name": "Monk",
+   "hitDie": 8,
+   "blurb": "Martial artists who channel ki through disciplined body and mind.",
+   "abilityProficiencies": [
+    "STR",
+    "DEX"
+   ],
+   "proficiencies": {
+    "armor": [],
+    "weapons": [
+     "Simple weapons",
+     "Shortswords"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Acrobatics",
+      "Athletics",
+      "History",
+      "Insight",
+      "Religion",
+      "Stealth"
+     ]
+    },
+    {
+     "id": "tool",
+     "label": "Artisan's tool or musical instrument",
+     "count": 1,
+     "from": "list:artisanOrInstrument"
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "10 darts"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A shortsword",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Pack",
+      "options": [
+       "A dungeoneer's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Monastic Tradition",
+   "features": [
+    {
+     "level": 1,
+     "name": "Unarmored Defense"
+    },
+    {
+     "level": 1,
+     "name": "Martial Arts"
+    },
+    {
+     "level": 2,
+     "name": "Ki"
+    },
+    {
+     "level": 2,
+     "name": "Unarmored Movement"
+    },
+    {
+     "level": 3,
+     "name": "Monastic Tradition"
+    },
+    {
+     "level": 3,
+     "name": "Deflect Missiles"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 4,
+     "name": "Slow Fall"
+    },
+    {
+     "level": 5,
+     "name": "Extra Attack"
+    },
+    {
+     "level": 5,
+     "name": "Stunning Strike"
+    },
+    {
+     "level": 6,
+     "name": "Ki-Empowered Strikes"
+    },
+    {
+     "level": 7,
+     "name": "Evasion"
+    },
+    {
+     "level": 7,
+     "name": "Stillness of Mind"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 9,
+     "name": "Unarmored Movement Improvement"
+    },
+    {
+     "level": 10,
+     "name": "Purity of Body"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 13,
+     "name": "Tongue of the Sun and Moon"
+    },
+    {
+     "level": 14,
+     "name": "Diamond Soul"
+    },
+    {
+     "level": 15,
+     "name": "Timeless Body"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Empty Body"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Perfect Self"
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "ascendant-dragon",
+     "name": "Way of the Ascendant Dragon",
+     "source": "FTD",
+     "blurb": "Monks who emulate the might of dragons.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Draconic Disciple"
+      },
+      {
+       "level": 3,
+       "name": "Breath of the Dragon"
+      },
+      {
+       "level": 6,
+       "name": "Wings Unfurled"
+      },
+      {
+       "level": 11,
+       "name": "Aspect of the Wyrm"
+      },
+      {
+       "level": 17,
+       "name": "Ascendant Aspect"
+      }
+     ]
+    },
+    {
+     "id": "astral-self",
+     "name": "Way of the Astral Self",
+     "source": "TCE",
+     "blurb": "Monks who manifest their true astral form.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Arms of the Astral Self"
+      },
+      {
+       "level": 6,
+       "name": "Visage of the Astral Self"
+      },
+      {
+       "level": 11,
+       "name": "Body of the Astral Self"
+      },
+      {
+       "level": 17,
+       "name": "Awakened Astral Self"
+      }
+     ]
+    },
+    {
+     "id": "drunken-master",
+     "name": "Way of the Drunken Master",
+     "source": "XGE",
+     "blurb": "Unpredictable fighters who sway like a drunk.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Drunken Technique"
+      },
+      {
+       "level": 6,
+       "name": "Tipsy Sway"
+      },
+      {
+       "level": 11,
+       "name": "Drunkard's Luck"
+      },
+      {
+       "level": 17,
+       "name": "Intoxicated Frenzy"
+      }
+     ]
+    },
+    {
+     "id": "four-elements",
+     "name": "Way of the Four Elements",
+     "source": "PHB",
+     "blurb": "Monks who bend the elements with ki.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Disciple of the Elements"
+      },
+      {
+       "level": 6,
+       "name": "Elemental Discipline"
+      },
+      {
+       "level": 11,
+       "name": "Elemental Discipline"
+      },
+      {
+       "level": 17,
+       "name": "Elemental Discipline"
+      }
+     ]
+    },
+    {
+     "id": "kensei",
+     "name": "Way of the Kensei",
+     "source": "XGE",
+     "blurb": "Monks who make chosen weapons extensions of themselves.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Path of the Kensei"
+      },
+      {
+       "level": 6,
+       "name": "One with the Blade"
+      },
+      {
+       "level": 11,
+       "name": "Sharpen the Blade"
+      },
+      {
+       "level": 17,
+       "name": "Unerring Accuracy"
+      }
+     ]
+    },
+    {
+     "id": "long-death",
+     "name": "Way of the Long Death",
+     "source": "SCAG",
+     "blurb": "Monks obsessed with the meaning and mechanics of dying.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Touch of Death"
+      },
+      {
+       "level": 6,
+       "name": "Hour of Reaping"
+      },
+      {
+       "level": 11,
+       "name": "Mastery of Death"
+      },
+      {
+       "level": 17,
+       "name": "Touch of the Long Death"
+      }
+     ]
+    },
+    {
+     "id": "mercy",
+     "name": "Way of Mercy",
+     "source": "TCE",
+     "blurb": "Masked healers who can also end a life with a touch.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Implements of Mercy"
+      },
+      {
+       "level": 3,
+       "name": "Hand of Healing"
+      },
+      {
+       "level": 3,
+       "name": "Hand of Harm"
+      },
+      {
+       "level": 6,
+       "name": "Physician's Touch"
+      },
+      {
+       "level": 11,
+       "name": "Flurry of Healing and Harm"
+      },
+      {
+       "level": 17,
+       "name": "Hand of Ultimate Mercy"
+      }
+     ]
+    },
+    {
+     "id": "open-hand",
+     "name": "Way of the Open Hand",
+     "source": "PHB",
+     "blurb": "Masters of unarmed combat.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Open Hand Technique"
+      },
+      {
+       "level": 6,
+       "name": "Wholeness of Body"
+      },
+      {
+       "level": 11,
+       "name": "Tranquility"
+      },
+      {
+       "level": 17,
+       "name": "Quivering Palm"
+      }
+     ]
+    },
+    {
+     "id": "shadow",
+     "name": "Way of Shadow",
+     "source": "PHB",
+     "blurb": "Ninja-like monks of stealth and darkness.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Shadow Arts"
+      },
+      {
+       "level": 6,
+       "name": "Shadow Step"
+      },
+      {
+       "level": 11,
+       "name": "Cloak of Shadows"
+      },
+      {
+       "level": 17,
+       "name": "Opportunist"
+      }
+     ]
+    },
+    {
+     "id": "sun-soul",
+     "name": "Way of the Sun Soul",
+     "source": "XGE",
+     "blurb": "Monks who hurl bolts of radiant life force.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Radiant Sun Bolt"
+      },
+      {
+       "level": 6,
+       "name": "Searing Arc Strike"
+      },
+      {
+       "level": 11,
+       "name": "Searing Sunburst"
+      },
+      {
+       "level": 17,
+       "name": "Sun Shield"
+      }
+     ]
+    }
+   ],
+   "images": [],
+   "choices": []
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin",
+   "hitDie": 10,
+   "blurb": "Holy warriors bound by a sacred oath.",
+   "abilityProficiencies": [
+    "WIS",
+    "CHA"
+   ],
+   "proficiencies": {
+    "armor": [
+     "All armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Athletics",
+      "Insight",
+      "Intimidation",
+      "Medicine",
+      "Persuasion",
+      "Religion"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Chain mail",
+     "A holy symbol"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapons",
+      "options": [
+       {
+        "label": "A martial weapon and a shield",
+        "specify": "Which weapon?"
+       },
+       {
+        "label": "Two martial weapons",
+        "specify": "Which two?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Second weapon",
+      "options": [
+       "Five javelins",
+       {
+        "label": "Any simple melee weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A priest's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Sacred Oath",
+   "features": [
+    {
+     "level": 1,
+     "name": "Divine Sense"
+    },
+    {
+     "level": 1,
+     "name": "Lay on Hands"
+    },
+    {
+     "level": 2,
+     "name": "Fighting Style"
+    },
+    {
+     "level": 2,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 2,
+     "name": "Divine Smite"
+    },
+    {
+     "level": 3,
+     "name": "Divine Health"
+    },
+    {
+     "level": 3,
+     "name": "Sacred Oath"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Extra Attack"
+    },
+    {
+     "level": 6,
+     "name": "Aura of Protection"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 10,
+     "name": "Aura of Courage"
+    },
+    {
+     "level": 11,
+     "name": "Improved Divine Smite"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 14,
+     "name": "Cleansing Touch"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Aura Improvements"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    }
+   ],
+   "choices": [
+    {
+     "id": "fighting-style",
+     "label": "Fighting Style",
+     "level": 2,
+     "type": "pick",
+     "count": 1,
+     "options": [
+      "Blessed Warrior",
+      "Blind Fighting",
+      "Defense",
+      "Dueling",
+      "Great Weapon Fighting",
+      "Interception",
+      "Protection"
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "ancients",
+     "name": "Oath of the Ancients",
+     "source": "PHB",
+     "blurb": "Protectors of light, life and joy against the dark.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Nature's Wrath"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Turn the Faithless"
+      },
+      {
+       "level": 7,
+       "name": "Aura of Warding"
+      },
+      {
+       "level": 15,
+       "name": "Undying Sentinel"
+      },
+      {
+       "level": 20,
+       "name": "Elder Champion"
+      }
+     ]
+    },
+    {
+     "id": "conquest",
+     "name": "Oath of Conquest",
+     "source": "XGE",
+     "blurb": "Paladins who crush chaos under an iron rule.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Conquering Presence"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Guided Strike"
+      },
+      {
+       "level": 7,
+       "name": "Aura of Conquest"
+      },
+      {
+       "level": 15,
+       "name": "Scornful Rebuke"
+      },
+      {
+       "level": 20,
+       "name": "Invincible Conqueror"
+      }
+     ]
+    },
+    {
+     "id": "crown",
+     "name": "Oath of the Crown",
+     "source": "SCAG",
+     "blurb": "Sworn servants of civilization and the law.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Champion Challenge"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Turn the Tide"
+      },
+      {
+       "level": 7,
+       "name": "Divine Allegiance"
+      },
+      {
+       "level": 15,
+       "name": "Unyielding Spirit"
+      },
+      {
+       "level": 20,
+       "name": "Exalted Champion"
+      }
+     ]
+    },
+    {
+     "id": "devotion",
+     "name": "Oath of Devotion",
+     "source": "PHB",
+     "blurb": "The classic knight in shining armor.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Sacred Weapon"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Turn the Unholy"
+      },
+      {
+       "level": 7,
+       "name": "Aura of Devotion"
+      },
+      {
+       "level": 15,
+       "name": "Purity of Spirit"
+      },
+      {
+       "level": 20,
+       "name": "Holy Nimbus"
+      }
+     ]
+    },
+    {
+     "id": "glory",
+     "name": "Oath of Glory",
+     "source": "MOT",
+     "blurb": "Heroes destined for legendary deeds.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Peerless Athlete"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Inspiring Smite"
+      },
+      {
+       "level": 7,
+       "name": "Aura of Alacrity"
+      },
+      {
+       "level": 15,
+       "name": "Glorious Defense"
+      },
+      {
+       "level": 20,
+       "name": "Living Legend"
+      }
+     ]
+    },
+    {
+     "id": "oathbreaker",
+     "name": "Oathbreaker",
+     "source": "DMG",
+     "blurb": "Paladins who broke their vows to serve darker ambitions.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Control Undead"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Dreadful Aspect"
+      },
+      {
+       "level": 7,
+       "name": "Aura of Hate"
+      },
+      {
+       "level": 15,
+       "name": "Supernatural Resistance"
+      },
+      {
+       "level": 20,
+       "name": "Dread Lord"
+      }
+     ]
+    },
+    {
+     "id": "redemption",
+     "name": "Oath of Redemption",
+     "source": "XGE",
+     "blurb": "Paladins who believe anyone can be saved.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Emissary of Peace"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Rebuke the Violent"
+      },
+      {
+       "level": 7,
+       "name": "Aura of the Guardian"
+      },
+      {
+       "level": 15,
+       "name": "Protective Spirit"
+      },
+      {
+       "level": 20,
+       "name": "Emissary of Redemption"
+      }
+     ]
+    },
+    {
+     "id": "vengeance",
+     "name": "Oath of Vengeance",
+     "source": "PHB",
+     "blurb": "Avengers who punish the wicked at any cost.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Abjure Enemy"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Vow of Enmity"
+      },
+      {
+       "level": 7,
+       "name": "Relentless Avenger"
+      },
+      {
+       "level": 15,
+       "name": "Soul of Vengeance"
+      },
+      {
+       "level": 20,
+       "name": "Avenging Angel"
+      }
+     ]
+    },
+    {
+     "id": "watchers",
+     "name": "Oath of the Watchers",
+     "source": "TCE",
+     "blurb": "Guardians against threats from beyond the world.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Oath Spells"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Watcher's Will"
+      },
+      {
+       "level": 3,
+       "name": "Channel Divinity: Abjure the Extraplanar"
+      },
+      {
+       "level": 7,
+       "name": "Aura of the Sentinel"
+      },
+      {
+       "level": 15,
+       "name": "Vigilant Rebuke"
+      },
+      {
+       "level": 20,
+       "name": "Mortal Bulwark"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "ranger",
+   "name": "Ranger",
+   "hitDie": 10,
+   "blurb": "Hunters and trackers of the wild frontier.",
+   "abilityProficiencies": [
+    "STR",
+    "DEX"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor",
+     "Medium armor",
+     "Shields"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Martial weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 3,
+     "from": [
+      "Animal Handling",
+      "Athletics",
+      "Insight",
+      "Investigation",
+      "Nature",
+      "Perception",
+      "Stealth",
+      "Survival"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "A longbow and a quiver of 20 arrows"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Armor",
+      "options": [
+       "Scale mail",
+       "Leather armor"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Weapons",
+      "options": [
+       "Two shortswords",
+       {
+        "label": "Two simple melee weapons",
+        "specify": "Which two?"
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A dungeoneer's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "5d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Ranger Archetype",
+   "features": [
+    {
+     "level": 1,
+     "name": "Favored Enemy"
+    },
+    {
+     "level": 1,
+     "name": "Natural Explorer"
+    },
+    {
+     "level": 2,
+     "name": "Fighting Style"
+    },
+    {
+     "level": 2,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 3,
+     "name": "Ranger Archetype"
+    },
+    {
+     "level": 3,
+     "name": "Primeval Awareness"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Extra Attack"
+    },
+    {
+     "level": 6,
+     "name": "Favored Enemy and Natural Explorer improvements"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Land's Stride"
+    },
+    {
+     "level": 10,
+     "name": "Natural Explorer improvement"
+    },
+    {
+     "level": 10,
+     "name": "Hide in Plain Sight"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 14,
+     "name": "Favored Enemy improvement"
+    },
+    {
+     "level": 14,
+     "name": "Vanish"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Feral Senses"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Foe Slayer"
+    }
+   ],
+   "choices": [
+    {
+     "id": "favored-enemy",
+     "label": "Favored Enemy",
+     "level": 1,
+     "type": "pick",
+     "count": {
+      "1": 1,
+      "6": 2,
+      "14": 3
+     },
+     "options": [
+      "Aberrations",
+      "Beasts",
+      "Celestials",
+      "Constructs",
+      "Dragons",
+      "Elementals",
+      "Fey",
+      "Fiends",
+      "Giants",
+      "Monstrosities",
+      "Oozes",
+      "Plants",
+      "Undead",
+      "Two kinds of humanoid"
+     ]
+    },
+    {
+     "id": "natural-explorer",
+     "label": "Favored terrain (Natural Explorer)",
+     "level": 1,
+     "type": "pick",
+     "count": {
+      "1": 1,
+      "6": 2,
+      "10": 3
+     },
+     "options": [
+      "Arctic",
+      "Coast",
+      "Desert",
+      "Forest",
+      "Grassland",
+      "Mountain",
+      "Swamp",
+      "Underdark"
+     ]
+    },
+    {
+     "id": "fighting-style",
+     "label": "Fighting Style",
+     "level": 2,
+     "type": "pick",
+     "count": 1,
+     "options": [
+      "Archery",
+      "Blind Fighting",
+      "Defense",
+      "Druidic Warrior",
+      "Dueling",
+      "Thrown Weapon Fighting",
+      "Two-Weapon Fighting"
+     ]
+    },
+    {
+     "id": "familiar",
+     "label": "Familiar",
+     "level": 1,
+     "type": "text",
+     "optional": true,
+     "hint": "Optional. The creature and its name."
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "beast-master",
+     "name": "Beast Master",
+     "source": "PHB",
+     "blurb": "Rangers bonded with an animal companion.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Ranger's Companion"
+      },
+      {
+       "level": 7,
+       "name": "Exceptional Training"
+      },
+      {
+       "level": 11,
+       "name": "Bestial Fury"
+      },
+      {
+       "level": 15,
+       "name": "Share Spells"
+      }
+     ]
+    },
+    {
+     "id": "drakewarden",
+     "name": "Drakewarden",
+     "source": "FTD",
+     "blurb": "Rangers bonded with a growing drake.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Draconic Gift"
+      },
+      {
+       "level": 3,
+       "name": "Drake Companion"
+      },
+      {
+       "level": 7,
+       "name": "Bond of Fang and Scale"
+      },
+      {
+       "level": 11,
+       "name": "Drake's Breath"
+      },
+      {
+       "level": 15,
+       "name": "Perfected Bond"
+      }
+     ]
+    },
+    {
+     "id": "fey-wanderer",
+     "name": "Fey Wanderer",
+     "source": "TCE",
+     "blurb": "Rangers touched by the mirth and menace of the Feywild.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Fey Wanderer Magic"
+      },
+      {
+       "level": 3,
+       "name": "Dreadful Strikes"
+      },
+      {
+       "level": 3,
+       "name": "Otherworldly Glamour"
+      },
+      {
+       "level": 7,
+       "name": "Beguiling Twist"
+      },
+      {
+       "level": 11,
+       "name": "Fey Reinforcements"
+      },
+      {
+       "level": 15,
+       "name": "Misty Wanderer"
+      }
+     ]
+    },
+    {
+     "id": "gloom-stalker",
+     "name": "Gloom Stalker",
+     "source": "XGE",
+     "blurb": "Hunters at home in the deepest dark.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Gloom Stalker Magic"
+      },
+      {
+       "level": 3,
+       "name": "Dread Ambusher"
+      },
+      {
+       "level": 3,
+       "name": "Umbral Sight"
+      },
+      {
+       "level": 7,
+       "name": "Iron Mind"
+      },
+      {
+       "level": 11,
+       "name": "Stalker's Flurry"
+      },
+      {
+       "level": 15,
+       "name": "Shadowy Dodge"
+      }
+     ]
+    },
+    {
+     "id": "horizon-walker",
+     "name": "Horizon Walker",
+     "source": "XGE",
+     "blurb": "Guardians against threats that slip between the planes.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Horizon Walker Magic"
+      },
+      {
+       "level": 3,
+       "name": "Detect Portal"
+      },
+      {
+       "level": 3,
+       "name": "Planar Warrior"
+      },
+      {
+       "level": 7,
+       "name": "Ethereal Step"
+      },
+      {
+       "level": 11,
+       "name": "Distant Strike"
+      },
+      {
+       "level": 15,
+       "name": "Spectral Defense"
+      }
+     ]
+    },
+    {
+     "id": "hunter",
+     "name": "Hunter",
+     "source": "PHB",
+     "blurb": "Rangers who hunt the monsters that threaten civilization.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Hunter's Prey"
+      },
+      {
+       "level": 7,
+       "name": "Defensive Tactics"
+      },
+      {
+       "level": 11,
+       "name": "Multiattack"
+      },
+      {
+       "level": 15,
+       "name": "Superior Hunter's Defense"
+      }
+     ],
+     "choices": [
+      {
+       "id": "prey",
+       "label": "Hunter's Prey",
+       "level": 3,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Colossus Slayer",
+        "Giant Killer",
+        "Horde Breaker"
+       ]
+      },
+      {
+       "id": "tactics",
+       "label": "Defensive Tactics",
+       "level": 7,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Escape the Horde",
+        "Multiattack Defense",
+        "Steel Will"
+       ]
+      },
+      {
+       "id": "multiattack",
+       "label": "Multiattack",
+       "level": 11,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Volley",
+        "Whirlwind Attack"
+       ]
+      },
+      {
+       "id": "defense",
+       "label": "Superior Hunter's Defense",
+       "level": 15,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Evasion",
+        "Stand Against the Tide",
+        "Uncanny Dodge"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "monster-slayer",
+     "name": "Monster Slayer",
+     "source": "XGE",
+     "blurb": "Hunters of vampires, dragons and worse.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Monster Slayer Magic"
+      },
+      {
+       "level": 3,
+       "name": "Hunter's Sense"
+      },
+      {
+       "level": 3,
+       "name": "Slayer's Prey"
+      },
+      {
+       "level": 7,
+       "name": "Supernatural Defense"
+      },
+      {
+       "level": 11,
+       "name": "Magic-User's Nemesis"
+      },
+      {
+       "level": 15,
+       "name": "Slayer's Counter"
+      }
+     ]
+    },
+    {
+     "id": "swarmkeeper",
+     "name": "Swarmkeeper",
+     "source": "TCE",
+     "blurb": "Rangers who travel with a swarm of nature spirits.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Gathered Swarm"
+      },
+      {
+       "level": 3,
+       "name": "Swarmkeeper Magic"
+      },
+      {
+       "level": 7,
+       "name": "Writhing Tide"
+      },
+      {
+       "level": 11,
+       "name": "Mighty Swarm"
+      },
+      {
+       "level": 15,
+       "name": "Swarming Dispersal"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "rogue",
+   "name": "Rogue",
+   "hitDie": 8,
+   "blurb": "Skilled tricksters who rely on stealth, precision and nerve.",
+   "abilityProficiencies": [
+    "DEX",
+    "INT"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor"
+    ],
+    "weapons": [
+     "Simple weapons",
+     "Hand crossbows",
+     "Longswords",
+     "Rapiers",
+     "Shortswords"
+    ],
+    "tools": [
+     "Thieves' tools"
+    ],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 4,
+     "from": [
+      "Acrobatics",
+      "Athletics",
+      "Deception",
+      "Insight",
+      "Intimidation",
+      "Investigation",
+      "Perception",
+      "Performance",
+      "Persuasion",
+      "Sleight of Hand",
+      "Stealth"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Leather armor",
+     "Two daggers",
+     "Thieves' tools"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A rapier",
+       "A shortsword"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Second weapon",
+      "options": [
+       "A shortbow and a quiver of 20 arrows",
+       "A shortsword"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A burglar's pack",
+       "A dungeoneer's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "4d4 × 10 gp"
+   },
+   "subclassLevel": 3,
+   "subclassLabel": "Roguish Archetype",
+   "features": [
+    {
+     "level": 1,
+     "name": "Expertise"
+    },
+    {
+     "level": 1,
+     "name": "Sneak Attack"
+    },
+    {
+     "level": 1,
+     "name": "Thieves' Cant"
+    },
+    {
+     "level": 2,
+     "name": "Cunning Action"
+    },
+    {
+     "level": 3,
+     "name": "Roguish Archetype"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 5,
+     "name": "Uncanny Dodge"
+    },
+    {
+     "level": 6,
+     "name": "Expertise"
+    },
+    {
+     "level": 7,
+     "name": "Evasion"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 10,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 11,
+     "name": "Reliable Talent"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 14,
+     "name": "Blindsense"
+    },
+    {
+     "level": 15,
+     "name": "Slippery Mind"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Elusive"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Stroke of Luck"
+    }
+   ],
+   "choices": [
+    {
+     "id": "expertise",
+     "label": "Expertise",
+     "level": 1,
+     "type": "expertise",
+     "count": {
+      "1": 2,
+      "6": 4
+     },
+     "hint": "Double your proficiency bonus for these. Pick from skills you're proficient in.",
+     "extra": [
+      "Thieves' tools"
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "arcane-trickster",
+     "name": "Arcane Trickster",
+     "source": "PHB",
+     "blurb": "Rogues who add illusion and enchantment to their tricks.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Spellcasting"
+      },
+      {
+       "level": 3,
+       "name": "Mage Hand Legerdemain"
+      },
+      {
+       "level": 9,
+       "name": "Magical Ambush"
+      },
+      {
+       "level": 13,
+       "name": "Versatile Trickster"
+      },
+      {
+       "level": 17,
+       "name": "Spell Thief"
+      }
+     ]
+    },
+    {
+     "id": "assassin",
+     "name": "Assassin",
+     "source": "PHB",
+     "blurb": "Masters of disguise, poison and the killing blow.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Bonus Proficiencies"
+      },
+      {
+       "level": 3,
+       "name": "Assassinate"
+      },
+      {
+       "level": 9,
+       "name": "Infiltration Expertise"
+      },
+      {
+       "level": 13,
+       "name": "Impostor"
+      },
+      {
+       "level": 17,
+       "name": "Death Strike"
+      }
+     ]
+    },
+    {
+     "id": "inquisitive",
+     "name": "Inquisitive",
+     "source": "XGE",
+     "blurb": "Investigators who root out secrets and lies.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Ear for Deceit"
+      },
+      {
+       "level": 3,
+       "name": "Eye for Detail"
+      },
+      {
+       "level": 3,
+       "name": "Insightful Fighting"
+      },
+      {
+       "level": 9,
+       "name": "Steady Eye"
+      },
+      {
+       "level": 13,
+       "name": "Unerring Eye"
+      },
+      {
+       "level": 17,
+       "name": "Eye for Weakness"
+      }
+     ]
+    },
+    {
+     "id": "mastermind",
+     "name": "Mastermind",
+     "source": "XGE",
+     "blurb": "Schemers who pull strings from the shadows.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Master of Intrigue"
+      },
+      {
+       "level": 3,
+       "name": "Master of Tactics"
+      },
+      {
+       "level": 9,
+       "name": "Insightful Manipulator"
+      },
+      {
+       "level": 13,
+       "name": "Misdirection"
+      },
+      {
+       "level": 17,
+       "name": "Soul of Deceit"
+      }
+     ]
+    },
+    {
+     "id": "phantom",
+     "name": "Phantom",
+     "source": "TCE",
+     "blurb": "Rogues who walk the line between life and death.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Whispers of the Dead"
+      },
+      {
+       "level": 3,
+       "name": "Wails from the Grave"
+      },
+      {
+       "level": 9,
+       "name": "Tokens of the Departed"
+      },
+      {
+       "level": 13,
+       "name": "Ghost Walk"
+      },
+      {
+       "level": 17,
+       "name": "Death's Friend"
+      }
+     ]
+    },
+    {
+     "id": "scout",
+     "name": "Scout",
+     "source": "XGE",
+     "blurb": "Skirmishers and wilderness experts.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Skirmisher"
+      },
+      {
+       "level": 3,
+       "name": "Survivalist"
+      },
+      {
+       "level": 9,
+       "name": "Superior Mobility"
+      },
+      {
+       "level": 13,
+       "name": "Ambush Master"
+      },
+      {
+       "level": 17,
+       "name": "Sudden Strike"
+      }
+     ]
+    },
+    {
+     "id": "soulknife",
+     "name": "Soulknife",
+     "source": "TCE",
+     "blurb": "Rogues who strike with blades of psychic energy.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Psionic Power"
+      },
+      {
+       "level": 3,
+       "name": "Psychic Blades"
+      },
+      {
+       "level": 9,
+       "name": "Soul Blades"
+      },
+      {
+       "level": 13,
+       "name": "Psychic Veil"
+      },
+      {
+       "level": 17,
+       "name": "Rend Mind"
+      }
+     ]
+    },
+    {
+     "id": "swashbuckler",
+     "name": "Swashbuckler",
+     "source": "XGE",
+     "blurb": "Charming duelists with fancy footwork.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Fancy Footwork"
+      },
+      {
+       "level": 3,
+       "name": "Rakish Audacity"
+      },
+      {
+       "level": 9,
+       "name": "Panache"
+      },
+      {
+       "level": 13,
+       "name": "Elegant Maneuver"
+      },
+      {
+       "level": 17,
+       "name": "Master Duelist"
+      }
+     ]
+    },
+    {
+     "id": "thief",
+     "name": "Thief",
+     "source": "PHB",
+     "blurb": "Burglars, treasure hunters and second-story experts.",
+     "images": [],
+     "features": [
+      {
+       "level": 3,
+       "name": "Fast Hands"
+      },
+      {
+       "level": 3,
+       "name": "Second-Story Work"
+      },
+      {
+       "level": 9,
+       "name": "Supreme Sneak"
+      },
+      {
+       "level": 13,
+       "name": "Use Magic Device"
+      },
+      {
+       "level": 17,
+       "name": "Thief's Reflexes"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "sorcerer",
+   "name": "Sorcerer",
+   "hitDie": 6,
+   "blurb": "Spellcasters with magic in their blood.",
+   "abilityProficiencies": [
+    "CON",
+    "CHA"
+   ],
+   "proficiencies": {
+    "armor": [],
+    "weapons": [
+     "Daggers",
+     "Darts",
+     "Slings",
+     "Quarterstaffs",
+     "Light crossbows"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "Deception",
+      "Insight",
+      "Intimidation",
+      "Persuasion",
+      "Religion"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Two daggers"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A light crossbow and 20 bolts",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Focus",
+      "options": [
+       "A component pouch",
+       "An arcane focus"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A dungeoneer's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "3d4 × 10 gp"
+   },
+   "subclassLevel": 1,
+   "subclassLabel": "Sorcerous Origin",
+   "features": [
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 1,
+     "name": "Sorcerous Origin"
+    },
+    {
+     "level": 2,
+     "name": "Font of Magic"
+    },
+    {
+     "level": 3,
+     "name": "Metamagic"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 10,
+     "name": "Metamagic"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Metamagic"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Sorcerous Restoration"
+    }
+   ],
+   "choices": [
+    {
+     "id": "metamagic",
+     "label": "Metamagic",
+     "level": 3,
+     "type": "pick",
+     "count": {
+      "3": 2,
+      "10": 3,
+      "17": 4
+     },
+     "options": [
+      "Careful Spell",
+      "Distant Spell",
+      "Empowered Spell",
+      "Extended Spell",
+      "Heightened Spell",
+      "Quickened Spell",
+      "Seeking Spell",
+      "Subtle Spell",
+      "Transmuted Spell",
+      "Twinned Spell"
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "aberrant-mind",
+     "name": "Aberrant Mind",
+     "source": "TCE",
+     "blurb": "Psionic power seeded by something from beyond.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Psionic Spells"
+      },
+      {
+       "level": 1,
+       "name": "Telepathic Speech"
+      },
+      {
+       "level": 6,
+       "name": "Psionic Sorcery"
+      },
+      {
+       "level": 6,
+       "name": "Psychic Defenses"
+      },
+      {
+       "level": 14,
+       "name": "Revelation in Flesh"
+      },
+      {
+       "level": 18,
+       "name": "Warping Implosion"
+      }
+     ]
+    },
+    {
+     "id": "clockwork-soul",
+     "name": "Clockwork Soul",
+     "source": "TCE",
+     "blurb": "Magic of perfect order from the plane of Mechanus.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Clockwork Magic"
+      },
+      {
+       "level": 1,
+       "name": "Restore Balance"
+      },
+      {
+       "level": 6,
+       "name": "Bastion of Law"
+      },
+      {
+       "level": 14,
+       "name": "Trance of Order"
+      },
+      {
+       "level": 18,
+       "name": "Clockwork Cavalcade"
+      }
+     ]
+    },
+    {
+     "id": "divine-soul",
+     "name": "Divine Soul",
+     "source": "XGE",
+     "blurb": "A spark of the divine in your bloodline.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Divine Magic"
+      },
+      {
+       "level": 1,
+       "name": "Favored by the Gods"
+      },
+      {
+       "level": 6,
+       "name": "Empowered Healing"
+      },
+      {
+       "level": 14,
+       "name": "Otherworldly Wings"
+      },
+      {
+       "level": 18,
+       "name": "Unearthly Recovery"
+      }
+     ],
+     "choices": [
+      {
+       "id": "affinity",
+       "label": "Divine affinity",
+       "level": 1,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Good",
+        "Evil",
+        "Law",
+        "Chaos",
+        "Neutrality"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "draconic-bloodline",
+     "name": "Draconic Bloodline",
+     "source": "PHB",
+     "blurb": "Dragon blood runs in your veins.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Dragon Ancestor"
+      },
+      {
+       "level": 1,
+       "name": "Draconic Resilience"
+      },
+      {
+       "level": 6,
+       "name": "Elemental Affinity"
+      },
+      {
+       "level": 14,
+       "name": "Dragon Wings"
+      },
+      {
+       "level": 18,
+       "name": "Draconic Presence"
+      }
+     ],
+     "choices": [
+      {
+       "id": "ancestor",
+       "label": "Dragon Ancestor",
+       "level": 1,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Black (acid)",
+        "Blue (lightning)",
+        "Brass (fire)",
+        "Bronze (lightning)",
+        "Copper (acid)",
+        "Gold (fire)",
+        "Green (poison)",
+        "Red (fire)",
+        "Silver (cold)",
+        "White (cold)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lunar-sorcery",
+     "name": "Lunar Sorcery",
+     "source": "DSotDQ",
+     "blurb": "Magic drawn from the phases of the moons.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Lunar Embodiment"
+      },
+      {
+       "level": 1,
+       "name": "Moon Fire"
+      },
+      {
+       "level": 6,
+       "name": "Lunar Boons"
+      },
+      {
+       "level": 6,
+       "name": "Waxing and Waning"
+      },
+      {
+       "level": 14,
+       "name": "Lunar Empowerment"
+      },
+      {
+       "level": 18,
+       "name": "Lunar Phenomenon"
+      }
+     ],
+     "choices": [
+      {
+       "id": "phase",
+       "label": "Starting lunar phase",
+       "level": 1,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Full Moon",
+        "New Moon",
+        "Crescent Moon"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shadow-magic",
+     "name": "Shadow Magic",
+     "source": "XGE",
+     "blurb": "Power drawn from the Shadowfell.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Eyes of the Dark"
+      },
+      {
+       "level": 1,
+       "name": "Strength of the Grave"
+      },
+      {
+       "level": 3,
+       "name": "Hound of Ill Omen"
+      },
+      {
+       "level": 14,
+       "name": "Shadow Walk"
+      },
+      {
+       "level": 18,
+       "name": "Umbral Form"
+      }
+     ]
+    },
+    {
+     "id": "storm-sorcery",
+     "name": "Storm Sorcery",
+     "source": "XGE",
+     "blurb": "The fury of the storm lives inside you.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Wind Speaker"
+      },
+      {
+       "level": 1,
+       "name": "Tempestuous Magic"
+      },
+      {
+       "level": 6,
+       "name": "Heart of the Storm"
+      },
+      {
+       "level": 6,
+       "name": "Storm Guide"
+      },
+      {
+       "level": 14,
+       "name": "Storm's Fury"
+      },
+      {
+       "level": 18,
+       "name": "Wind Soul"
+      }
+     ]
+    },
+    {
+     "id": "wild-magic",
+     "name": "Wild Magic",
+     "source": "PHB",
+     "blurb": "Chaotic magic that surges unpredictably.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Wild Magic Surge"
+      },
+      {
+       "level": 1,
+       "name": "Tides of Chaos"
+      },
+      {
+       "level": 6,
+       "name": "Bend Luck"
+      },
+      {
+       "level": 14,
+       "name": "Controlled Chaos"
+      },
+      {
+       "level": 18,
+       "name": "Spell Bombardment"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "warlock",
+   "name": "Warlock",
+   "hitDie": 8,
+   "blurb": "Seekers of forbidden power granted by an otherworldly patron.",
+   "abilityProficiencies": [
+    "WIS",
+    "CHA"
+   ],
+   "proficiencies": {
+    "armor": [
+     "Light armor"
+    ],
+    "weapons": [
+     "Simple weapons"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "Deception",
+      "History",
+      "Intimidation",
+      "Investigation",
+      "Nature",
+      "Religion"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "Leather armor",
+     "Two daggers"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A light crossbow and 20 bolts",
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Focus",
+      "options": [
+       "A component pouch",
+       "An arcane focus"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A scholar's pack",
+       "A dungeoneer's pack"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "Extra weapon",
+      "options": [
+       {
+        "label": "Any simple weapon",
+        "specify": "Which weapon?"
+       }
+      ]
+     }
+    ],
+    "goldAlternative": "4d4 × 10 gp"
+   },
+   "subclassLevel": 1,
+   "subclassLabel": "Otherworldly Patron",
+   "features": [
+    {
+     "level": 1,
+     "name": "Otherworldly Patron"
+    },
+    {
+     "level": 1,
+     "name": "Pact Magic"
+    },
+    {
+     "level": 2,
+     "name": "Eldritch Invocations"
+    },
+    {
+     "level": 3,
+     "name": "Pact Boon"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 11,
+     "name": "Mystic Arcanum (6th level)"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 13,
+     "name": "Mystic Arcanum (7th level)"
+    },
+    {
+     "level": 15,
+     "name": "Mystic Arcanum (8th level)"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 17,
+     "name": "Mystic Arcanum (9th level)"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Eldritch Master"
+    }
+   ],
+   "choices": [
+    {
+     "id": "pact",
+     "label": "Pact Boon",
+     "level": 3,
+     "type": "pick",
+     "count": 1,
+     "options": [
+      "Pact of the Chain",
+      "Pact of the Blade",
+      "Pact of the Tome",
+      "Pact of the Talisman"
+     ]
+    },
+    {
+     "id": "invocations",
+     "label": "Eldritch Invocations",
+     "level": 2,
+     "type": "pick",
+     "count": {
+      "2": 2,
+      "5": 3,
+      "7": 4,
+      "9": 5,
+      "12": 6,
+      "15": 7,
+      "18": 8
+     },
+     "options": [
+      {
+       "name": "Agonizing Blast",
+       "note": "Needs the eldritch blast cantrip"
+      },
+      "Armor of Shadows",
+      {
+       "name": "Ascendant Step",
+       "level": 9
+      },
+      {
+       "name": "Aspect of the Moon",
+       "requires": "Pact of the Tome"
+      },
+      "Beast Speech",
+      "Beguiling Influence",
+      {
+       "name": "Bewitching Whispers",
+       "level": 7
+      },
+      {
+       "name": "Bond of the Talisman",
+       "level": 12,
+       "requires": "Pact of the Talisman"
+      },
+      {
+       "name": "Book of Ancient Secrets",
+       "requires": "Pact of the Tome"
+      },
+      {
+       "name": "Chains of Carceri",
+       "level": 15,
+       "requires": "Pact of the Chain"
+      },
+      {
+       "name": "Cloak of Flies",
+       "level": 5
+      },
+      "Devil's Sight",
+      {
+       "name": "Dreadful Word",
+       "level": 7
+      },
+      "Eldritch Mind",
+      "Eldritch Sight",
+      {
+       "name": "Eldritch Smite",
+       "level": 5,
+       "requires": "Pact of the Blade"
+      },
+      {
+       "name": "Eldritch Spear",
+       "note": "Needs the eldritch blast cantrip"
+      },
+      "Eyes of the Rune Keeper",
+      {
+       "name": "Far Scribe",
+       "level": 5,
+       "requires": "Pact of the Tome"
+      },
+      "Fiendish Vigor",
+      "Gaze of Two Minds",
+      {
+       "name": "Ghostly Gaze",
+       "level": 7
+      },
+      {
+       "name": "Gift of the Depths",
+       "level": 5
+      },
+      {
+       "name": "Gift of the Ever-Living Ones",
+       "requires": "Pact of the Chain"
+      },
+      {
+       "name": "Gift of the Protectors",
+       "level": 9,
+       "requires": "Pact of the Tome"
+      },
+      {
+       "name": "Grasp of Hadar",
+       "note": "Needs the eldritch blast cantrip"
+      },
+      {
+       "name": "Improved Pact Weapon",
+       "requires": "Pact of the Blade"
+      },
+      {
+       "name": "Investment of the Chain Master",
+       "requires": "Pact of the Chain"
+      },
+      {
+       "name": "Lance of Lethargy",
+       "note": "Needs the eldritch blast cantrip"
+      },
+      {
+       "name": "Lifedrinker",
+       "level": 12,
+       "requires": "Pact of the Blade"
+      },
+      {
+       "name": "Maddening Hex",
+       "level": 5,
+       "note": "Needs the hex spell or a warlock feature that curses"
+      },
+      "Mask of Many Faces",
+      {
+       "name": "Master of Myriad Forms",
+       "level": 15
+      },
+      {
+       "name": "Minions of Chaos",
+       "level": 9
+      },
+      {
+       "name": "Mire the Mind",
+       "level": 5
+      },
+      "Misty Visions",
+      {
+       "name": "One with Shadows",
+       "level": 5
+      },
+      {
+       "name": "Otherworldly Leap",
+       "level": 9
+      },
+      {
+       "name": "Protection of the Talisman",
+       "level": 7,
+       "requires": "Pact of the Talisman"
+      },
+      {
+       "name": "Rebuke of the Talisman",
+       "requires": "Pact of the Talisman"
+      },
+      {
+       "name": "Relentless Hex",
+       "level": 7,
+       "note": "Needs the hex spell or a warlock feature that curses"
+      },
+      {
+       "name": "Repelling Blast",
+       "note": "Needs the eldritch blast cantrip"
+      },
+      {
+       "name": "Sculptor of Flesh",
+       "level": 7
+      },
+      {
+       "name": "Shroud of Shadow",
+       "level": 15
+      },
+      {
+       "name": "Sign of Ill Omen",
+       "level": 5
+      },
+      "Thief of Five Fates",
+      {
+       "name": "Thirsting Blade",
+       "level": 5,
+       "requires": "Pact of the Blade"
+      },
+      {
+       "name": "Tomb of Levistus",
+       "level": 5
+      },
+      {
+       "name": "Trickster's Escape",
+       "level": 7
+      },
+      {
+       "name": "Undying Servitude",
+       "level": 5
+      },
+      {
+       "name": "Visions of Distant Realms",
+       "level": 15
+      },
+      {
+       "name": "Voice of the Chain Master",
+       "requires": "Pact of the Chain"
+      },
+      {
+       "name": "Whispers of the Grave",
+       "level": 9
+      },
+      {
+       "name": "Witch Sight",
+       "level": 15
+      }
+     ]
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "archfey",
+     "name": "The Archfey",
+     "source": "PHB",
+     "blurb": "A pact with a lord or lady of the fey.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Fey Presence"
+      },
+      {
+       "level": 6,
+       "name": "Misty Escape"
+      },
+      {
+       "level": 10,
+       "name": "Beguiling Defenses"
+      },
+      {
+       "level": 14,
+       "name": "Dark Delirium"
+      }
+     ]
+    },
+    {
+     "id": "celestial",
+     "name": "The Celestial",
+     "source": "XGE",
+     "blurb": "A pact with a being of the Upper Planes.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Cantrips"
+      },
+      {
+       "level": 1,
+       "name": "Healing Light"
+      },
+      {
+       "level": 6,
+       "name": "Radiant Soul"
+      },
+      {
+       "level": 10,
+       "name": "Celestial Resilience"
+      },
+      {
+       "level": 14,
+       "name": "Searing Vengeance"
+      }
+     ]
+    },
+    {
+     "id": "fathomless",
+     "name": "The Fathomless",
+     "source": "TCE",
+     "blurb": "A pact with an entity of the ocean depths.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Tentacle of the Deeps"
+      },
+      {
+       "level": 1,
+       "name": "Gift of the Sea"
+      },
+      {
+       "level": 6,
+       "name": "Oceanic Soul"
+      },
+      {
+       "level": 6,
+       "name": "Guardian Coil"
+      },
+      {
+       "level": 10,
+       "name": "Grasping Tentacles"
+      },
+      {
+       "level": 14,
+       "name": "Fathomless Plunge"
+      }
+     ]
+    },
+    {
+     "id": "fiend",
+     "name": "The Fiend",
+     "source": "PHB",
+     "blurb": "A pact with a being of the Lower Planes.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Dark One's Blessing"
+      },
+      {
+       "level": 6,
+       "name": "Dark One's Own Luck"
+      },
+      {
+       "level": 10,
+       "name": "Fiendish Resilience"
+      },
+      {
+       "level": 14,
+       "name": "Hurl Through Hell"
+      }
+     ]
+    },
+    {
+     "id": "genie",
+     "name": "The Genie",
+     "source": "TCE",
+     "blurb": "A pact with a noble genie.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Genie's Vessel"
+      },
+      {
+       "level": 6,
+       "name": "Elemental Gift"
+      },
+      {
+       "level": 10,
+       "name": "Sanctuary Vessel"
+      },
+      {
+       "level": 14,
+       "name": "Limited Wish"
+      }
+     ],
+     "choices": [
+      {
+       "id": "kind",
+       "label": "Genie kind",
+       "level": 1,
+       "type": "pick",
+       "count": 1,
+       "options": [
+        "Dao (earth)",
+        "Djinni (air)",
+        "Efreeti (fire)",
+        "Marid (water)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "great-old-one",
+     "name": "The Great Old One",
+     "source": "PHB",
+     "blurb": "A pact with an alien entity beyond understanding.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Awakened Mind"
+      },
+      {
+       "level": 6,
+       "name": "Entropic Ward"
+      },
+      {
+       "level": 10,
+       "name": "Thought Shield"
+      },
+      {
+       "level": 14,
+       "name": "Create Thrall"
+      }
+     ]
+    },
+    {
+     "id": "hexblade",
+     "name": "The Hexblade",
+     "source": "XGE",
+     "blurb": "A pact with a sentient weapon from the Shadowfell.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Hexblade's Curse"
+      },
+      {
+       "level": 1,
+       "name": "Hex Warrior"
+      },
+      {
+       "level": 6,
+       "name": "Accursed Specter"
+      },
+      {
+       "level": 10,
+       "name": "Armor of Hexes"
+      },
+      {
+       "level": 14,
+       "name": "Master of Hexes"
+      }
+     ]
+    },
+    {
+     "id": "undead",
+     "name": "The Undead",
+     "source": "VRGR",
+     "blurb": "A pact with a deathless being.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Form of Dread"
+      },
+      {
+       "level": 6,
+       "name": "Grave Touched"
+      },
+      {
+       "level": 10,
+       "name": "Necrotic Husk"
+      },
+      {
+       "level": 14,
+       "name": "Spirit Projection"
+      }
+     ]
+    },
+    {
+     "id": "undying",
+     "name": "The Undying",
+     "source": "SCAG",
+     "blurb": "A pact with a being that has cheated death.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Expanded Spell List"
+      },
+      {
+       "level": 1,
+       "name": "Among the Dead"
+      },
+      {
+       "level": 6,
+       "name": "Defy Death"
+      },
+      {
+       "level": 10,
+       "name": "Undying Nature"
+      },
+      {
+       "level": 14,
+       "name": "Indestructible Life"
+      }
+     ]
+    }
+   ],
+   "images": []
+  },
+  {
+   "id": "wizard",
+   "name": "Wizard",
+   "hitDie": 6,
+   "blurb": "Scholars of the arcane who learn magic from study and spellbooks.",
+   "abilityProficiencies": [
+    "INT",
+    "WIS"
+   ],
+   "proficiencies": {
+    "armor": [],
+    "weapons": [
+     "Daggers",
+     "Darts",
+     "Slings",
+     "Quarterstaffs",
+     "Light crossbows"
+    ],
+    "tools": [],
+    "skills": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "History",
+      "Insight",
+      "Investigation",
+      "Medicine",
+      "Religion"
+     ]
+    }
+   ],
+   "startingEquipment": {
+    "fixed": [
+     "A spellbook"
+    ],
+    "choices": [
+     {
+      "id": "c1",
+      "label": "Weapon",
+      "options": [
+       "A quarterstaff",
+       "A dagger"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "Focus",
+      "options": [
+       "A component pouch",
+       "An arcane focus"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "Pack",
+      "options": [
+       "A scholar's pack",
+       "An explorer's pack"
+      ]
+     }
+    ],
+    "goldAlternative": "4d4 × 10 gp"
+   },
+   "subclassLevel": 2,
+   "subclassLabel": "Arcane Tradition",
+   "features": [
+    {
+     "level": 1,
+     "name": "Spellcasting"
+    },
+    {
+     "level": 1,
+     "name": "Arcane Recovery"
+    },
+    {
+     "level": 2,
+     "name": "Arcane Tradition"
+    },
+    {
+     "level": 4,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 8,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 12,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 16,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 18,
+     "name": "Spell Mastery"
+    },
+    {
+     "level": 19,
+     "name": "Ability Score Improvement"
+    },
+    {
+     "level": 20,
+     "name": "Signature Spells"
+    }
+   ],
+   "subclasses": [
+    {
+     "id": "abjuration",
+     "name": "School of Abjuration",
+     "source": "PHB",
+     "blurb": "Masters of protective and banishing magic.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Abjuration Savant"
+      },
+      {
+       "level": 2,
+       "name": "Arcane Ward"
+      },
+      {
+       "level": 6,
+       "name": "Projected Ward"
+      },
+      {
+       "level": 10,
+       "name": "Improved Abjuration"
+      },
+      {
+       "level": 14,
+       "name": "Spell Resistance"
+      }
+     ]
+    },
+    {
+     "id": "bladesinging",
+     "name": "Bladesinging",
+     "source": "TCE",
+     "blurb": "Wizards who fight with sword and spell in a graceful dance.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Training in War and Song"
+      },
+      {
+       "level": 2,
+       "name": "Bladesong"
+      },
+      {
+       "level": 6,
+       "name": "Extra Attack"
+      },
+      {
+       "level": 10,
+       "name": "Song of Defense"
+      },
+      {
+       "level": 14,
+       "name": "Song of Victory"
+      }
+     ]
+    },
+    {
+     "id": "chronurgy",
+     "name": "Chronurgy Magic",
+     "source": "EGW",
+     "blurb": "Wizards who bend the flow of time.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Chronal Shift"
+      },
+      {
+       "level": 2,
+       "name": "Temporal Awareness"
+      },
+      {
+       "level": 6,
+       "name": "Momentary Stasis"
+      },
+      {
+       "level": 10,
+       "name": "Arcane Abeyance"
+      },
+      {
+       "level": 14,
+       "name": "Convergent Future"
+      }
+     ]
+    },
+    {
+     "id": "conjuration",
+     "name": "School of Conjuration",
+     "source": "PHB",
+     "blurb": "Wizards who summon creatures and objects from elsewhere.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Conjuration Savant"
+      },
+      {
+       "level": 2,
+       "name": "Minor Conjuration"
+      },
+      {
+       "level": 6,
+       "name": "Benign Transposition"
+      },
+      {
+       "level": 10,
+       "name": "Focused Conjuration"
+      },
+      {
+       "level": 14,
+       "name": "Durable Summons"
+      }
+     ]
+    },
+    {
+     "id": "divination",
+     "name": "School of Divination",
+     "source": "PHB",
+     "blurb": "Seers who glimpse the future.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Divination Savant"
+      },
+      {
+       "level": 2,
+       "name": "Portent"
+      },
+      {
+       "level": 6,
+       "name": "Expert Divination"
+      },
+      {
+       "level": 10,
+       "name": "The Third Eye"
+      },
+      {
+       "level": 14,
+       "name": "Greater Portent"
+      }
+     ]
+    },
+    {
+     "id": "enchantment",
+     "name": "School of Enchantment",
+     "source": "PHB",
+     "blurb": "Wizards who bend minds and hearts.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Enchantment Savant"
+      },
+      {
+       "level": 2,
+       "name": "Hypnotic Gaze"
+      },
+      {
+       "level": 6,
+       "name": "Instinctive Charm"
+      },
+      {
+       "level": 10,
+       "name": "Split Enchantment"
+      },
+      {
+       "level": 14,
+       "name": "Alter Memories"
+      }
+     ]
+    },
+    {
+     "id": "evocation",
+     "name": "School of Evocation",
+     "source": "PHB",
+     "blurb": "Masters of raw elemental force.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Evocation Savant"
+      },
+      {
+       "level": 2,
+       "name": "Sculpt Spells"
+      },
+      {
+       "level": 6,
+       "name": "Potent Cantrip"
+      },
+      {
+       "level": 10,
+       "name": "Empowered Evocation"
+      },
+      {
+       "level": 14,
+       "name": "Overchannel"
+      }
+     ]
+    },
+    {
+     "id": "graviturgy",
+     "name": "Graviturgy Magic",
+     "source": "EGW",
+     "blurb": "Wizards who manipulate gravity.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Adjust Density"
+      },
+      {
+       "level": 6,
+       "name": "Gravity Well"
+      },
+      {
+       "level": 10,
+       "name": "Violent Attraction"
+      },
+      {
+       "level": 14,
+       "name": "Event Horizon"
+      }
+     ]
+    },
+    {
+     "id": "illusion",
+     "name": "School of Illusion",
+     "source": "PHB",
+     "blurb": "Masters of deception and false images.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Illusion Savant"
+      },
+      {
+       "level": 2,
+       "name": "Improved Minor Illusion"
+      },
+      {
+       "level": 6,
+       "name": "Malleable Illusions"
+      },
+      {
+       "level": 10,
+       "name": "Illusory Self"
+      },
+      {
+       "level": 14,
+       "name": "Illusory Reality"
+      }
+     ]
+    },
+    {
+     "id": "necromancy",
+     "name": "School of Necromancy",
+     "source": "PHB",
+     "blurb": "Students of life, death and undeath.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Necromancy Savant"
+      },
+      {
+       "level": 2,
+       "name": "Grim Harvest"
+      },
+      {
+       "level": 6,
+       "name": "Undead Thralls"
+      },
+      {
+       "level": 10,
+       "name": "Inured to Undeath"
+      },
+      {
+       "level": 14,
+       "name": "Command Undead"
+      }
+     ]
+    },
+    {
+     "id": "scribes",
+     "name": "Order of Scribes",
+     "source": "TCE",
+     "blurb": "Wizards whose spellbook has a mind of its own.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Wizardly Quill"
+      },
+      {
+       "level": 2,
+       "name": "Awakened Spellbook"
+      },
+      {
+       "level": 6,
+       "name": "Manifest Mind"
+      },
+      {
+       "level": 10,
+       "name": "Master Scrivener"
+      },
+      {
+       "level": 14,
+       "name": "One with the Word"
+      }
+     ]
+    },
+    {
+     "id": "transmutation",
+     "name": "School of Transmutation",
+     "source": "PHB",
+     "blurb": "Wizards who change the nature of things.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Transmutation Savant"
+      },
+      {
+       "level": 2,
+       "name": "Minor Alchemy"
+      },
+      {
+       "level": 6,
+       "name": "Transmuter's Stone"
+      },
+      {
+       "level": 10,
+       "name": "Shapechanger"
+      },
+      {
+       "level": 14,
+       "name": "Master Transmuter"
+      }
+     ]
+    },
+    {
+     "id": "war-magic",
+     "name": "War Magic",
+     "source": "XGE",
+     "blurb": "Wizards trained for the battlefield.",
+     "images": [],
+     "features": [
+      {
+       "level": 2,
+       "name": "Arcane Deflection"
+      },
+      {
+       "level": 2,
+       "name": "Tactical Wit"
+      },
+      {
+       "level": 6,
+       "name": "Power Surge"
+      },
+      {
+       "level": 10,
+       "name": "Durable Magic"
+      },
+      {
+       "level": 14,
+       "name": "Deflecting Shroud"
+      }
+     ]
+    }
+   ],
+   "images": [],
+   "choices": []
+  }
+ ]
+}

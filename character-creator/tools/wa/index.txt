@@ -1,0 +1,9 @@
+aquatic|Aquatic races|grung,locathah,merfolk,tortle,triton
+avian|Avian races|aarakocra,kenku,penguinfolk
+beast|Beast races|khenra,leonin,loxodon,nekomimi,otterfolk,shifter,tabaxi,rabbitfolk
+half-breed|Half-breed races|half-elf,half-orc
+human-adjacent|Human adjacent races|dwarf,elf,gnome,halfling,human,kalashtar
+other|Other races|aasimar,changeling,genasi,tiefling,warforged
+reptilian|Reptilian races|dragonborn,kobold,lizardfolk
+tribekin|Tribekin races|firbolg,goblin,oni,orc
+undead|Undead races|dhampir,dullahan,skeleton,vampire

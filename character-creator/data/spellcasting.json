@@ -1,0 +1,2851 @@
+{
+ "note": "Spell rules (5e 2014). 'grants' entries: {level, ifChoice, spells:[names]} are added automatically; {level, ifChoice, choose, spellLevel, lists, schools, ritual, names, label} are extra picks. Neither counts against class limits unless counts:true.",
+ "classes": {
+  "artificer": {
+   "ability": "INT",
+   "type": "prepared",
+   "levelFactor": 0.5,
+   "start": 1,
+   "cantrips": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "bard": {
+   "ability": "CHA",
+   "type": "known",
+   "cantrips": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "known": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    15,
+    16,
+    18,
+    19,
+    19,
+    20,
+    22,
+    22,
+    22
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ],
+   "offListAt": {
+    "10": 2,
+    "14": 2,
+    "18": 2
+   },
+   "offListNote": "Magical Secrets lets you take spells from any class list."
+  },
+  "cleric": {
+   "ability": "WIS",
+   "type": "prepared",
+   "levelFactor": 1,
+   "start": 1,
+   "cantrips": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "druid": {
+   "ability": "WIS",
+   "type": "prepared",
+   "levelFactor": 1,
+   "start": 1,
+   "cantrips": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "paladin": {
+   "ability": "CHA",
+   "type": "prepared",
+   "levelFactor": 0.5,
+   "start": 2,
+   "maxSpellLevel": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
+   ],
+   "grants": [
+    {
+     "ifChoice": "c-fighting-style=Blessed Warrior",
+     "choose": 2,
+     "spellLevel": 0,
+     "lists": [
+      "cleric"
+     ],
+     "label": "Blessed Warrior cantrips"
+    }
+   ]
+  },
+  "ranger": {
+   "ability": "WIS",
+   "type": "known",
+   "known": [
+    0,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11
+   ],
+   "maxSpellLevel": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
+   ],
+   "grants": [
+    {
+     "ifChoice": "c-fighting-style=Druidic Warrior",
+     "choose": 2,
+     "spellLevel": 0,
+     "lists": [
+      "druid"
+     ],
+     "label": "Druidic Warrior cantrips"
+    }
+   ]
+  },
+  "sorcerer": {
+   "ability": "CHA",
+   "type": "known",
+   "cantrips": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "known": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15,
+    15,
+    15
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "warlock": {
+   "ability": "CHA",
+   "type": "known",
+   "cantrips": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "known": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "maxNote": "Pact Magic: your slots are all the same level.",
+   "grants": [
+    {
+     "ifChoice": "c-pact=Pact of the Tome",
+     "level": 3,
+     "choose": 3,
+     "spellLevel": 0,
+     "label": "Book of Shadows cantrips (any class)"
+    },
+    {
+     "ifChoice": "c-invocations=Book of Ancient Secrets",
+     "choose": 2,
+     "spellLevel": 1,
+     "ritual": true,
+     "label": "Book of Ancient Secrets rituals (any class)"
+    },
+    {
+     "level": 11,
+     "choose": 1,
+     "spellLevel": 6,
+     "lists": [
+      "warlock"
+     ],
+     "label": "Mystic Arcanum (6th level)"
+    },
+    {
+     "level": 13,
+     "choose": 1,
+     "spellLevel": 7,
+     "lists": [
+      "warlock"
+     ],
+     "label": "Mystic Arcanum (7th level)"
+    },
+    {
+     "level": 15,
+     "choose": 1,
+     "spellLevel": 8,
+     "lists": [
+      "warlock"
+     ],
+     "label": "Mystic Arcanum (8th level)"
+    },
+    {
+     "level": 17,
+     "choose": 1,
+     "spellLevel": 9,
+     "lists": [
+      "warlock"
+     ],
+     "label": "Mystic Arcanum (9th level)"
+    }
+   ]
+  },
+  "wizard": {
+   "ability": "INT",
+   "type": "spellbook",
+   "spellbook": {
+    "base": 6,
+    "perLevel": 2
+   },
+   "cantrips": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "maxSpellLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "fighter/eldritch-knight": {
+   "ability": "INT",
+   "type": "known",
+   "list": "wizard",
+   "cantrips": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "known": [
+    0,
+    0,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    11,
+    12,
+    13
+   ],
+   "maxSpellLevel": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "schools": [
+    "Abjuration",
+    "Evocation"
+   ],
+   "anySchoolAt": [
+    3,
+    8,
+    14,
+    20
+   ]
+  },
+  "rogue/arcane-trickster": {
+   "ability": "INT",
+   "type": "known",
+   "list": "wizard",
+   "cantrips": [
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "known": [
+    0,
+    0,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    11,
+    12,
+    13
+   ],
+   "maxSpellLevel": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "schools": [
+    "Enchantment",
+    "Illusion"
+   ],
+   "anySchoolAt": [
+    3,
+    8,
+    14,
+    20
+   ]
+  }
+ },
+ "subclasses": {
+  "cleric/arcana": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Detect Magic",
+      "Magic Missile"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Magic Weapon",
+      "Nystul's Magic Aura"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Dispel Magic",
+      "Magic Circle"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Arcane Eye",
+      "Leomund's Secret Chest"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Planar Binding",
+      "Teleportation Circle"
+     ]
+    },
+    {
+     "level": 1,
+     "choose": 2,
+     "spellLevel": 0,
+     "lists": [
+      "wizard"
+     ],
+     "label": "Arcane Initiate cantrips"
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/death": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "False Life",
+      "Ray of Sickness"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Blindness/Deafness",
+      "Ray of Enfeeblement"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Animate Dead",
+      "Vampiric Touch"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Blight",
+      "Death Ward"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Antilife Shell",
+      "Cloudkill"
+     ]
+    },
+    {
+     "level": 1,
+     "choose": 1,
+     "spellLevel": 0,
+     "schools": [
+      "Necromancy"
+     ],
+     "label": "Reaper cantrip (necromancy, any class)"
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/forge": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Identify",
+      "Searing Smite"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Heat Metal",
+      "Magic Weapon"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Elemental Weapon",
+      "Protection from Energy"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Fabricate",
+      "Wall of Fire"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Animate Objects",
+      "Creation"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/grave": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Bane",
+      "False Life"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Gentle Repose",
+      "Ray of Enfeeblement"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Revivify",
+      "Vampiric Touch"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Blight",
+      "Death Ward"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Antilife Shell",
+      "Raise Dead"
+     ]
+    },
+    {
+     "level": 1,
+     "spells": [
+      "Spare the Dying"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/knowledge": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Command",
+      "Identify"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Augury",
+      "Suggestion"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Nondetection",
+      "Speak with Dead"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Arcane Eye",
+      "Confusion"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Legend Lore",
+      "Scrying"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/life": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Bless",
+      "Cure Wounds"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Lesser Restoration",
+      "Spiritual Weapon"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Beacon of Hope",
+      "Revivify"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Death Ward",
+      "Guardian of Faith"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Mass Cure Wounds",
+      "Raise Dead"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/light": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Burning Hands",
+      "Faerie Fire"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Flaming Sphere",
+      "Scorching Ray"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Daylight",
+      "Fireball"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Guardian of Faith",
+      "Wall of Fire"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Flame Strike",
+      "Scrying"
+     ]
+    },
+    {
+     "level": 1,
+     "spells": [
+      "Light"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/nature": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Animal Friendship",
+      "Speak with Animals"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Barkskin",
+      "Spike Growth"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Plant Growth",
+      "Wind Wall"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Dominate Beast",
+      "Grasping Vine"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Insect Plague",
+      "Tree Stride"
+     ]
+    },
+    {
+     "level": 1,
+     "choose": 1,
+     "spellLevel": 0,
+     "lists": [
+      "druid"
+     ],
+     "label": "Acolyte of Nature cantrip"
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/order": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Command",
+      "Heroism"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Hold Person",
+      "Zone of Truth"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Mass Healing Word",
+      "Slow"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Compulsion",
+      "Locate Creature"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Commune",
+      "Dominate Person"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/peace": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Heroism",
+      "Sanctuary"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Aid",
+      "Warding Bond"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Beacon of Hope",
+      "Sending"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Aura of Purity",
+      "Otiluke's Resilient Sphere"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Greater Restoration",
+      "Rary's Telepathic Bond"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/tempest": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Fog Cloud",
+      "Thunderwave"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Gust of Wind",
+      "Shatter"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Call Lightning",
+      "Sleet Storm"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Control Water",
+      "Ice Storm"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Destructive Wave",
+      "Insect Plague"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/trickery": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Charm Person",
+      "Disguise Self"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Mirror Image",
+      "Pass without Trace"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Blink",
+      "Dispel Magic"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Dimension Door",
+      "Polymorph"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Dominate Person",
+      "Modify Memory"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/twilight": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Faerie Fire",
+      "Sleep"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Moonbeam",
+      "See Invisibility"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Aura of Vitality",
+      "Leomund's Tiny Hut"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Aura of Life",
+      "Greater Invisibility"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Circle of Power",
+      "Mislead"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "cleric/war": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Divine Favor",
+      "Shield of Faith"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Magic Weapon",
+      "Spiritual Weapon"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Crusader's Mantle",
+      "Spirit Guardians"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Freedom of Movement",
+      "Stoneskin"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Flame Strike",
+      "Hold Monster"
+     ]
+    }
+   ],
+   "note": "Domain spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/ancients": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Ensnaring Strike",
+      "Speak with Animals"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Moonbeam",
+      "Misty Step"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Plant Growth",
+      "Protection from Energy"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Ice Storm",
+      "Stoneskin"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Commune with Nature",
+      "Tree Stride"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/conquest": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Armor of Agathys",
+      "Command"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Hold Person",
+      "Spiritual Weapon"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Bestow Curse",
+      "Fear"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Dominate Beast",
+      "Stoneskin"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Cloudkill",
+      "Dominate Person"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/crown": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Command",
+      "Compelled Duel"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Warding Bond",
+      "Zone of Truth"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Aura of Vitality",
+      "Spirit Guardians"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Banishment",
+      "Guardian of Faith"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Circle of Power",
+      "Geas"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/devotion": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Protection from Evil and Good",
+      "Sanctuary"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Lesser Restoration",
+      "Zone of Truth"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Beacon of Hope",
+      "Dispel Magic"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Freedom of Movement",
+      "Guardian of Faith"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Commune",
+      "Flame Strike"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/glory": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Guiding Bolt",
+      "Heroism"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Enhance Ability",
+      "Magic Weapon"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Haste",
+      "Protection from Energy"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Compulsion",
+      "Freedom of Movement"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Commune",
+      "Flame Strike"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/oathbreaker": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Hellish Rebuke",
+      "Inflict Wounds"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Crown of Madness",
+      "Darkness"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Animate Dead",
+      "Bestow Curse"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Blight",
+      "Confusion"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Contagion",
+      "Dominate Person"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/redemption": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Sanctuary",
+      "Sleep"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Calm Emotions",
+      "Hold Person"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Counterspell",
+      "Hypnotic Pattern"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Otiluke's Resilient Sphere",
+      "Stoneskin"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Hold Monster",
+      "Wall of Force"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/vengeance": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Bane",
+      "Hunter's Mark"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Hold Person",
+      "Misty Step"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Haste",
+      "Protection from Energy"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Banishment",
+      "Dimension Door"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Hold Monster",
+      "Scrying"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "paladin/watchers": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Alarm",
+      "Detect Magic"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Moonbeam",
+      "See Invisibility"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Counterspell",
+      "Nondetection"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Aura of Purity",
+      "Banishment"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Hold Monster",
+      "Scrying"
+     ]
+    }
+   ],
+   "note": "Oath spells are always prepared and don't count against your prepared spells."
+  },
+  "artificer/alchemist": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Healing Word",
+      "Ray of Sickness"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Flaming Sphere",
+      "Melf's Acid Arrow"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Gaseous Form",
+      "Mass Healing Word"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Blight",
+      "Death Ward"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Cloudkill",
+      "Raise Dead"
+     ]
+    }
+   ],
+   "note": "Subclass spells are always prepared and don't count against your prepared spells."
+  },
+  "artificer/armorer": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Magic Missile",
+      "Thunderwave"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Mirror Image",
+      "Shatter"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Hypnotic Pattern",
+      "Lightning Bolt"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Fire Shield",
+      "Greater Invisibility"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Passwall",
+      "Wall of Force"
+     ]
+    }
+   ],
+   "note": "Subclass spells are always prepared and don't count against your prepared spells."
+  },
+  "artificer/artillerist": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Shield",
+      "Thunderwave"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Scorching Ray",
+      "Shatter"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Fireball",
+      "Wind Wall"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Ice Storm",
+      "Wall of Fire"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Cone of Cold",
+      "Wall of Force"
+     ]
+    }
+   ],
+   "note": "Subclass spells are always prepared and don't count against your prepared spells."
+  },
+  "artificer/battle-smith": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Heroism",
+      "Shield"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Branding Smite",
+      "Warding Bond"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Aura of Vitality",
+      "Conjure Barrage"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Aura of Purity",
+      "Fire Shield"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Banishing Smite",
+      "Mass Cure Wounds"
+     ]
+    }
+   ],
+   "note": "Subclass spells are always prepared and don't count against your prepared spells."
+  },
+  "ranger/fey-wanderer": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Charm Person"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Misty Step"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Dispel Magic"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Dimension Door"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Mislead"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "ranger/gloom-stalker": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Disguise Self"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Rope Trick"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Fear"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Greater Invisibility"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Seeming"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "ranger/horizon-walker": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Protection from Evil and Good"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Misty Step"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Haste"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Banishment"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Teleportation Circle"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "ranger/monster-slayer": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Protection from Evil and Good"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Zone of Truth"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Magic Circle"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Banishment"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Hold Monster"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "ranger/swarmkeeper": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Faerie Fire"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Web"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Gaseous Form"
+     ]
+    },
+    {
+     "level": 13,
+     "spells": [
+      "Arcane Eye"
+     ]
+    },
+    {
+     "level": 17,
+     "spells": [
+      "Insect Plague"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Mage Hand"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "druid/land": {
+   "grants": [
+    {
+     "level": 2,
+     "choose": 1,
+     "spellLevel": 0,
+     "lists": [
+      "druid"
+     ],
+     "label": "Bonus cantrip (Circle of the Land)"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Hold Person",
+      "Spike Growth"
+     ],
+     "ifChoice": "s-land=Arctic"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Sleet Storm",
+      "Slow"
+     ],
+     "ifChoice": "s-land=Arctic"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Freedom of Movement",
+      "Ice Storm"
+     ],
+     "ifChoice": "s-land=Arctic"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Commune with Nature",
+      "Cone of Cold"
+     ],
+     "ifChoice": "s-land=Arctic"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Mirror Image",
+      "Misty Step"
+     ],
+     "ifChoice": "s-land=Coast"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Water Breathing",
+      "Water Walk"
+     ],
+     "ifChoice": "s-land=Coast"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Control Water",
+      "Freedom of Movement"
+     ],
+     "ifChoice": "s-land=Coast"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Conjure Elemental",
+      "Scrying"
+     ],
+     "ifChoice": "s-land=Coast"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Blur",
+      "Silence"
+     ],
+     "ifChoice": "s-land=Desert"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Create Food and Water",
+      "Protection from Energy"
+     ],
+     "ifChoice": "s-land=Desert"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Blight",
+      "Hallucinatory Terrain"
+     ],
+     "ifChoice": "s-land=Desert"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Insect Plague",
+      "Wall of Stone"
+     ],
+     "ifChoice": "s-land=Desert"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Barkskin",
+      "Spider Climb"
+     ],
+     "ifChoice": "s-land=Forest"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Call Lightning",
+      "Plant Growth"
+     ],
+     "ifChoice": "s-land=Forest"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Divination",
+      "Freedom of Movement"
+     ],
+     "ifChoice": "s-land=Forest"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Commune with Nature",
+      "Tree Stride"
+     ],
+     "ifChoice": "s-land=Forest"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Invisibility",
+      "Pass without Trace"
+     ],
+     "ifChoice": "s-land=Grassland"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Daylight",
+      "Haste"
+     ],
+     "ifChoice": "s-land=Grassland"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Divination",
+      "Freedom of Movement"
+     ],
+     "ifChoice": "s-land=Grassland"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Dream",
+      "Insect Plague"
+     ],
+     "ifChoice": "s-land=Grassland"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Spider Climb",
+      "Spike Growth"
+     ],
+     "ifChoice": "s-land=Mountain"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Lightning Bolt",
+      "Meld into Stone"
+     ],
+     "ifChoice": "s-land=Mountain"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Stone Shape",
+      "Stoneskin"
+     ],
+     "ifChoice": "s-land=Mountain"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Passwall",
+      "Wall of Stone"
+     ],
+     "ifChoice": "s-land=Mountain"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Darkness",
+      "Melf's Acid Arrow"
+     ],
+     "ifChoice": "s-land=Swamp"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Water Walk",
+      "Stinking Cloud"
+     ],
+     "ifChoice": "s-land=Swamp"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Freedom of Movement",
+      "Locate Creature"
+     ],
+     "ifChoice": "s-land=Swamp"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Insect Plague",
+      "Scrying"
+     ],
+     "ifChoice": "s-land=Swamp"
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Spider Climb",
+      "Web"
+     ],
+     "ifChoice": "s-land=Underdark"
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Gaseous Form",
+      "Stinking Cloud"
+     ],
+     "ifChoice": "s-land=Underdark"
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Greater Invisibility",
+      "Stone Shape"
+     ],
+     "ifChoice": "s-land=Underdark"
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Cloudkill",
+      "Insect Plague"
+     ],
+     "ifChoice": "s-land=Underdark"
+    }
+   ],
+   "note": "Circle spells depend on your chosen land and are always prepared."
+  },
+  "druid/spores": {
+   "grants": [
+    {
+     "level": 2,
+     "spells": [
+      "Chill Touch"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Blindness/Deafness",
+      "Gentle Repose"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Animate Dead",
+      "Gaseous Form"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Blight",
+      "Confusion"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Cloudkill",
+      "Contagion"
+     ]
+    }
+   ]
+  },
+  "druid/stars": {
+   "grants": [
+    {
+     "level": 2,
+     "spells": [
+      "Guidance",
+      "Guiding Bolt"
+     ]
+    }
+   ]
+  },
+  "druid/wildfire": {
+   "grants": [
+    {
+     "level": 2,
+     "spells": [
+      "Burning Hands",
+      "Cure Wounds"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Flaming Sphere",
+      "Scorching Ray"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Plant Growth",
+      "Revivify"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Aura of Life",
+      "Fire Shield"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Flame Strike",
+      "Mass Cure Wounds"
+     ]
+    }
+   ]
+  },
+  "sorcerer/aberrant-mind": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Arms of Hadar",
+      "Dissonant Whispers",
+      "Mind Sliver"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Calm Emotions",
+      "Detect Thoughts"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Hunger of Hadar",
+      "Sending"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Evard's Black Tentacles",
+      "Summon Aberration"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Rary's Telepathic Bond",
+      "Telekinesis"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "sorcerer/clockwork-soul": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Alarm",
+      "Protection from Evil and Good"
+     ]
+    },
+    {
+     "level": 3,
+     "spells": [
+      "Aid",
+      "Lesser Restoration"
+     ]
+    },
+    {
+     "level": 5,
+     "spells": [
+      "Dispel Magic",
+      "Protection from Energy"
+     ]
+    },
+    {
+     "level": 7,
+     "spells": [
+      "Freedom of Movement",
+      "Summon Construct"
+     ]
+    },
+    {
+     "level": 9,
+     "spells": [
+      "Greater Restoration",
+      "Wall of Force"
+     ]
+    }
+   ],
+   "note": "These spells don't count against your spells known."
+  },
+  "sorcerer/divine-soul": {
+   "extraLists": [
+    "cleric"
+   ],
+   "grants": [
+    {
+     "level": 1,
+     "ifChoice": "s-affinity=Good",
+     "spells": [
+      "Cure Wounds"
+     ]
+    },
+    {
+     "level": 1,
+     "ifChoice": "s-affinity=Evil",
+     "spells": [
+      "Inflict Wounds"
+     ]
+    },
+    {
+     "level": 1,
+     "ifChoice": "s-affinity=Law",
+     "spells": [
+      "Bless"
+     ]
+    },
+    {
+     "level": 1,
+     "ifChoice": "s-affinity=Chaos",
+     "spells": [
+      "Bane"
+     ]
+    },
+    {
+     "level": 1,
+     "ifChoice": "s-affinity=Neutrality",
+     "spells": [
+      "Protection from Evil and Good"
+     ]
+    }
+   ],
+   "note": "Divine Soul sorcerers can also learn cleric spells."
+  },
+  "sorcerer/shadow-magic": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Darkness"
+     ]
+    }
+   ]
+  },
+  "warlock/celestial": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Light",
+      "Sacred Flame"
+     ]
+    }
+   ]
+  },
+  "warlock/undying": {
+   "grants": [
+    {
+     "level": 1,
+     "spells": [
+      "Spare the Dying"
+     ]
+    }
+   ]
+  },
+  "rogue/arcane-trickster": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Mage Hand"
+     ],
+     "counts": true,
+     "note": "Counts as one of your cantrips."
+    }
+   ]
+  },
+  "fighter/arcane-archer": {
+   "grants": [
+    {
+     "level": 3,
+     "choose": 1,
+     "spellLevel": 0,
+     "names": [
+      "Prestidigitation",
+      "Druidcraft"
+     ],
+     "label": "Arcane Archer Lore cantrip"
+    }
+   ]
+  },
+  "bard/lore": {
+   "grants": [
+    {
+     "level": 6,
+     "choose": 2,
+     "spellLevel": "max",
+     "label": "Additional Magical Secrets (any class)"
+    }
+   ]
+  },
+  "bard/spirits": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Guidance"
+     ]
+    }
+   ]
+  },
+  "monk/shadow": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Minor Illusion"
+     ]
+    }
+   ]
+  },
+  "barbarian/totem-warrior": {
+   "grants": [
+    {
+     "level": 3,
+     "spells": [
+      "Beast Sense",
+      "Speak with Animals"
+     ],
+     "note": "Rituals only."
+    }
+   ]
+  }
+ },
+ "feats": {
+  "magic-initiate": [
+   {
+    "choose": 2,
+    "spellLevel": 0,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Magic Initiate cantrips (all from one class)"
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Magic Initiate 1st-level spell (same class)"
+   }
+  ],
+  "strixhaven-initiate": [
+   {
+    "choose": 2,
+    "spellLevel": 0,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Strixhaven Initiate cantrips (your college's class)"
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Strixhaven Initiate 1st-level spell"
+   }
+  ],
+  "artificer-initiate": [
+   {
+    "choose": 1,
+    "spellLevel": 0,
+    "lists": [
+     "artificer"
+    ],
+    "label": "Artificer Initiate cantrip"
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "lists": [
+     "artificer"
+    ],
+    "label": "Artificer Initiate 1st-level spell"
+   }
+  ],
+  "aberrant-dragonmark": [
+   {
+    "choose": 1,
+    "spellLevel": 0,
+    "lists": [
+     "sorcerer"
+    ],
+    "label": "Aberrant Dragonmark cantrip"
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "lists": [
+     "sorcerer"
+    ],
+    "label": "Aberrant Dragonmark 1st-level spell"
+   }
+  ],
+  "ritual-caster": [
+   {
+    "choose": 2,
+    "spellLevel": 1,
+    "ritual": true,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Ritual Caster rituals (from one class)"
+   }
+  ],
+  "spell-sniper": [
+   {
+    "choose": 1,
+    "spellLevel": 0,
+    "lists": [
+     "bard",
+     "cleric",
+     "druid",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "label": "Spell Sniper cantrip (needs an attack roll)"
+   }
+  ],
+  "fey-touched": [
+   {
+    "spells": [
+     "Misty Step"
+    ]
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "schools": [
+     "Divination",
+     "Enchantment"
+    ],
+    "label": "Fey Touched 1st-level spell (divination or enchantment)"
+   }
+  ],
+  "shadow-touched": [
+   {
+    "spells": [
+     "Invisibility"
+    ]
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "schools": [
+     "Illusion",
+     "Necromancy"
+    ],
+    "label": "Shadow Touched 1st-level spell (illusion or necromancy)"
+   }
+  ],
+  "telepathic": [
+   {
+    "spells": [
+     "Detect Thoughts"
+    ]
+   }
+  ],
+  "telekinetic": [
+   {
+    "spells": [
+     "Mage Hand"
+    ]
+   }
+  ],
+  "fey-teleportation": [
+   {
+    "spells": [
+     "Misty Step"
+    ]
+   }
+  ],
+  "drow-high-magic": [
+   {
+    "spells": [
+     "Detect Magic",
+     "Levitate",
+     "Dispel Magic"
+    ]
+   }
+  ],
+  "wood-elf-magic": [
+   {
+    "choose": 1,
+    "spellLevel": 0,
+    "lists": [
+     "druid"
+    ],
+    "label": "Wood Elf Magic cantrip"
+   },
+   {
+    "spells": [
+     "Longstrider",
+     "Pass without Trace"
+    ]
+   }
+  ],
+  "svirfneblin-magic": [
+   {
+    "spells": [
+     "Nondetection",
+     "Blindness/Deafness",
+     "Blur",
+     "Disguise Self"
+    ]
+   }
+  ],
+  "gift-of-the-metallic-dragon": [
+   {
+    "spells": [
+     "Cure Wounds"
+    ]
+   }
+  ],
+  "initiate-of-high-sorcery": [
+   {
+    "choose": 1,
+    "spellLevel": 0,
+    "label": "Initiate of High Sorcery cantrip (your moon's list)"
+   },
+   {
+    "choose": 1,
+    "spellLevel": 1,
+    "label": "Initiate of High Sorcery 1st-level spell (your moon's list)"
+   }
+  ]
+ }
+}

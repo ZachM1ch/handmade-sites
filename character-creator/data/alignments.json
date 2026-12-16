@@ -1,0 +1,73 @@
+{
+  "intro": "Alignment is a shorthand for how your character tends to act. It is made of two separate scales, and you pick a spot on each one.",
+  "footnote": "Alignment describes habits, not a cage. Characters can act against it now and then, and it can shift over a campaign as they change.",
+  "axes": {
+    "order": {
+      "label": "Lawful ↔ Chaotic",
+      "question": "Do you follow a set of rules?",
+      "text": "This scale measures how much you hold yourself to a set of rules, laws or standards. The code doesn't have to be the law of the land: a knight's oath, a guild's rules, a family's traditions or a strict personal code all count.",
+      "ends": [
+        { "id": "lawful", "name": "Lawful", "text": "You live by a code and keep to it, even when it's inconvenient." },
+        { "id": "neutral", "name": "Neutral", "text": "You follow rules when they make sense and bend them when they don't." },
+        { "id": "chaotic", "name": "Chaotic", "text": "You trust your own judgment in the moment over any code." }
+      ]
+    },
+    "morality": {
+      "label": "Good ↔ Evil",
+      "question": "Whose interests come first?",
+      "text": "This scale measures selflessness against self-interest: how far you'll put other people's needs ahead of your own.",
+      "ends": [
+        { "id": "good", "name": "Good", "text": "You put others first and will make sacrifices for them." },
+        { "id": "neutral", "name": "Neutral", "text": "You look after yourself and your own, and help others when the cost is fair." },
+        { "id": "evil", "name": "Evil", "text": "Your own interests come first, and others are tools or obstacles." }
+      ]
+    }
+  },
+  "alignments": [
+    {
+      "id": "lg", "abbr": "LG", "name": "Lawful Good", "order": "lawful", "morality": "good",
+      "blurb": "You hold yourself to a code, and that code is about helping others. You keep your word, honor your oaths and work through proper channels to protect people, even when cutting corners would be faster.",
+      "question": "What does my code say I owe the people around me?"
+    },
+    {
+      "id": "ng", "abbr": "NG", "name": "Neutral Good", "order": "neutral", "morality": "good",
+      "blurb": "You do whatever helps others most, without being tied to any particular set of rules. You'll respect a law that protects people and quietly ignore one that doesn't. The good outcome matters more to you than how you get there.",
+      "question": "What will actually help here?"
+    },
+    {
+      "id": "cg", "abbr": "CG", "name": "Chaotic Good", "order": "chaotic", "morality": "good",
+      "blurb": "Your conscience is your only code. You put others first, but you trust your own sense of right over rules, authority or tradition, and you'll break any of them to do right by someone.",
+      "question": "What's right, whatever anyone else says?"
+    },
+    {
+      "id": "ln", "abbr": "LN", "name": "Lawful Neutral", "order": "lawful", "morality": "neutral",
+      "blurb": "The code itself is what matters. Whether it's the law, an order, a creed or your own strict principles, you follow it faithfully and expect others to do the same. You care less about who it helps or harms than that it's kept.",
+      "question": "What do the rules require?"
+    },
+    {
+      "id": "n", "abbr": "N", "name": "True Neutral", "order": "neutral", "morality": "neutral",
+      "blurb": "You take things as they come. You follow rules when they're sensible and set them aside when they aren't, and you help others when it makes sense without giving up much for them. Some neutral characters actively seek balance; others simply don't take sides.",
+      "question": "What makes sense right now?"
+    },
+    {
+      "id": "cn", "abbr": "CN", "name": "Chaotic Neutral", "order": "chaotic", "morality": "neutral",
+      "blurb": "You answer to no one. Your freedom matters more to you than rules, promises or tradition, and you act on what you want in the moment. You aren't out to hurt anyone, but you won't go far out of your way for them either.",
+      "question": "What do I feel like doing?"
+    },
+    {
+      "id": "le", "abbr": "LE", "name": "Lawful Evil", "order": "lawful", "morality": "evil",
+      "blurb": "You follow a code, and you use it to get what you want. Rules, contracts and hierarchies are tools for gaining power. You keep your word because it serves you, and you hold others to theirs.",
+      "question": "How can the rules work in my favor?"
+    },
+    {
+      "id": "ne", "abbr": "NE", "name": "Neutral Evil", "order": "neutral", "morality": "evil",
+      "blurb": "You look out for yourself, full stop. You'll follow a rule when it benefits you and break it when it doesn't, with no loyalty to anything but your own interests. Other people matter only as far as they're useful.",
+      "question": "What's in it for me?"
+    },
+    {
+      "id": "ce", "abbr": "CE", "name": "Chaotic Evil", "order": "chaotic", "morality": "evil",
+      "blurb": "You take what you want, when you want it. No law, promise or bond holds you, and other people's wellbeing doesn't come into it. Your own desires and impulses drive everything you do.",
+      "question": "Who's going to stop me?"
+    }
+  ]
+}

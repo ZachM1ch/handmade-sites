@@ -1,0 +1,1161 @@
+{
+  "intro": "Choose the nation your character comes from, then your origin within it.",
+  "boonLabel": "Bonuses and burdens",
+  "nations": [
+    {
+      "id": "euha",
+      "name": "Euha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "CON",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Survival"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Servo",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Sleight of Hand"
+            ]
+          },
+          "boon": "You have resistance against necrotic damage"
+        },
+        {
+          "id": "dustfolk",
+          "name": "Dustfolk",
+          "region": "The Dust",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ]
+          },
+          "boon": "You gain a +1 AC to light armor and sand is never considered difficult terrain for you"
+        },
+        {
+          "id": "cold-sander",
+          "name": "Cold Sander",
+          "region": "North of the Dust",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Perception"
+            ]
+          },
+          "boon": "You have +10 max HP and -1 AC"
+        },
+        {
+          "id": "child-of-kruhex",
+          "name": "Child of Kruhex",
+          "region": "West of the Dust",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Religion"
+            ]
+          },
+          "boon": "You have advantage on Religion checks when trying to commune with Metiphes"
+        },
+        {
+          "id": "northern-flame",
+          "name": "Northern Flame",
+          "region": "East of the Dust",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Persuasion"
+            ]
+          },
+          "boon": "You start with 75 GP extra and a detailed map of the world"
+        }
+      ]
+    },
+    {
+      "id": "ronha",
+      "name": "Ronha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "STR",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Religion"
+        ],
+        "tools": [
+          "Smith's Tools"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Glint",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Intimidation"
+            ]
+          },
+          "boon": "You gain proficiency in one martial weapon"
+        },
+        {
+          "id": "true-kruhexian",
+          "name": "True Kruhexian",
+          "region": "Kruhex Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "History"
+            ]
+          },
+          "boon": "You gain an additional 2 languages"
+        },
+        {
+          "id": "tildurian",
+          "name": "Tildurian",
+          "region": "Tildur's Castle",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Medicine"
+            ]
+          },
+          "boon": "You have resistance to bludgeoning damage caused by falling objects"
+        },
+        {
+          "id": "dormun",
+          "name": "Dormun",
+          "region": "Dormu Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Arcana"
+            ],
+            "tools": [
+              "Tinker's Tools"
+            ]
+          },
+          "boon": "You gain one artificer cantrip and cast it at character level using your Wisdom modifier for casting it"
+        },
+        {
+          "id": "holki",
+          "name": "Holki",
+          "region": "Holk's Tooth",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Perception"
+            ],
+            "tools": [
+              "Mason's Tools"
+            ]
+          },
+          "boon": "You add +3 to any rolls made towards breaking or damaging stone"
+        },
+        {
+          "id": "drekkan",
+          "name": "Drekkan",
+          "region": "Island of Drekka",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "You gain the Control Flames cantrip that you may use at will"
+        },
+        {
+          "id": "brandite",
+          "name": "Brandite",
+          "region": "Forest of Dio",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ],
+            "tools": [
+              "Carpenter's Tools"
+            ]
+          },
+          "boon": "You gain a +5ft to jump height and a +5ft to movement speed"
+        },
+        {
+          "id": "talonfolk",
+          "name": "Talonfolk",
+          "region": "Talon Coast",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Sleight of Hand"
+            ]
+          },
+          "boon": "You have resistance against fire damage"
+        },
+        {
+          "id": "otterlander",
+          "name": "Otterlander",
+          "region": "Northern Otterlands",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You gain the Speak with Animals spell and may cast it at will"
+        }
+      ]
+    },
+    {
+      "id": "merha",
+      "name": "Merha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "INT",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Arcana"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Fauge",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "History"
+            ]
+          },
+          "boon": "You start as a second tier member of your faction if you are in one, but if you are factionless you start with 200 GP extra"
+        },
+        {
+          "id": "destite",
+          "name": "Destite",
+          "region": "Desti Plateau",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Religion"
+            ]
+          },
+          "boon": "When you deal damage to an undead creature, the attack deals an additional 5 radiant damage"
+        },
+        {
+          "id": "deltafolk",
+          "name": "Deltafolk",
+          "region": "Southern Otterlands",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Deception"
+            ]
+          },
+          "boon": "You have advantage on all social checks"
+        },
+        {
+          "id": "niean",
+          "name": "Niean",
+          "region": "Nie Plateau",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Medicine"
+            ],
+            "tools": [
+              "Alchemist's Supplies"
+            ]
+          },
+          "boon": "You have resistance to poison damage"
+        },
+        {
+          "id": "valleyborn",
+          "name": "Valleyborn",
+          "region": "The Lower Valley",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Perception"
+            ]
+          },
+          "boon": "You have a climbing speed of 40ft but have a -5ft to movement speed"
+        },
+        {
+          "id": "rooque-islander",
+          "name": "Rooque Islander",
+          "region": "Rooque Island",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Sleight of Hand"
+            ],
+            "tools": [
+              "Painter's Supplies"
+            ]
+          },
+          "boon": "You gain one wizard cantrip and cast it at character level"
+        },
+        {
+          "id": "frite-islander",
+          "name": "Frite Islander",
+          "region": "Frite Island",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Stealth"
+            ],
+            "tools": [
+              "Weaver's Tools"
+            ]
+          },
+          "boon": "You start with a weaved item created by an ancestor worth 100 GP and you have an eye for the value of weavings and clothing"
+        },
+        {
+          "id": "fishtowner",
+          "name": "Fishtowner",
+          "region": "Southern Shores",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ],
+            "tools": [
+              "Water Vehicle"
+            ]
+          },
+          "boon": "You have advantage on rolls when trying to catch fish and when using reach weapons in water"
+        },
+        {
+          "id": "hercite",
+          "name": "Hercite",
+          "region": "Herceus",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You start with 50 extra GP and you are proficient with harpoons, shortspears, and nets"
+        }
+      ]
+    },
+    {
+      "id": "dakha",
+      "name": "Dakha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "WIS",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Yami",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You gain proficiency in any two instruments and you know the Western Elvish language if you did not already"
+        },
+        {
+          "id": "yozuko",
+          "name": "Yozuko",
+          "region": "Yozu Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Investigation"
+            ],
+            "tools": [
+              "Mason's Tools"
+            ]
+          },
+          "boon": "You have 30ft of darkvision if you do not have it already and you have advantage on checks to search for traps"
+        },
+        {
+          "id": "morijin",
+          "name": "Morijin",
+          "region": "Mori Forest",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ]
+          },
+          "boon": "You have a climbing speed of 20ft and you have resistance to falling damage"
+        },
+        {
+          "id": "oshiko",
+          "name": "Oshiko",
+          "region": "Oshi",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "You have advantage on any checks related to lifting and throwing heavy objects or creatures"
+        },
+        {
+          "id": "torako",
+          "name": "Torako",
+          "region": "Tora",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Acrobatics"
+            ]
+          },
+          "boon": "You have advantage on any checks related to holding your ground or performing aerial maneuvers"
+        },
+        {
+          "id": "chisajin",
+          "name": "Chisajin",
+          "region": "Chisato Islands",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Medicine"
+            ]
+          },
+          "boon": "Whenever you use the help action, your ally receives an additional +2 to their roll"
+        },
+        {
+          "id": "yosashimajin",
+          "name": "Yosashimajin",
+          "region": "Yosashima",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Religion"
+            ],
+            "tools": [
+              "Calligrapher's Supplies"
+            ]
+          },
+          "boon": "You have advantage on Religion checks when trying to commune with Dakhelia"
+        },
+        {
+          "id": "wiejin",
+          "name": "Wiejin",
+          "region": "Wiebu",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Stealth"
+            ]
+          },
+          "boon": "You are proficient with kunais (throwing knives), shurikens (throwing stars), tantos (daggers), wakizashis (shortswords), and katanas"
+        }
+      ]
+    },
+    {
+      "id": "mirha",
+      "name": "Mirha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "CON",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "other": [
+          "Martial"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Marshal",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Deception"
+            ]
+          },
+          "boon": "You have served in the military and you have a tattoo of your rank on your wrist"
+        },
+        {
+          "id": "whitefolk",
+          "name": "Whitefolk",
+          "region": "White Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ],
+            "tools": [
+              "Smith's Tools"
+            ]
+          },
+          "boon": "You are proficient with war picks, warclubs, and warhammers"
+        },
+        {
+          "id": "acosti",
+          "name": "Acosti",
+          "region": "Western Shore",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "History"
+            ],
+            "tools": [
+              "Cartographer's Tools"
+            ]
+          },
+          "boon": "You have advantage on any checks related to falling off a ledge of 10ft or higher"
+        },
+        {
+          "id": "northerner",
+          "name": "Northerner",
+          "region": "Northern Shore",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Arcana"
+            ],
+            "tools": [
+              "Woodcarver's Tools"
+            ]
+          },
+          "boon": "You have resistance to cold damage and snow is never considered difficult terrain for you"
+        },
+        {
+          "id": "frostfolk",
+          "name": "Frostfolk",
+          "region": "Bay of Frost",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You know one extra language, you gain proficiency in one instrument, and you are proficient with a gaming set of your choice"
+        },
+        {
+          "id": "forestborn",
+          "name": "Forestborn",
+          "region": "Torvuld's Forest",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Survival"
+            ]
+          },
+          "boon": "You always know which direction is North and have advantage on checks relating to navigation"
+        },
+        {
+          "id": "castawayan",
+          "name": "Castawayan",
+          "region": "Castaway",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Stealth"
+            ]
+          },
+          "boon": "You are familiar with the location of Raven Queen's Castle and feel a strange connection to birds"
+        },
+        {
+          "id": "warmlander",
+          "name": "Warmlander",
+          "region": "Jenaa River",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ],
+            "tools": [
+              "Brewer's Supplies"
+            ]
+          },
+          "boon": "You have a high tolerance to alcohol and always carry a flask of the strongest stuff you can find on you"
+        }
+      ]
+    },
+    {
+      "id": "dorhmha",
+      "name": "Dorhmha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "WIS",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "History"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Oghma",
+          "blurb": "",
+          "proficiencies": {
+            "other": [
+              "Martial"
+            ]
+          },
+          "boon": "You have advantage on Initiative rolls"
+        },
+        {
+          "id": "ebonfolk",
+          "name": "Ebonfolk",
+          "region": "Ebony Strait",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Medicine"
+            ]
+          },
+          "boon": "Whenever you heal a creature via a spell or potion, that creature heals an extra 5 HP"
+        },
+        {
+          "id": "jenaan",
+          "name": "Jenaan",
+          "region": "Jenaa River",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Insight"
+            ]
+          },
+          "boon": "You start with 150ft of the finest rope and have advantage on any checks related to using rope"
+        },
+        {
+          "id": "hookian",
+          "name": "Hookian",
+          "region": "The Hook",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Deception"
+            ]
+          },
+          "boon": "You start with either 2 potions of healing or 4 potions of minor healing"
+        },
+        {
+          "id": "tomer",
+          "name": "Tomer",
+          "region": "Alra's Tome",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Religion"
+            ]
+          },
+          "boon": "You may start with any of the waystone boons"
+        },
+        {
+          "id": "sudaneer",
+          "name": "Sudaneer",
+          "region": "Suda Strait",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ]
+          },
+          "boon": "You gain one cleric cantrip and cast it at character level"
+        },
+        {
+          "id": "lakeborn",
+          "name": "Lakeborn",
+          "region": "Southern Shore",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Arcana"
+            ]
+          },
+          "boon": "You gain a +2 to saving throws against spells"
+        },
+        {
+          "id": "west-kerolan",
+          "name": "West Kerolan",
+          "region": "Kerola Inlet",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Investigation"
+            ],
+            "tools": [
+              "Weaver's Tools"
+            ]
+          },
+          "boon": "You have advantage on checks used for bartering"
+        },
+        {
+          "id": "stali",
+          "name": "Stali",
+          "region": "Stal",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "You may roll an additional hit die during a short rest"
+        },
+        {
+          "id": "nachti",
+          "name": "Nachti",
+          "region": "Nacht",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Acrobatics"
+            ]
+          },
+          "boon": "Whenever you level up, you gain an additional +3 max HP"
+        },
+        {
+          "id": "plainsborn",
+          "name": "Plainsborn",
+          "region": "The Great Open",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Animal Handling"
+            ]
+          },
+          "boon": "You have +2 AC with nonmetal light and medium armor"
+        }
+      ]
+    },
+    {
+      "id": "iszha",
+      "name": "Iszha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "DEX",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Insight"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Cala",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ]
+          },
+          "boon": "You can cast the Identify spell at will"
+        },
+        {
+          "id": "queensfolk",
+          "name": "Queensfolk",
+          "region": "Queen's Lake",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Arcana"
+            ]
+          },
+          "boon": "You gain one bard cantrip and cast it at character level"
+        },
+        {
+          "id": "shallower",
+          "name": "Shallower",
+          "region": "Shallow Sound",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Survival"
+            ]
+          },
+          "boon": "You have advantage on checks related to the direction of the wind, the time of day, and the weather"
+        },
+        {
+          "id": "east-kerolan",
+          "name": "East Kerolan",
+          "region": "Kerola Inlet",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Deception"
+            ]
+          },
+          "boon": "You may cast the Speak With Dead spell once per long rest and have advantage on social checks against the undead"
+        },
+        {
+          "id": "lowlander",
+          "name": "Lowlander",
+          "region": "The Lowlands",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Perception"
+            ]
+          },
+          "boon": "Knee-high water and mud are never considered difficult terrain for you"
+        },
+        {
+          "id": "frankfolk",
+          "name": "Frankfolk",
+          "region": "The Jaws",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You can hold your breath for 1 hour and have a swim speed of 30ft"
+        },
+        {
+          "id": "coalorkin",
+          "name": "Coalorkin",
+          "region": "Northern Coalor Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Persuasion"
+            ]
+          },
+          "boon": "You have advantage on attacks of opportunity"
+        },
+        {
+          "id": "freelander",
+          "name": "Freelander",
+          "region": "Southern Coalor Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "Your crit range against an undamaged enemy is 18-20"
+        },
+        {
+          "id": "divideer",
+          "name": "Divideer",
+          "region": "Siteka",
+          "blurb": "",
+          "proficiencies": {
+            "other": [
+              "Martial"
+            ]
+          },
+          "boon": "You have the ability to parry as a bonus action"
+        },
+        {
+          "id": "aborealite",
+          "name": "Aborealite",
+          "region": "Aboreal Archipelago",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Acrobatics"
+            ]
+          },
+          "proficiencyChoices": [
+            {
+              "id": "choice1",
+              "label": "Navigator's Tools or Cartographer's Tools",
+              "count": 1,
+              "from": [
+                "Navigator's Tools",
+                "Cartographer's Tools"
+              ]
+            }
+          ],
+          "boon": "You start with 500 GP"
+        }
+      ]
+    },
+    {
+      "id": "fiha",
+      "name": "Fiha",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "ANY",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Nature"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Jormund",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "You gain one warlock cantrip and cast it at character level"
+        },
+        {
+          "id": "farthi",
+          "name": "Farthi",
+          "region": "Northern Coalor Mountains",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Persuasion"
+            ]
+          },
+          "boon": "You have resistance to unarmed attacks from undead (Such as Claws or Bite from a vampire)"
+        },
+        {
+          "id": "coastliner",
+          "name": "Coastliner",
+          "region": "Blood Coast",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Survival"
+            ]
+          },
+          "boon": "You gain a +1 to attack rolls with improvised weapons and weapons you are not proficient with"
+        },
+        {
+          "id": "ivarite",
+          "name": "Ivarite",
+          "region": "Woods of Ivar",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Animal Handling"
+            ]
+          },
+          "boon": "You gain a +15ft to movement speed"
+        },
+        {
+          "id": "west-rifter",
+          "name": "West Rifter",
+          "region": "Western Rift",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Deception"
+            ]
+          },
+          "boon": "You are proficient with light armor and have advantage on ranged attacks with daggers"
+        },
+        {
+          "id": "east-rifter",
+          "name": "East Rifter",
+          "region": "Eastern Rift",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Insight"
+            ]
+          },
+          "boon": "You gain one druid cantrip and cast it at character level"
+        },
+        {
+          "id": "castelian",
+          "name": "Castelian",
+          "region": "Castle Bay",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Religion"
+            ],
+            "tools": [
+              "Potter's Tools"
+            ]
+          },
+          "boon": "You have advantage on Religion checks when trying to commune with Ruphus"
+        },
+        {
+          "id": "bayporter",
+          "name": "Bayporter",
+          "region": "Southern Shore",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Arcana"
+            ]
+          },
+          "boon": "You start with one second-level artificer infused magic item"
+        }
+      ]
+    },
+    {
+      "id": "crestal",
+      "name": "Crestal",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "DEX",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Acrobatics"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Eider",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          },
+          "boon": "You gain the Call Lightning spell and cast it as normal"
+        },
+        {
+          "id": "vibrissean",
+          "name": "Vibrissean",
+          "region": "Vibrissae",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Stealth"
+            ]
+          },
+          "boon": "You are proficient with all weapons with reach"
+        },
+        {
+          "id": "hacklite",
+          "name": "Hacklite",
+          "region": "Hackles",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Perception"
+            ]
+          },
+          "boon": "You gain a +20ft to flying speed"
+        },
+        {
+          "id": "reteri",
+          "name": "Reteri",
+          "region": "Retrix",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Performance"
+            ]
+          },
+          "boon": "You gain the Gust cantrip and may cast it at will"
+        }
+      ]
+    },
+    {
+      "id": "ilota",
+      "name": "Ilota",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": [
+        {
+          "ability": "CHA",
+          "amount": 1
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Persuasion"
+        ],
+        "tools": [
+          "Navigator's Tools"
+        ]
+      },
+      "origins": [
+        {
+          "id": "capitalborn",
+          "name": "Capitalborn",
+          "region": "Atali",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Nature"
+            ],
+            "tools": [
+              "Cartographer's Tools"
+            ]
+          },
+          "boon": "You gain the Control Water spell and may cast it an amount of times equal to your character level per long rest"
+        },
+        {
+          "id": "yotalian",
+          "name": "Yotalian",
+          "region": "Yotal",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Sleight of Hand"
+            ]
+          },
+          "boon": "You have advantage on all attacks against creatures that do not have a specified swim speed"
+        },
+        {
+          "id": "metzlian",
+          "name": "Metzlian",
+          "region": "Metzli",
+          "blurb": "",
+          "proficiencies": {
+            "skills": [
+              "Acrobatics"
+            ]
+          },
+          "boon": "You gain a +20 to swim speed"
+        }
+      ]
+    }
+  ]
+}

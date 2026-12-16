@@ -1,0 +1,173 @@
+{
+  "intro": "Choose the god your character worships, or choose not to follow any one god.",
+  "domainClass": "cleric",
+  "clericNeedsGod": true,
+  "domainNote": "Clerics draw their power from a god, so your Divine Domain must be one your god offers.",
+  "noGod": {
+    "enabled": true,
+    "name": "No patron god",
+    "blurb": "Your character doesn't directly worship any particular god. They might honor several in passing, follow a philosophy, or simply keep their own counsel.",
+    "beliefLabel": "What does your character believe in instead?",
+    "beliefHint": "Optional. A philosophy, an ideal, their ancestors, nothing at all…"
+  },
+  "holySymbol": {
+    "label": "Holy symbol",
+    "text": "Pick the form of the holy symbol your character carries as the focus for their belief.",
+    "forms": [
+      {
+        "id": "pin",
+        "name": "Pin"
+      },
+      {
+        "id": "necklace",
+        "name": "Necklace"
+      },
+      {
+        "id": "bracelet",
+        "name": "Bracelet"
+      },
+      {
+        "id": "shield",
+        "name": "Shield",
+        "hint": "Emblazoned on a shield you carry"
+      },
+      {
+        "id": "earrings",
+        "name": "Earrings"
+      },
+      {
+        "id": "brooch",
+        "name": "Brooch"
+      },
+      {
+        "id": "sacramental",
+        "name": "Sacramental",
+        "hint": "A blessed object such as prayer beads, a scapular or holy water"
+      },
+      {
+        "id": "other",
+        "name": "Other",
+        "other": true
+      }
+    ],
+    "otherLabel": "What form does it take?",
+    "describeLabel": "Describe it",
+    "describeHint": "Optional. e.g. A tarnished silver wave on a leather cord.",
+    "requiredWithoutGod": false
+  },
+  "pantheons": [
+    {
+      "id": "tide-court",
+      "name": "The Tide Court",
+      "blurb": "Sample pantheon. Replace with your own.",
+      "sample": true
+    },
+    {
+      "id": "hollow-saints",
+      "name": "The Hollow Saints",
+      "blurb": "Sample pantheon. Replace with your own.",
+      "sample": true
+    }
+  ],
+  "gods": [
+    {
+      "id": "maresh",
+      "name": "Maresh",
+      "titles": [
+        "The Deep Mother",
+        "She Who Remembers"
+      ],
+      "parents": [],
+      "pantheon": "tide-court",
+      "alignment": "n",
+      "domains": [
+        "life",
+        "tempest",
+        "nature"
+      ],
+      "blurb": "Sample god with no parents. Replace this text with your own.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "ovel",
+      "name": "Ovel",
+      "titles": [
+        "The Lantern-Keeper"
+      ],
+      "parents": [
+        "maresh"
+      ],
+      "pantheon": "tide-court",
+      "alignment": "lg",
+      "domains": [
+        "light",
+        "order",
+        "peace"
+      ],
+      "blurb": "Sample god with one parent.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "siskra",
+      "name": "Siskra",
+      "titles": [
+        "The Undertow"
+      ],
+      "parents": [
+        "maresh",
+        "The Nameless Dark"
+      ],
+      "pantheon": "tide-court",
+      "alignment": "ce",
+      "domains": [
+        "tempest",
+        "trickery",
+        "death"
+      ],
+      "blurb": "Sample god with two parents, one of whom isn't a god in this file (written as plain text).",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "brother-ash",
+      "name": "Brother Ash",
+      "titles": [
+        "Keeper of the Last Fire",
+        "The Patient Smith"
+      ],
+      "parents": [],
+      "pantheon": "hollow-saints",
+      "alignment": "ln",
+      "domains": [
+        "grave",
+        "forge",
+        "knowledge"
+      ],
+      "blurb": "Sample god.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "quiet-child",
+      "name": "The Quiet Child",
+      "titles": [],
+      "parents": [
+        "ovel",
+        "siskra",
+        "brother-ash"
+      ],
+      "pantheon": "hollow-saints",
+      "alignment": "cn",
+      "domains": [
+        "twilight",
+        "trickery",
+        "arcana"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+      "sample": true
+    }
+  ]
+}

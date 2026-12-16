@@ -1,0 +1,3207 @@
+{
+ "intro": "Choose a background, or make your own. Backgrounds shape who your character was before adventuring.",
+ "custom": {
+  "enabled": true,
+  "name": "Custom background",
+  "blurb": "Write your own: name it, choose one new common language, list your equipment and write your traits, ideal, bond and flaw.",
+  "languages": 1,
+  "languageList": "list:commonLanguages",
+  "languageText": "One new common language."
+ },
+ "sources": {
+  "PHB": "Player's Handbook",
+  "SCAG": "Sword Coast Adventurer's Guide",
+  "CoS": "Curse of Strahd",
+  "VRGR": "Van Richten's Guide to Ravenloft",
+  "ToA": "Tomb of Annihilation",
+  "GoS": "Ghosts of Saltmarsh",
+  "EGW": "Explorer's Guide to Wildemount",
+  "ERLW": "Eberron: Rising from the Last War",
+  "MOT": "Mythic Odysseys of Theros",
+  "GGR": "Guildmasters' Guide to Ravnica",
+  "AI": "Acquisitions Incorporated",
+  "SCC": "Strixhaven: A Curriculum of Chaos",
+  "WBtW": "The Wild Beyond the Witchlight",
+  "SJ": "Spelljammer: Adventures in Space",
+  "DSotDQ": "Dragonlance: Shadow of the Dragon Queen",
+  "BGG": "Bigby Presents: Glory of the Giants",
+  "BGDIA": "Baldur's Gate: Descent into Avernus",
+  "PS": "Planescape: Adventures in the Multiverse"
+ },
+ "backgrounds": [
+  {
+   "id": "acolyte",
+   "name": "Acolyte",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Religion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A holy symbol",
+    "A prayer book or prayer wheel",
+    "5 sticks of incense",
+    "Vestments",
+    "A set of common clothes",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Shelter of the Faithful",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:acolyte"
+  },
+  {
+   "id": "charlatan",
+   "name": "Charlatan",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Sleight of Hand"
+    ],
+    "tools": [
+     "Disguise kit",
+     "Forgery kit"
+    ]
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A disguise kit",
+    "Tools of the con of your choice (colored-liquid bottles, weighted dice, marked cards or a fake signet ring)",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "False Identity",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:charlatan"
+  },
+  {
+   "id": "criminal",
+   "name": "Criminal",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Stealth"
+    ],
+    "tools": [
+     "Thieves' tools"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "equipment": [
+    "A crowbar",
+    "A set of dark common clothes with a hood",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Criminal Contact",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Criminal specialty",
+     "die": "d8",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Blackmailer"
+      },
+      {
+       "roll": "2",
+       "result": "Burglar"
+      },
+      {
+       "roll": "3",
+       "result": "Enforcer"
+      },
+      {
+       "roll": "4",
+       "result": "Fence"
+      },
+      {
+       "roll": "5",
+       "result": "Highway robber"
+      },
+      {
+       "roll": "6",
+       "result": "Hired killer"
+      },
+      {
+       "roll": "7",
+       "result": "Pickpocket"
+      },
+      {
+       "roll": "8",
+       "result": "Smuggler"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:criminal"
+  },
+  {
+   "id": "spy",
+   "name": "Spy",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Stealth"
+    ],
+    "tools": [
+     "Thieves' tools"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "equipment": [
+    "A crowbar",
+    "A set of dark common clothes with a hood",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Criminal Contact",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Criminal specialty",
+     "die": "d8",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Blackmailer"
+      },
+      {
+       "roll": "2",
+       "result": "Burglar"
+      },
+      {
+       "roll": "3",
+       "result": "Enforcer"
+      },
+      {
+       "roll": "4",
+       "result": "Fence"
+      },
+      {
+       "roll": "5",
+       "result": "Highway robber"
+      },
+      {
+       "roll": "6",
+       "result": "Hired killer"
+      },
+      {
+       "roll": "7",
+       "result": "Pickpocket"
+      },
+      {
+       "roll": "8",
+       "result": "Smuggler"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:spy",
+   "notes": "Variant of Criminal."
+  },
+  {
+   "id": "entertainer",
+   "name": "Entertainer",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Acrobatics",
+     "Performance"
+    ],
+    "tools": [
+     "Disguise kit"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "equipment": [
+    "A musical instrument of your choice",
+    "The favor of an admirer",
+    "A costume",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "By Popular Demand",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Entertainer routine",
+     "die": "d10",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Actor"
+      },
+      {
+       "roll": "2",
+       "result": "Dancer"
+      },
+      {
+       "roll": "3",
+       "result": "Fire-eater"
+      },
+      {
+       "roll": "4",
+       "result": "Jester"
+      },
+      {
+       "roll": "5",
+       "result": "Juggler"
+      },
+      {
+       "roll": "6",
+       "result": "Instrumentalist"
+      },
+      {
+       "roll": "7",
+       "result": "Poet"
+      },
+      {
+       "roll": "8",
+       "result": "Singer"
+      },
+      {
+       "roll": "9",
+       "result": "Storyteller"
+      },
+      {
+       "roll": "10",
+       "result": "Tumbler"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:entertainer"
+  },
+  {
+   "id": "gladiator",
+   "name": "Gladiator",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Acrobatics",
+     "Performance"
+    ],
+    "tools": [
+     "Disguise kit"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "equipment": [
+    "An inexpensive but unusual weapon (trident or net, for example)",
+    "The favor of an admirer",
+    "A costume",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "By Popular Demand",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Entertainer routine",
+     "die": "d10",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Actor"
+      },
+      {
+       "roll": "2",
+       "result": "Dancer"
+      },
+      {
+       "roll": "3",
+       "result": "Fire-eater"
+      },
+      {
+       "roll": "4",
+       "result": "Jester"
+      },
+      {
+       "roll": "5",
+       "result": "Juggler"
+      },
+      {
+       "roll": "6",
+       "result": "Instrumentalist"
+      },
+      {
+       "roll": "7",
+       "result": "Poet"
+      },
+      {
+       "roll": "8",
+       "result": "Singer"
+      },
+      {
+       "roll": "9",
+       "result": "Storyteller"
+      },
+      {
+       "roll": "10",
+       "result": "Tumbler"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:gladiator",
+   "notes": "Variant of Entertainer."
+  },
+  {
+   "id": "folk-hero",
+   "name": "Folk Hero",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Animal Handling",
+     "Survival"
+    ],
+    "tools": [
+     "Vehicles (land)"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "equipment": [
+    "A set of artisan's tools (your choice)",
+    "A shovel",
+    "An iron pot",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Rustic Hospitality",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:folk-hero"
+  },
+  {
+   "id": "guild-artisan",
+   "name": "Guild Artisan",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of artisan's tools (your choice)",
+    "A letter of introduction from your guild",
+    "A set of traveler's clothes",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Guild Membership",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Guild business",
+     "die": "d20",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Alchemists and apothecaries"
+      },
+      {
+       "roll": "2",
+       "result": "Armorers, locksmiths and finesmiths"
+      },
+      {
+       "roll": "3",
+       "result": "Brewers, distillers and vintners"
+      },
+      {
+       "roll": "4",
+       "result": "Calligraphers, scribes and scriveners"
+      },
+      {
+       "roll": "5",
+       "result": "Carpenters, roofers and plasterers"
+      },
+      {
+       "roll": "6",
+       "result": "Cartographers, surveyors and chart-makers"
+      },
+      {
+       "roll": "7",
+       "result": "Cobblers and shoemakers"
+      },
+      {
+       "roll": "8",
+       "result": "Cooks and bakers"
+      },
+      {
+       "roll": "9",
+       "result": "Glassblowers and glaziers"
+      },
+      {
+       "roll": "10",
+       "result": "Jewelers and gemcutters"
+      },
+      {
+       "roll": "11",
+       "result": "Leatherworkers, skinners and tanners"
+      },
+      {
+       "roll": "12",
+       "result": "Masons and stonecutters"
+      },
+      {
+       "roll": "13",
+       "result": "Painters, limners and sign-makers"
+      },
+      {
+       "roll": "14",
+       "result": "Potters and tile-makers"
+      },
+      {
+       "roll": "15",
+       "result": "Shipwrights and sailmakers"
+      },
+      {
+       "roll": "16",
+       "result": "Smiths and metal-forgers"
+      },
+      {
+       "roll": "17",
+       "result": "Tinkers, pewterers and casters"
+      },
+      {
+       "roll": "18",
+       "result": "Wagon-makers and wheelwrights"
+      },
+      {
+       "roll": "19",
+       "result": "Weavers and dyers"
+      },
+      {
+       "roll": "20",
+       "result": "Woodcarvers, coopers and bowyers"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:guild-artisan"
+  },
+  {
+   "id": "guild-merchant",
+   "name": "Guild Merchant",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanOrNavigator"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A mule and cart",
+    "A letter of introduction from your guild",
+    "A set of traveler's clothes",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Guild Membership",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:guild-merchant",
+   "notes": "Variant of Guild Artisan; may take a second language instead of the tool."
+  },
+  {
+   "id": "hermit",
+   "name": "Hermit",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Medicine",
+     "Religion"
+    ],
+    "tools": [
+     "Herbalism kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A scroll case stuffed with notes from your studies or prayers",
+    "A winter blanket",
+    "A set of common clothes",
+    "An herbalism kit",
+    "5 gp"
+   ],
+   "feature": "Discovery",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:hermit"
+  },
+  {
+   "id": "noble",
+   "name": "Noble",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A signet ring",
+    "A scroll of pedigree",
+    "A purse with 25 gp"
+   ],
+   "feature": "Position of Privilege",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:noble"
+  },
+  {
+   "id": "knight",
+   "name": "Knight",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A signet ring",
+    "A scroll of pedigree",
+    "A purse with 25 gp"
+   ],
+   "feature": "Retainers",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:knight",
+   "notes": "Variant of Noble."
+  },
+  {
+   "id": "outlander",
+   "name": "Outlander",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A staff",
+    "A hunting trap",
+    "A trophy from an animal you killed",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Wanderer",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Origin",
+     "die": "d10",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Forester"
+      },
+      {
+       "roll": "2",
+       "result": "Trapper"
+      },
+      {
+       "roll": "3",
+       "result": "Homesteader"
+      },
+      {
+       "roll": "4",
+       "result": "Guide"
+      },
+      {
+       "roll": "5",
+       "result": "Exile or outcast"
+      },
+      {
+       "roll": "6",
+       "result": "Bounty hunter"
+      },
+      {
+       "roll": "7",
+       "result": "Pilgrim"
+      },
+      {
+       "roll": "8",
+       "result": "Tribal nomad"
+      },
+      {
+       "roll": "9",
+       "result": "Hunter-gatherer"
+      },
+      {
+       "roll": "10",
+       "result": "Tribal marauder"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:outlander"
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "History"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "A quill",
+    "A small knife",
+    "A letter from a dead colleague with an unanswered question",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Researcher",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Specialty",
+     "die": "d8",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Alchemist"
+      },
+      {
+       "roll": "2",
+       "result": "Astronomer"
+      },
+      {
+       "roll": "3",
+       "result": "Discredited academic"
+      },
+      {
+       "roll": "4",
+       "result": "Librarian"
+      },
+      {
+       "roll": "5",
+       "result": "Professor"
+      },
+      {
+       "roll": "6",
+       "result": "Researcher"
+      },
+      {
+       "roll": "7",
+       "result": "Wizard's apprentice"
+      },
+      {
+       "roll": "8",
+       "result": "Scribe"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:sage"
+  },
+  {
+   "id": "sailor",
+   "name": "Sailor",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Perception"
+    ],
+    "tools": [
+     "Navigator's tools",
+     "Vehicles (water)"
+    ]
+   },
+   "equipment": [
+    "A belaying pin (club)",
+    "50 feet of silk rope",
+    "A lucky charm",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Ship's Passage",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:sailor"
+  },
+  {
+   "id": "pirate",
+   "name": "Pirate",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Perception"
+    ],
+    "tools": [
+     "Navigator's tools",
+     "Vehicles (water)"
+    ]
+   },
+   "equipment": [
+    "A belaying pin (club)",
+    "50 feet of silk rope",
+    "A lucky charm",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Bad Reputation",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:pirate",
+   "notes": "Variant of Sailor."
+  },
+  {
+   "id": "soldier",
+   "name": "Soldier",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Intimidation"
+    ],
+    "tools": [
+     "Vehicles (land)"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "equipment": [
+    "An insignia of rank",
+    "A trophy taken from a fallen enemy",
+    "A set of bone dice or a deck of cards",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Military Rank",
+   "tables": [
+    {
+     "id": "t1",
+     "name": "Specialty",
+     "die": "d8",
+     "required": false,
+     "mode": "either",
+     "rows": [
+      {
+       "roll": "1",
+       "result": "Officer"
+      },
+      {
+       "roll": "2",
+       "result": "Scout"
+      },
+      {
+       "roll": "3",
+       "result": "Infantry"
+      },
+      {
+       "roll": "4",
+       "result": "Cavalry"
+      },
+      {
+       "roll": "5",
+       "result": "Healer"
+      },
+      {
+       "roll": "6",
+       "result": "Quartermaster"
+      },
+      {
+       "roll": "7",
+       "result": "Standard bearer"
+      },
+      {
+       "roll": "8",
+       "result": "Support staff (cook, blacksmith or the like)"
+      }
+     ]
+    }
+   ],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:soldier"
+  },
+  {
+   "id": "urchin",
+   "name": "Urchin",
+   "source": "PHB",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Sleight of Hand",
+     "Stealth"
+    ],
+    "tools": [
+     "Disguise kit",
+     "Thieves' tools"
+    ]
+   },
+   "equipment": [
+    "A small knife",
+    "A map of the city you grew up in",
+    "A pet mouse",
+    "A token to remember your parents by",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "City Secrets",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:urchin"
+  },
+  {
+   "id": "city-watch",
+   "name": "City Watch",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Insight"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A uniform showing your unit and rank",
+    "A horn to summon help",
+    "A set of manacles",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Watcher's Eye",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:city-watch"
+  },
+  {
+   "id": "investigator-city-watch",
+   "name": "Investigator (City Watch)",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Investigation"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A uniform showing your unit and rank",
+    "A horn to summon help",
+    "A set of manacles",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Watcher's Eye",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:investigator",
+   "notes": "Variant of City Watch."
+  },
+  {
+   "id": "clan-crafter",
+   "name": "Clan Crafter",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Insight"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of artisan's tools you're proficient with",
+    "A maker's mark chisel",
+    "A set of traveler's clothes",
+    "A belt pouch with 5 gp and a gem worth 10 gp"
+   ],
+   "feature": "Respect of the Stout Folk",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:clan-crafter",
+   "notes": "Language is usually Dwarvish."
+  },
+  {
+   "id": "cloistered-scholar",
+   "name": "Cloistered Scholar",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skill",
+     "count": 1,
+     "from": [
+      "Arcana",
+      "Nature",
+      "Religion"
+     ]
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "Scholar's robes",
+    "A writing kit (quill, ink, parchment, penknife)",
+    "A borrowed book on your current study",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Library Access",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:cloistered-scholar"
+  },
+  {
+   "id": "courtier",
+   "name": "Courtier",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A belt pouch with 5 gp"
+   ],
+   "feature": "Court Functionary",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:courtier"
+  },
+  {
+   "id": "faction-agent",
+   "name": "Faction Agent",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skill",
+     "count": 1,
+     "from": [
+      "Arcana",
+      "Animal Handling",
+      "Deception",
+      "History",
+      "Insight",
+      "Intimidation",
+      "Investigation",
+      "Medicine",
+      "Nature",
+      "Perception",
+      "Performance",
+      "Persuasion",
+      "Religion",
+      "Survival"
+     ]
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A badge or emblem of your faction",
+    "A copy of a seminal faction text (or a code-book)",
+    "A set of common clothes",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Safe Haven",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:faction-agent",
+   "notes": "The second skill should suit your faction (Int, Wis or Cha based)."
+  },
+  {
+   "id": "far-traveler",
+   "name": "Far Traveler",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Perception"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingOrInstrument"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of traveler's clothes",
+    "A musical instrument or gaming set you're proficient with",
+    "Poorly wrought maps from your homeland",
+    "A small piece of jewelry worth 10 gp",
+    "A belt pouch with 5 gp"
+   ],
+   "feature": "All Eyes on You",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:far-traveler"
+  },
+  {
+   "id": "inheritor",
+   "name": "Inheritor",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skill",
+     "count": 1,
+     "from": [
+      "Arcana",
+      "History",
+      "Religion"
+     ]
+    },
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingOrInstrument"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "Your inheritance",
+    "A set of traveler's clothes",
+    "The tool you chose",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Inheritance",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:inheritor"
+  },
+  {
+   "id": "knight-of-the-order",
+   "name": "Knight of the Order",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skill",
+     "count": 1,
+     "from": [
+      "Arcana",
+      "History",
+      "Nature",
+      "Religion"
+     ]
+    },
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingOrInstrument"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of traveler's clothes",
+    "A signet, banner or seal of your order",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Knightly Regard",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:knight-of-the-order"
+  },
+  {
+   "id": "mercenary-veteran",
+   "name": "Mercenary Veteran",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Persuasion"
+    ],
+    "tools": [
+     "Vehicles (land)"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "equipment": [
+    "A uniform of your company",
+    "An insignia of your rank",
+    "A gaming set of your choice",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Mercenary Life",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:mercenary-veteran"
+  },
+  {
+   "id": "urban-bounty-hunter",
+   "name": "Urban Bounty Hunter",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Deception",
+      "Insight",
+      "Persuasion",
+      "Stealth"
+     ]
+    },
+    {
+     "id": "tools",
+     "label": "Tools",
+     "count": 2,
+     "from": "list:bountyHunterTools"
+    }
+   ],
+   "equipment": [
+    "A set of clothes suited to your duties",
+    "A belt pouch with 20 gp"
+   ],
+   "feature": "Ear to the Ground",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:urban-bounty-hunter"
+  },
+  {
+   "id": "uthgardt-tribe-member",
+   "name": "Uthgardt Tribe Member",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:instrumentOrArtisan"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A hunting trap",
+    "A totemic token or tribal tattoos",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Uthgardt Heritage",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:uthgardt-tribe-member"
+  },
+  {
+   "id": "waterdhavian-noble",
+   "name": "Waterdhavian Noble",
+   "source": "SCAG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingOrInstrument"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A signet ring or brooch",
+    "A scroll of pedigree",
+    "A skin of fine zzar or wine",
+    "A purse with 20 gp"
+   ],
+   "feature": "Kept in Style",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:waterdhavian-noble"
+  },
+  {
+   "id": "haunted-one",
+   "name": "Haunted One",
+   "source": "CoS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Arcana",
+      "Investigation",
+      "Religion",
+      "Survival"
+     ]
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:exoticLanguages",
+    "text": "Exotic languages."
+   },
+   "equipment": [
+    "A monster hunter's pack (chest, crowbar, hammer, 3 wooden stakes, holy symbol, holy water, manacles, steel mirror, flask of oil, tinderbox, 3 torches)",
+    "One trinket of special significance",
+    "A set of common clothes",
+    "1 sp"
+   ],
+   "feature": "Heart of Darkness",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:haunted-one",
+   "notes": "Also reprinted in Van Richten's Guide."
+  },
+  {
+   "id": "investigator",
+   "name": "Investigator",
+   "source": "VRGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [],
+    "tools": [
+     "Disguise kit",
+     "Thieves' tools"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "skills",
+     "label": "Skills",
+     "count": 2,
+     "from": [
+      "Insight",
+      "Investigation",
+      "Perception"
+     ]
+    }
+   ],
+   "equipment": [
+    "A magnifying glass",
+    "Evidence from a past case",
+    "A set of common clothes",
+    "10 gp"
+   ],
+   "feature": "Official Inquiry",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:investigator"
+  },
+  {
+   "id": "anthropologist",
+   "name": "Anthropologist",
+   "source": "ToA",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Religion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A leather-bound diary",
+    "A bottle of ink",
+    "An ink pen",
+    "A set of traveler's clothes",
+    "One trinket of special significance",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Adept Linguist",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:anthropologist"
+  },
+  {
+   "id": "archaeologist",
+   "name": "Archaeologist",
+   "source": "ToA",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": [
+      "Cartographer's tools",
+      "Navigator's tools"
+     ]
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A wooden case with a map to a ruin or dungeon",
+    "A bullseye lantern",
+    "A miner's pick",
+    "A set of traveler's clothes",
+    "A shovel",
+    "A two-person tent",
+    "A trinket from a dig site",
+    "A belt pouch with 25 gp"
+   ],
+   "feature": "Historical Knowledge",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:archaeologist"
+  },
+  {
+   "id": "fisher",
+   "name": "Fisher",
+   "source": "GoS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "Fishing tackle",
+    "A net",
+    "A favorite fishing lure or oiled leather wading boots",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Harvest the Water",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:fisher"
+  },
+  {
+   "id": "marine",
+   "name": "Marine",
+   "source": "GoS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Survival"
+    ],
+    "tools": [
+     "Vehicles (water)",
+     "Vehicles (land)"
+    ]
+   },
+   "equipment": [
+    "A dagger that belonged to a fallen comrade",
+    "A folded flag of your ship or company",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Steady",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:marine"
+  },
+  {
+   "id": "shipwright",
+   "name": "Shipwright",
+   "source": "GoS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Perception"
+    ],
+    "tools": [
+     "Carpenter's tools",
+     "Vehicles (water)"
+    ]
+   },
+   "equipment": [
+    "A set of well-loved carpenter's tools",
+    "A blank book",
+    "1 ounce of ink",
+    "An ink pen",
+    "A set of traveler's clothes",
+    "A leather pouch with 10 gp"
+   ],
+   "feature": "I'll Patch It!",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:shipwright"
+  },
+  {
+   "id": "smuggler",
+   "name": "Smuggler",
+   "source": "GoS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Deception"
+    ],
+    "tools": [
+     "Vehicles (water)"
+    ]
+   },
+   "equipment": [
+    "A fancy leather vest or pair of leather boots",
+    "A set of common clothes",
+    "A leather pouch with 15 gp"
+   ],
+   "feature": "Down Low",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:smuggler"
+  },
+  {
+   "id": "grinner",
+   "name": "Grinner",
+   "source": "EGW",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Performance"
+    ],
+    "tools": [
+     "Thieves' tools"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "equipment": [
+    "A set of fine clothes",
+    "A disguise kit",
+    "A musical instrument of your choice",
+    "A gold-plated ring with a grinning face",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Ballad of the Grinning Fool",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:grinner"
+  },
+  {
+   "id": "volstrucker-agent",
+   "name": "Volstrucker Agent",
+   "source": "EGW",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Stealth"
+    ],
+    "tools": [
+     "Poisoner's kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of common clothes",
+    "A black cloak with a hood",
+    "A poisoner's kit",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Shadow Network",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:volstrucker-agent"
+  },
+  {
+   "id": "house-agent",
+   "name": "House Agent",
+   "source": "ERLW",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Investigation",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tools",
+     "count": 2,
+     "from": "list:allTools"
+    }
+   ],
+   "equipment": [
+    "A set of fine clothes",
+    "A house signet ring",
+    "Identification papers",
+    "A purse with 20 gp"
+   ],
+   "feature": "House Connections",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:house-agent",
+   "notes": "Tools depend on your house."
+  },
+  {
+   "id": "athlete",
+   "name": "Athlete",
+   "source": "MOT",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Acrobatics",
+     "Athletics"
+    ],
+    "tools": [
+     "Vehicles (land)"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bronze discus or leather ball",
+    "A lucky charm or past trophy",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Echoes of Victory",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:athlete"
+  },
+  {
+   "id": "azorius-functionary",
+   "name": "Azorius Functionary",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Intimidation"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "An Azorius insignia",
+    "A scroll with the text of a law you have memorized",
+    "A bottle of blue ink",
+    "A pen",
+    "A set of fine clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Legal Authority",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:azorius-functionary"
+  },
+  {
+   "id": "boros-legionnaire",
+   "name": "Boros Legionnaire",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Intimidation"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Boros insignia",
+    "A feather from an angel's wing",
+    "A tattered piece of a Boros banner",
+    "A set of common clothes",
+    "A belt pouch with 2 gp"
+   ],
+   "feature": "Legion Station",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:boros-legionnaire"
+  },
+  {
+   "id": "dimir-operative",
+   "name": "Dimir Operative",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Stealth"
+    ],
+    "tools": [
+     "Disguise kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Dimir insignia",
+    "Three small knives",
+    "A set of dark common clothes",
+    "A belt pouch with 1 gp"
+   ],
+   "feature": "False Identity",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:dimir-operative"
+  },
+  {
+   "id": "golgari-agent",
+   "name": "Golgari Agent",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Nature",
+     "Survival"
+    ],
+    "tools": [
+     "Poisoner's kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Golgari insignia",
+    "A pet beetle or spider",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Undercity Paths",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:golgari-agent"
+  },
+  {
+   "id": "gruul-anarch",
+   "name": "Gruul Anarch",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Animal Handling",
+     "Athletics"
+    ],
+    "tools": [
+     "Herbalism kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Gruul insignia",
+    "A hunting trap",
+    "An herbalism kit",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Rubblebelt Refuge",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:gruul-anarch"
+  },
+  {
+   "id": "izzet-engineer",
+   "name": "Izzet Engineer",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "Investigation"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "An Izzet insignia",
+    "A set of artisan's tools",
+    "A tome of notes",
+    "A set of common clothes",
+    "A belt pouch with 5 gp"
+   ],
+   "feature": "Urban Infrastructure",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:izzet-engineer"
+  },
+  {
+   "id": "orzhov-representative",
+   "name": "Orzhov Representative",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Intimidation",
+     "Religion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "An Orzhov insignia",
+    "A foot-long chain of ten gold coins",
+    "A set of fine clothes",
+    "A belt pouch with 1 platinum piece"
+   ],
+   "feature": "Leverage",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:orzhov-representative"
+  },
+  {
+   "id": "rakdos-cultist",
+   "name": "Rakdos Cultist",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Acrobatics",
+     "Performance"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Rakdos insignia",
+    "A musical instrument",
+    "A costume",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Fearsome Reputation",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:rakdos-cultist"
+  },
+  {
+   "id": "selesnya-initiate",
+   "name": "Selesnya Initiate",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Nature",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:instrumentOrArtisan"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Selesnya insignia",
+    "A healer's kit",
+    "The tool you chose",
+    "A set of traveler's clothes",
+    "A belt pouch with 5 gp"
+   ],
+   "feature": "Conclave's Shelter",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:selesnya-initiate"
+  },
+  {
+   "id": "simic-scientist",
+   "name": "Simic Scientist",
+   "source": "GGR",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "Medicine"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A Simic insignia",
+    "A set of common clothes",
+    "A book of research notes",
+    "An ink pen",
+    "A bottle of squid ink",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Researcher",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:simic-scientist"
+  },
+  {
+   "id": "celebrity-adventurers-scion",
+   "name": "Celebrity Adventurer's Scion",
+   "source": "AI",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Perception",
+     "Performance"
+    ],
+    "tools": [
+     "Disguise kit"
+    ]
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A disguise kit",
+    "A musical instrument",
+    "A trinket from your famous parent",
+    "A purse with 25 gp"
+   ],
+   "feature": "Name Dropping",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:celebrity-adventurers-scion"
+  },
+  {
+   "id": "failed-merchant",
+   "name": "Failed Merchant",
+   "source": "AI",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Investigation",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of artisan's tools",
+    "A set of fine clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Supply Chain",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:failed-merchant"
+  },
+  {
+   "id": "gambler",
+   "name": "Gambler",
+   "source": "AI",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Insight"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A gaming set",
+    "A lucky charm",
+    "A set of fine clothes",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Never Tell Me the Odds",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:gambler"
+  },
+  {
+   "id": "plaintiff",
+   "name": "Plaintiff",
+   "source": "AI",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Medicine",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of fine clothes",
+    "A copy of your legal claim",
+    "A belt pouch with 20 gp"
+   ],
+   "feature": "Legalese",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:plaintiff"
+  },
+  {
+   "id": "rival-intern",
+   "name": "Rival Intern",
+   "source": "AI",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Investigation"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A ledger with your former employer's secrets",
+    "A set of fine clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Inside Informant",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:rival-intern"
+  },
+  {
+   "id": "lorehold-student",
+   "name": "Lorehold Student",
+   "source": "SCC",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Religion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "An ink pen",
+    "A hammer",
+    "A lamp",
+    "10 pages of notes",
+    "School uniform",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Strixhaven Initiate (feat)",
+   "grantsFeat": "strixhaven-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:lorehold-student"
+  },
+  {
+   "id": "prismari-student",
+   "name": "Prismari Student",
+   "source": "SCC",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Acrobatics",
+     "Performance"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:instrumentOrArtisan"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "An ink pen",
+    "The tool you chose",
+    "School uniform",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Strixhaven Initiate (feat)",
+   "grantsFeat": "strixhaven-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:prismari-student"
+  },
+  {
+   "id": "quandrix-student",
+   "name": "Quandrix Student",
+   "source": "SCC",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "Nature"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "An ink pen",
+    "An abacus",
+    "A book on numerical theory",
+    "School uniform",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Strixhaven Initiate (feat)",
+   "grantsFeat": "strixhaven-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:quandrix-student"
+  },
+  {
+   "id": "silverquill-student",
+   "name": "Silverquill Student",
+   "source": "SCC",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Intimidation",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "An ink pen",
+    "A book of poetry",
+    "School uniform",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Strixhaven Initiate (feat)",
+   "grantsFeat": "strixhaven-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:silverquill-student"
+  },
+  {
+   "id": "witherbloom-student",
+   "name": "Witherbloom Student",
+   "source": "SCC",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Nature",
+     "Survival"
+    ],
+    "tools": [
+     "Herbalism kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of black ink",
+    "An ink pen",
+    "A plant identification book",
+    "An iron pot",
+    "An herbalism kit",
+    "School uniform",
+    "A belt pouch with 15 gp"
+   ],
+   "feature": "Strixhaven Initiate (feat)",
+   "grantsFeat": "strixhaven-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:witherbloom-student"
+  },
+  {
+   "id": "feylost",
+   "name": "Feylost",
+   "source": "WBtW",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:musicalInstruments"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A musical instrument",
+    "A set of traveler's clothes",
+    "Three trinkets from the Feywild",
+    "A belt pouch with 8 gp"
+   ],
+   "feature": "Feywild Connection",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:feylost",
+   "notes": "Language is one of Elvish, Gnomish, Goblin or Sylvan."
+  },
+  {
+   "id": "witchlight-hand",
+   "name": "Witchlight Hand",
+   "source": "WBtW",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Performance",
+     "Sleight of Hand"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:disguiseOrInstrument"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "The tool you chose",
+    "A carnival uniform",
+    "A small brass whistle",
+    "A belt pouch with 8 gp"
+   ],
+   "feature": "Carnival Companion",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:witchlight-hand"
+  },
+  {
+   "id": "astral-drifter",
+   "name": "Astral Drifter",
+   "source": "SJ",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Insight",
+     "Religion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of traveler's clothes",
+    "A diary",
+    "An ink pen",
+    "A bottle of ink",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Divine Contact (Magic Initiate: Cleric)",
+   "grantsFeat": "magic-initiate",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:astral-drifter"
+  },
+  {
+   "id": "wildspacer",
+   "name": "Wildspacer",
+   "source": "SJ",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Survival"
+    ],
+    "tools": [
+     "Navigator's tools",
+     "Vehicles (space)"
+    ]
+   },
+   "equipment": [
+    "A belaying pin (club)",
+    "A set of traveler's clothes",
+    "A grappling hook",
+    "50 feet of hempen rope",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Wildspace Adaptation (Tough)",
+   "grantsFeat": "tough",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:wildspacer"
+  },
+  {
+   "id": "knight-of-solamnia",
+   "name": "Knight of Solamnia",
+   "source": "DSotDQ",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Athletics",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:gamingSets"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "An insignia of rank",
+    "A deck of cards",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Squire of Solamnia (feat)",
+   "grantsFeat": "squire-of-solamnia",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:knight-of-solamnia"
+  },
+  {
+   "id": "mage-of-high-sorcery",
+   "name": "Mage of High Sorcery",
+   "source": "DSotDQ",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "History"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A bottle of ink",
+    "An ink pen",
+    "50 sheets of parchment",
+    "Robes in the color of your order",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Initiate of High Sorcery (feat)",
+   "grantsFeat": "initiate-of-high-sorcery",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:mage-of-high-sorcery"
+  },
+  {
+   "id": "giant-foundling",
+   "name": "Giant Foundling",
+   "source": "BGG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Intimidation",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A traveler's outfit",
+    "A small stone or sprig of a giant's homeland",
+    "A pouch with 10 gp"
+   ],
+   "feature": "Strike of the Giants (feat)",
+   "grantsFeat": "strike-of-the-giants",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:giant-foundling",
+   "notes": "Language is Giant."
+  },
+  {
+   "id": "rune-carver",
+   "name": "Rune Carver",
+   "source": "BGG",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "History",
+     "Perception"
+    ],
+    "tools": []
+   },
+   "proficiencyChoices": [
+    {
+     "id": "tools",
+     "label": "Tool",
+     "count": 1,
+     "from": "list:artisanTools"
+    }
+   ],
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of artisan's tools",
+    "A small knife",
+    "A whetstone",
+    "A set of common clothes",
+    "A pouch with 10 gp"
+   ],
+   "feature": "Rune Shaper (feat)",
+   "grantsFeat": "rune-shaper",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:rune-carver",
+   "notes": "Language is Giant."
+  },
+  {
+   "id": "faceless",
+   "name": "Faceless",
+   "source": "BGDIA",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Deception",
+     "Intimidation"
+    ],
+    "tools": [
+     "Disguise kit"
+    ]
+   },
+   "languages": {
+    "known": [],
+    "choose": 1,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A disguise kit",
+    "A costume",
+    "A set of common clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Faceless Persona",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:faceless"
+  },
+  {
+   "id": "gate-warden",
+   "name": "Gate Warden",
+   "source": "PS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Persuasion",
+     "Survival"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A set of keys",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Scion of the Outer Planes (feat)",
+   "grantsFeat": "scion-of-the-outer-planes",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:gate-warden",
+   "notes": "Equipment and languages from memory; check the book."
+  },
+  {
+   "id": "planar-philosopher",
+   "name": "Planar Philosopher",
+   "source": "PS",
+   "blurb": "",
+   "images": [],
+   "proficiencies": {
+    "skills": [
+     "Arcana",
+     "Persuasion"
+    ],
+    "tools": []
+   },
+   "languages": {
+    "known": [],
+    "choose": 2,
+    "from": "list:commonLanguages"
+   },
+   "equipment": [
+    "A philosophical treatise",
+    "A set of traveler's clothes",
+    "A belt pouch with 10 gp"
+   ],
+   "feature": "Scion of the Outer Planes (feat)",
+   "grantsFeat": "scion-of-the-outer-planes",
+   "tables": [],
+   "traits": [],
+   "ideals": [],
+   "bonds": [],
+   "flaws": [],
+   "url": "https://dnd5e.wikidot.com/background:planar-philosopher",
+   "notes": "Equipment and languages from memory; check the book."
+  }
+ ]
+}

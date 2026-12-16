@@ -1,0 +1,218 @@
+{
+  "intro": "Warlocks make a pact with a powerful being. Choose the specific patron your character serves.",
+  "patronClass": "warlock",
+  "notWarlockText": "You're not a warlock, so you don't have a patron. There's nothing to choose here.",
+  "noPatronsText": "There are no patrons listed for this pact yet. Ask your DM.",
+  "spellsLabel": "Extra spells",
+  "subclassRules": {
+    "hexblade": {
+      "kind": "weapon",
+      "label": "Weapon",
+      "alignmentMustShareAxis": true,
+      "alignmentText": "A Hexblade's weapon only bonds with a wielder who shares at least one half of its alignment: its Lawful/Neutral/Chaotic side or its Good/Neutral/Evil side."
+    }
+  },
+  "patrons": [
+    {
+      "id": "thistle-queen",
+      "name": "The Thistle Queen",
+      "title": "Lady of the Bramble Court",
+      "subclass": "archfey",
+      "alignment": "cn",
+      "spells": [
+        "Faerie Fire",
+        "Entangle",
+        "Misty Step"
+      ],
+      "blurb": "Sample patron. Replace with your own.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "the-ninth-choir",
+      "name": "The Ninth Choir",
+      "title": "Voices Beyond the Dawn",
+      "subclass": "celestial",
+      "alignment": "lg",
+      "spells": [
+        "Guiding Bolt",
+        "Sanctuary",
+        "Daylight"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "grandmother-brine",
+      "name": "Grandmother Brine",
+      "title": "The Drowned Hag",
+      "subclass": "fathomless",
+      "alignment": "ne",
+      "spells": [
+        "Fog Cloud",
+        "Thunderwave"
+      ],
+      "blurb": "Sample patron with only two extra spells.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "malcrith",
+      "name": "Malcrith",
+      "title": "The Ledger-Lord",
+      "subclass": "fiend",
+      "alignment": "le",
+      "spells": [
+        "Command",
+        "Hellish Rebuke",
+        "Suggestion"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "ashveil",
+      "name": "Ashveil",
+      "title": "Mother of Cinders",
+      "subclass": "fiend",
+      "alignment": "ce",
+      "spells": [
+        "Burning Hands",
+        "Scorching Ray"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "zephirah",
+      "name": "Zephirah",
+      "title": "Sultana of the Fourth Wind",
+      "subclass": "genie",
+      "alignment": "cg",
+      "spells": [
+        "Feather Fall",
+        "Gust of Wind",
+        "Fly"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "the-hollow-star",
+      "name": "The Hollow Star",
+      "title": "That Which Listens",
+      "subclass": "great-old-one",
+      "alignment": "n",
+      "spells": [
+        "Dissonant Whispers",
+        "Detect Thoughts"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "the-pale-warden",
+      "name": "The Pale Warden",
+      "title": "Keeper of the Ossuary",
+      "subclass": "undead",
+      "alignment": "ln",
+      "spells": [
+        "False Life",
+        "Ray of Sickness",
+        "Blindness/Deafness"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "saint-oriel",
+      "name": "Saint Oriel",
+      "title": "The One Who Would Not Die",
+      "subclass": "undying",
+      "alignment": "ng",
+      "spells": [
+        "Spare the Dying",
+        "Gentle Repose"
+      ],
+      "blurb": "Sample patron.",
+      "images": [],
+      "sample": true
+    },
+    {
+      "id": "vellichor",
+      "name": "Vellichor",
+      "title": "The Drowned Blade",
+      "subclass": "hexblade",
+      "alignment": "le",
+      "blurb": "Sample sentient weapon.",
+      "images": [],
+      "sample": true,
+      "statBlock": {
+        "subtitle": "Weapon (rapier), legendary (requires attunement by a warlock)",
+        "stats": [
+          {
+            "label": "Attack and damage",
+            "value": "+1 to attack and damage rolls"
+          },
+          {
+            "label": "Damage",
+            "value": "1d8 piercing plus 1d6 cold"
+          },
+          {
+            "label": "Properties",
+            "value": "Finesse"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sentience",
+            "text": "Lawful evil. INT 14, WIS 12, CHA 16. Speaks Common and Aquan, and can talk telepathically to its wielder. Sample text."
+          },
+          {
+            "name": "Undertow",
+            "text": "Sample ability. Replace with your own rules."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ember-of-the-last-watch",
+      "name": "Ember of the Last Watch",
+      "title": "The Sworn Flame",
+      "subclass": "hexblade",
+      "alignment": "cg",
+      "blurb": "Sample sentient weapon.",
+      "images": [],
+      "sample": true,
+      "statBlock": {
+        "subtitle": "Weapon (longsword), very rare (requires attunement by a warlock)",
+        "stats": [
+          {
+            "label": "Damage",
+            "value": "1d8 slashing plus 1d4 fire"
+          },
+          {
+            "label": "Properties",
+            "value": "Versatile (1d10)"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sentience",
+            "text": "Chaotic good. Sample text."
+          },
+          {
+            "name": "Last Light",
+            "text": "Sample ability."
+          }
+        ]
+      }
+    }
+  ]
+}

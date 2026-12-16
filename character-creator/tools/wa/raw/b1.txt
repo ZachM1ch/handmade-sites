@@ -1,0 +1,128 @@
+# race: merfolk
+## Merfolk Features (XLN)
+- Ability Score Increase :: Charisma goes up by 1.
+- Age :: Maturity and adulthood come at about the same ages as humans, but merfolk live much longer.
+- Alignment :: Most are neutral and live in harmony with nature.
+- Size :: Taller than most humans, at seven to eight feet, and heavier at around 300 pounds. Size is Medium.
+- Speed :: 30 ft walking and 30 ft swimming.
+- Amphibious :: Can breathe both air and water.
+- Languages :: Common (if the campaign has it), Merfolk, and one language of the player's choice.
+- Subrace :: Two subspecies: green merfolk, who favor the land and forests, and blue merfolk, who favor rivers and inland seas.
+## Green Merfolk
+- Ability Score Increase :: Wisdom goes up by 2.
+- Mask of the Wild :: Can attempt to hide while lightly obscured by foliage, rain, snow, mist, and similar natural conditions.
+- Cantrip :: Knows one Druid cantrip of choice, using Wisdom as the spellcasting ability.
+## Blue Merfolk
+- Ability Score Increase :: Intelligence goes up by 2.
+- Lore of the Waters :: Gains proficiency in History and Nature.
+- Cantrip :: Knows one Wizard cantrip of choice, using Intelligence as the spellcasting ability.
+NOTES: Italic flavor paragraphs separate the base section and subraces.
+
+# race: grung
+## Grung Features
+- Ability Score Increase :: Dexterity +2 and Constitution +1.
+- Age :: Matures to adulthood in 1 year; can live up to 50 years.
+- Alignment :: Usually lawful from a strict caste system, with a tendency toward evil. Advancement is rare and usually happens only when a same-caste member dies and no one else of that caste can fill the vacancy.
+- Arboreal Alertness :: Proficiency in the Perception skill.
+- Size :: Stands 2½ to 3½ feet tall, averages about 30 pounds, and is Small.
+- Speed :: Walking speed 25 feet; sticky finger and toe pads give a climb speed of 25 feet.
+- Amphibious :: Can breathe air and water.
+- Poison Immunity :: Immune to poison damage and the poisoned condition.
+- Poisonous Skin :: A creature that grapples you or touches your bare skin must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. A poisoned creature no longer touching you repeats the save at the end of each of its turns, ending the effect on a success. When you attack with a piercing weapon, you can apply this poison. On a hit, the target must succeed on a DC 12 Constitution saving throw or take 2d4 poison damage.
+- Standing Leap :: Long jump up to 25 feet and high jump up to 15 feet, with or without a running start.
+- Water Dependency :: If you don't immerse yourself in water for at least 1 hour during a day, you gain 1 level of exhaustion at the day's end. Recovery is only possible through magic or by immersing yourself in water for at least 1 hour.
+- Languages :: Can speak, read, and write Grung.
+
+# race: locathah
+## Locathah Features
+- Ability Score Increase :: Strength +2, Dexterity +1.
+- Age :: Matures to adulthood by age 10; can live up to 80 years.
+- Alignment :: Mostly true neutral or leaning neutral; tends toward good, from a culture that values compassion for the downtrodden.
+- Size :: Stands 5 to 6 feet tall, averages about 150 pounds; size is Medium.
+- Speed :: Base walking speed 30 feet; swim speed 30 feet.
+- Natural Armor :: Tough, scaly skin. Without armor, AC is 12 + Dexterity modifier. May use natural armor for AC if worn armor gives a lower AC. Shield benefits apply normally.
+- Observant and Athletic :: Proficiency in Athletics and Perception skills.
+- Leviathan Will :: Advantage on saving throws against being charmed, frightened, paralyzed, poisoned, stunned, or put to sleep.
+- Limited Amphibiousness :: Can breathe air and water, but must be submerged at least once every 4 hours to avoid suffocating.
+- Languages :: Can speak, read, and write Aquan and Common.
+
+# race: tortle
+## Tortle Features
+- Ability Score Increase :: Strength +2 and Wisdom +1.
+- Age :: Crawls for a few weeks after birth before walking on two legs. Adulthood at 15, average lifespan 50 years.
+- Alignment :: Orderly, ritualistic lives with customs and routines that harden with age. Most are lawful good. Some lean selfish, greedy, or evil. Turning to chaos is unusual.
+- Size :: Adults 5 to 6 feet tall, average 450 pounds, with the shell about one-third of that weight. Size is Medium.
+- Speed :: Base walking speed 30 feet.
+- Claws :: Natural weapons for unarmed strikes. A hit deals slashing damage of 1d4 + Strength modifier instead of the normal bludgeoning.
+- Hold Breath :: Up to 1 hour at a time. Tortles are not natural swimmers.
+- Natural Armor :: Base AC 17, unaffected by Dexterity. Armor gives no benefit, but a shield's bonus applies normally.
+- Shell Defense :: As an action, withdraw into the shell for +4 AC and advantage on Strength and Constitution saves. While inside: prone, speed 0 and cannot increase, disadvantage on Dexterity saves, no reactions, and the only action allowed is a bonus action to emerge.
+- Survival Instinct :: Proficiency in Survival.
+- Languages :: Speak, read, and write Common and Aquan.
+
+# race: triton
+## Triton Features
+- Ability Score Increase :: Strength, Constitution, and Charisma each go up by 1.
+- Age :: Maturity around age 15; lifespan up to 200 years.
+- Alignment :: Leans lawful good. As guardians of the darkest sea reaches, their culture favors order and benevolence.
+- Size :: Slightly shorter than humans, about 5 feet tall on average. Size is Medium.
+- Speed :: Base walking speed 30 feet; swimming speed 30 feet.
+- Amphibious :: Can breathe both air and water.
+- Control Air and Water :: Can draw on elemental air and water magic. Cast Fog Cloud with this trait. From 3rd level, cast Gust of Wind with it; from 5th level, also Wall of Water. After casting a spell this way, you can't cast it that way again until you finish a long rest. Charisma is the spellcasting ability for these spells.
+- Darkvision :: Dim light within 60 feet counts as bright light, and darkness counts as dim light. Colors can't be discerned in darkness, only shades of gray.
+- Emissary of the Sea :: Can communicate simple ideas with beasts that breathe water. They understand the meaning of your words, but you have no special ability to understand theirs.
+- Guardians of the Depths :: Resistance to cold damage.
+- Languages :: Can speak, read, and write Common and Primordial.
+
+# race: aarakocra
+## Aarakocra Features
+- Ability Score Increase :: Dexterity +2 and Wisdom +1.
+- Age :: Reaches maturity at age 3. Typically lives no longer than 30 years, unlike humans.
+- Alignment :: Mostly good, and seldom committed to law or chaos. Tribal leaders and warriors may be lawful, while explorers and adventurers may lean chaotic.
+- Size :: About 5 feet tall, with a thin, light build of 80 to 100 pounds. Medium size.
+- Speed :: Base walking speed of 25 feet.
+- Flight :: Flying speed of 50 feet, usable only when not wearing medium or heavy armor.
+- Talons :: Proficient with unarmed strikes, which deal 1d4 slashing damage on a hit.
+- Languages :: Can speak, read, and write Common, Aarakocra, and Auran.
+
+# race: kenku
+## Kenku Features
+- Ability Score Increase :: Dexterity +2, Wisdom +1.
+- Age :: Reaches maturity around 12 years old and can live to 60.
+- Alignment :: Chaotic, rarely makes enduring commitments, mostly cares about self-preservation; generally chaotic neutral in outlook.
+- Size :: About 5 feet tall, 90 to 120 pounds; Medium.
+- Speed :: Base walking speed 30 feet.
+- Expert Forgery :: Duplicates others' handwriting and craftwork; advantage on checks to forge or duplicate existing objects.
+- Kenku Training :: Proficient in two of: Acrobatics, Deception, Stealth, Sleight of Hand.
+- Mimicry :: Mimics heard sounds, including voices. A listener detects imitation with a successful Wisdom (Insight) check opposed by your Charisma (Deception) check.
+- Languages :: Reads and writes Common and Auran; speaks only via Mimicry.
+
+# race: penguinfolk
+## Penguinfolk Features
+- Ability Score Improvement :: Constitution +1, and one of Intelligence, Wisdom, or Charisma (your choice) +1.
+- Aerodynamic :: Can be thrown twice as far as normal.
+- Age :: Adulthood at 5-7 years; lifespan from 8 up to 30 years.
+- Alignment :: Strongly leans lawful and generally good and kind. A few chaotic or amoral penguins exist, but even they respond to community.
+- Beak Attack :: Beak is a sharp melee weapon. On a hit, deals 1d4 plus Dexterity or Strength modifier piercing damage. Proficient with it.
+- Languages :: Speak, read, and write Common, Aqua, and Penguin. Penguin is made up entirely of squawking.
+- Natural Swimmer :: Swim speed is 2x base walking speed. Sees normally underwater.
+- Polar Resistance :: Resistance to cold damage.
+- Size :: 3 to 5 feet tall, about 60 pounds. Size Small.
+- Speed :: Base walking speed 25 feet.
+- Variant Penguin Traits: Prinny :: The two Prinny traits below may replace Natural Swimmer.
+- Prinny Bomb :: When thrown, roll 1d20. On a 1, you explode and take 1d4 damage. Creatures within 30 ft make a Dexterity save (DC 8 + Proficiency + Constitution). Failure takes (level)d12 piercing damage; success takes half.
+- Tiny Wings :: Jump distance and height each increase by 10 ft. Still falls normally.
+- Subrace :: Choose Polar, Sub-Arctic, or Atoll.
+## Polar
+- Ability Score Improvement :: Charisma or Wisdom +1.
+- Cultured Upbringing :: Speak, read, and write one additional non-exotic language.
+- Extraordinary Cuteness :: Proficiency in Persuasion.
+## Sub-Arctic
+- Ability Score Improvement :: Intelligence +1.
+- Cartographer's Lore :: For History checks about mapped locations, places, structures, or well-known points of interest, add twice your proficiency bonus instead of any normal proficiency bonus.
+- Tinkerer :: Proficiency with one artisan's tool set and tinker's tools. Spend 1 hour and 10 gp of materials to build a Tiny clockwork device (AC 5, 1 hp). It stops working after 24 hours unless you spend 1 hour repairing it. Dismantling it takes your action and returns the materials. Up to three active at once. Choose Clockwork Toy, Fire Starter, or Music Box.
+## Atoll
+- Ability Score Improvement :: Strength or Dexterity +1.
+- Speed :: Base walking speed becomes 30 feet.
+- Martial Training :: Proficiency with mace, trident, sling, and warhammer.
+NOTES: Prinny Bomb source text is garbled ("On 2-5. On 1 you explode"); read as explode on a 1 only. Prinny traits are optional variants replacing Natural Swimmer.

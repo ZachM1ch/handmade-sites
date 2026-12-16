@@ -1,0 +1,4027 @@
+{
+  "intro": "Choose your race. Selecting one shows its full details.",
+  "groups": [
+    {
+      "id": "aquatic",
+      "name": "Aquatic races"
+    },
+    {
+      "id": "avian",
+      "name": "Avian races"
+    },
+    {
+      "id": "beast",
+      "name": "Beast races"
+    },
+    {
+      "id": "half-breed",
+      "name": "Half-breed races"
+    },
+    {
+      "id": "human-adjacent",
+      "name": "Human adjacent races"
+    },
+    {
+      "id": "other",
+      "name": "Other races"
+    },
+    {
+      "id": "reptilian",
+      "name": "Reptilian races"
+    },
+    {
+      "id": "tribekin",
+      "name": "Tribekin races"
+    },
+    {
+      "id": "undead",
+      "name": "Undead races"
+    }
+  ],
+  "races": [
+    {
+      "id": "grung",
+      "name": "Grung",
+      "group": "aquatic",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "CON": 1
+        }
+      },
+      "age": "Matures to adulthood in 1 year; can live up to 50 years.",
+      "alignment": "Usually lawful from a strict caste system, with a tendency toward evil. Advancement is rare and usually happens only when a same-caste member dies and no one else of that caste can fill the vacancy.",
+      "size": {
+        "category": "Small",
+        "text": "Stands 2½ to 3½ feet tall, averages about 30 pounds, and is Small."
+      },
+      "speed": {
+        "walk": 25,
+        "climb": 25
+      },
+      "languages": {
+        "known": [
+          "Grung"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Arboreal Alertness",
+          "text": "Proficiency in the Perception skill."
+        },
+        {
+          "name": "Amphibious",
+          "text": "Can breathe air and water."
+        },
+        {
+          "name": "Poison Immunity",
+          "text": "Immune to poison damage and the poisoned condition."
+        },
+        {
+          "name": "Poisonous Skin",
+          "text": "A creature that grapples you or touches your bare skin must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. A poisoned creature no longer touching you repeats the save at the end of each of its turns, ending the effect on a success. When you attack with a piercing weapon, you can apply this poison. On a hit, the target must succeed on a DC 12 Constitution saving throw or take 2d4 poison damage."
+        },
+        {
+          "name": "Standing Leap",
+          "text": "Long jump up to 25 feet and high jump up to 15 feet, with or without a running start."
+        },
+        {
+          "name": "Water Dependency",
+          "text": "If you don't immerse yourself in water for at least 1 hour during a day, you gain 1 level of exhaustion at the day's end. Recovery is only possible through magic or by immersing yourself in water for at least 1 hour."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "locathah",
+      "name": "Locathah",
+      "group": "aquatic",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 2,
+          "DEX": 1
+        }
+      },
+      "age": "Matures to adulthood by age 10; can live up to 80 years.",
+      "alignment": "Mostly true neutral or leaning neutral; tends toward good, from a culture that values compassion for the downtrodden.",
+      "size": {
+        "category": "Medium",
+        "text": "Stands 5 to 6 feet tall, averages about 150 pounds."
+      },
+      "speed": {
+        "walk": 30,
+        "swim": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Aquan"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Natural Armor",
+          "text": "Tough, scaly skin. Without armor, AC is 12 + Dexterity modifier. May use natural armor for AC if worn armor gives a lower AC. Shield benefits apply normally."
+        },
+        {
+          "name": "Observant and Athletic",
+          "text": "Proficiency in Athletics and Perception skills."
+        },
+        {
+          "name": "Leviathan Will",
+          "text": "Advantage on saving throws against being charmed, frightened, paralyzed, poisoned, stunned, or put to sleep."
+        },
+        {
+          "name": "Limited Amphibiousness",
+          "text": "Can breathe air and water, but must be submerged at least once every 4 hours to avoid suffocating."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Athletics",
+          "Perception"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "merfolk",
+      "name": "Merfolk",
+      "group": "aquatic",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 1
+        }
+      },
+      "age": "Maturity and adulthood come at about the same ages as humans, but merfolk live much longer.",
+      "alignment": "Most are neutral and live in harmony with nature.",
+      "size": {
+        "category": "Medium",
+        "text": "Taller than most humans, at seven to eight feet, and heavier at around 300 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Merfolk"
+        ],
+        "choose": 1,
+        "text": "Common (if the campaign has it), Merfolk, and one language of the player's choice."
+      },
+      "features": [
+        {
+          "name": "Amphibious",
+          "text": "Can breathe both air and water."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "green-merfolk",
+          "name": "Green Merfolk",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Mask of the Wild",
+              "text": "Can attempt to hide while lightly obscured by foliage, rain, snow, mist, and similar natural conditions."
+            },
+            {
+              "name": "Cantrip",
+              "text": "Knows one Druid cantrip of choice, using Wisdom as the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "blue-merfolk",
+          "name": "Blue Merfolk",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Lore of the Waters",
+              "text": "Gains proficiency in History and Nature."
+            },
+            {
+              "name": "Cantrip",
+              "text": "Knows one Wizard cantrip of choice, using Intelligence as the spellcasting ability."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "History",
+              "Nature"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tortle",
+      "name": "Tortle",
+      "group": "aquatic",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 2,
+          "WIS": 1
+        }
+      },
+      "age": "Crawls for a few weeks after birth before walking on two legs. Adulthood at 15, average lifespan 50 years.",
+      "alignment": "Orderly, ritualistic lives with customs and routines that harden with age. Most are lawful good. Some lean selfish, greedy, or evil. Turning to chaos is unusual.",
+      "size": {
+        "category": "Medium",
+        "text": "Adults 5 to 6 feet tall, average 450 pounds, with the shell about one-third of that weight."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Aquan"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Claws",
+          "text": "Natural weapons for unarmed strikes. A hit deals slashing damage of 1d4 + Strength modifier instead of the normal bludgeoning."
+        },
+        {
+          "name": "Hold Breath",
+          "text": "Up to 1 hour at a time. Tortles are not natural swimmers."
+        },
+        {
+          "name": "Natural Armor",
+          "text": "Base AC 17, unaffected by Dexterity. Armor gives no benefit, but a shield's bonus applies normally."
+        },
+        {
+          "name": "Shell Defense",
+          "text": "As an action, withdraw into the shell for +4 AC and advantage on Strength and Constitution saves. While inside: prone, speed 0 and cannot increase, disadvantage on Dexterity saves, no reactions, and the only action allowed is a bonus action to emerge."
+        },
+        {
+          "name": "Survival Instinct",
+          "text": "Proficiency in Survival."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Survival"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "triton",
+      "name": "Triton",
+      "group": "aquatic",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 1,
+          "CON": 1,
+          "CHA": 1
+        }
+      },
+      "age": "Maturity around age 15; lifespan up to 200 years.",
+      "alignment": "Leans lawful good. As guardians of the darkest sea reaches, their culture favors order and benevolence.",
+      "size": {
+        "category": "Medium",
+        "text": "Slightly shorter than humans, about 5 feet tall on average."
+      },
+      "speed": {
+        "walk": 30,
+        "swim": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Primordial"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Amphibious",
+          "text": "Can breathe both air and water."
+        },
+        {
+          "name": "Control Air and Water",
+          "text": "Can draw on elemental air and water magic. Cast Fog Cloud with this trait. From 3rd level, cast Gust of Wind with it; from 5th level, also Wall of Water. After casting a spell this way, you can't cast it that way again until you finish a long rest. Charisma is the spellcasting ability for these spells."
+        },
+        {
+          "name": "Darkvision",
+          "text": "Dim light within 60 feet counts as bright light, and darkness counts as dim light. Colors can't be discerned in darkness, only shades of gray."
+        },
+        {
+          "name": "Emissary of the Sea",
+          "text": "Can communicate simple ideas with beasts that breathe water. They understand the meaning of your words, but you have no special ability to understand theirs."
+        },
+        {
+          "name": "Guardians of the Depths",
+          "text": "Resistance to cold damage."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "aarakocra",
+      "name": "Aarakocra",
+      "group": "avian",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "WIS": 1
+        }
+      },
+      "age": "Reaches maturity at age 3. Typically lives no longer than 30 years, unlike humans.",
+      "alignment": "Mostly good, and seldom committed to law or chaos. Tribal leaders and warriors may be lawful, while explorers and adventurers may lean chaotic.",
+      "size": {
+        "category": "Medium",
+        "text": "About 5 feet tall, with a thin, light build of 80 to 100 pounds."
+      },
+      "speed": {
+        "walk": 25,
+        "fly": 50,
+        "text": "Flying only while not wearing medium or heavy armor."
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Auran",
+          "Aarakocra"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Flight",
+          "text": "Flying speed of 50 feet, usable only when not wearing medium or heavy armor."
+        },
+        {
+          "name": "Talons",
+          "text": "Proficient with unarmed strikes, which deal 1d4 slashing damage on a hit."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "kenku",
+      "name": "Kenku",
+      "group": "avian",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "WIS": 1
+        }
+      },
+      "age": "Reaches maturity around 12 years old and can live to 60.",
+      "alignment": "Chaotic, rarely makes enduring commitments, mostly cares about self-preservation; generally chaotic neutral in outlook.",
+      "size": {
+        "category": "Medium",
+        "text": "About 5 feet tall, 90 to 120 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Auran"
+        ],
+        "choose": 0,
+        "text": "Reads and writes Common and Auran; speaks only via Mimicry."
+      },
+      "features": [
+        {
+          "name": "Expert Forgery",
+          "text": "Duplicates others' handwriting and craftwork; advantage on checks to forge or duplicate existing objects."
+        },
+        {
+          "name": "Kenku Training",
+          "text": "Proficient in two of: Acrobatics, Deception, Stealth, Sleight of Hand."
+        },
+        {
+          "name": "Mimicry",
+          "text": "Mimics heard sounds, including voices. A listener detects imitation with a successful Wisdom (Insight) check opposed by your Charisma (Deception) check."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skills",
+          "label": "Kenku Training: 2 skills",
+          "count": 2,
+          "from": [
+            "Acrobatics",
+            "Deception",
+            "Stealth",
+            "Sleight of Hand"
+          ]
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "penguinfolk",
+      "name": "Penguinfolk",
+      "group": "avian",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 1
+        },
+        "choices": [
+          {
+            "id": "mind",
+            "label": "+1 to Intelligence, Wisdom or Charisma",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "INT",
+              "WIS",
+              "CHA"
+            ]
+          }
+        ]
+      },
+      "age": "Adulthood at 5-7 years; lifespan from 8 up to 30 years.",
+      "alignment": "Strongly leans lawful and generally good and kind. A few chaotic or amoral penguins exist, but even they respond to community.",
+      "size": {
+        "category": "Small",
+        "text": "3 to 5 feet tall, about 60 pounds."
+      },
+      "speed": {
+        "walk": 25,
+        "swim": 50
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Aqua",
+          "Penguin"
+        ],
+        "choose": 0,
+        "text": "Speak, read, and write Common, Aqua, and Penguin. Penguin is made up entirely of squawking."
+      },
+      "features": [
+        {
+          "name": "Aerodynamic",
+          "text": "Can be thrown twice as far as normal."
+        },
+        {
+          "name": "Beak Attack",
+          "text": "Beak is a sharp melee weapon. On a hit, deals 1d4 plus Dexterity or Strength modifier piercing damage. Proficient with it."
+        },
+        {
+          "name": "Natural Swimmer",
+          "text": "Swim speed is 2x base walking speed. Sees normally underwater."
+        },
+        {
+          "name": "Polar Resistance",
+          "text": "Resistance to cold damage."
+        },
+        {
+          "name": "Variant Penguin Traits: Prinny",
+          "text": "The two Prinny traits below may replace Natural Swimmer.",
+          "tag": "Variant"
+        },
+        {
+          "name": "Prinny Bomb",
+          "text": "When thrown, roll 1d20. On a 1, you explode and take 1d4 damage. Creatures within 30 ft make a Dexterity save (DC 8 + Proficiency + Constitution). Failure takes (level)d12 piercing damage; success takes half.",
+          "tag": "Variant"
+        },
+        {
+          "name": "Tiny Wings",
+          "text": "Jump distance and height each increase by 10 ft. Still falls normally.",
+          "tag": "Variant"
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "polar",
+          "name": "Polar",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "polar",
+                "label": "+1 to Charisma or Wisdom",
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "CHA",
+                  "WIS"
+                ]
+              }
+            ]
+          },
+          "languages": {
+            "known": [],
+            "choose": 1
+          },
+          "features": [
+            {
+              "name": "Cultured Upbringing",
+              "text": "Speak, read, and write one additional non-exotic language."
+            },
+            {
+              "name": "Extraordinary Cuteness",
+              "text": "Proficiency in Persuasion."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Persuasion"
+            ]
+          }
+        },
+        {
+          "id": "sub-arctic",
+          "name": "Sub-Arctic",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Cartographer's Lore",
+              "text": "For History checks about mapped locations, places, structures, or well-known points of interest, add twice your proficiency bonus instead of any normal proficiency bonus."
+            },
+            {
+              "name": "Tinkerer",
+              "text": "Proficiency with one artisan's tool set and tinker's tools. Spend 1 hour and 10 gp of materials to build a Tiny clockwork device (AC 5, 1 hp). It stops working after 24 hours unless you spend 1 hour repairing it. Dismantling it takes your action and returns the materials. Up to three active at once. Choose Clockwork Toy, Fire Starter, or Music Box."
+            }
+          ],
+          "proficiencies": {
+            "tools": [
+              "Tinker's tools"
+            ]
+          },
+          "proficiencyChoices": [
+            {
+              "id": "tool",
+              "label": "Tinkerer: 1 artisan's tool",
+              "count": 1,
+              "from": "list:artisanTools"
+            }
+          ]
+        },
+        {
+          "id": "atoll",
+          "name": "Atoll",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "atoll",
+                "label": "+1 to Strength or Dexterity",
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "STR",
+                  "DEX"
+                ]
+              }
+            ]
+          },
+          "speed": {
+            "walk": 30,
+            "swim": 60
+          },
+          "features": [
+            {
+              "name": "Martial Training",
+              "text": "Proficiency with mace, trident, sling, and warhammer."
+            }
+          ]
+        }
+      ],
+      "notes": "Prinny Bomb wording on the page is garbled (\"On 2-5. On 1 you explode\"); read as exploding on a 1."
+    },
+    {
+      "id": "khenra",
+      "name": "Khenra",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "STR": 1
+        }
+      },
+      "age": "Khenra reach adulthood in their early teens. Initiates are usually the youngest in a crop and finish the trials by their late teens. Even without a violent death, they rarely live past 60.",
+      "alignment": "Most khenra lean chaotic. They have no particular inclination toward good or evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Similar builds to humans."
+      },
+      "speed": {
+        "walk": 35
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Khenra"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Khenra Weapon Training",
+          "text": "Proficiency with the khopesh, spear, and javelin."
+        },
+        {
+          "name": "Khenra Twins",
+          "text": "If your twin is alive and you can see them, whenever you roll a 1 on an attack roll, ability check, or saving throw, you can reroll and must use the new roll. If your twin is dead, or you were born without one, you can't be frightened."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "leonin",
+      "name": "Leonin",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2,
+          "STR": 1
+        }
+      },
+      "age": "Leonin mature and age at about the same rate as humans.",
+      "alignment": "Leonin tend toward good alignments. Those focused on pride lean toward lawful good.",
+      "size": {
+        "category": "Medium",
+        "text": "Typically over 6 feet tall, with some over 7 feet."
+      },
+      "speed": {
+        "walk": 35
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Leonin"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "See in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light. Cannot discern color in darkness, only shades of gray."
+        },
+        {
+          "name": "Claws",
+          "text": "Natural weapons usable for unarmed strikes. On a hit, deal slashing damage equal to 1d4 + Strength modifier."
+        },
+        {
+          "name": "Hunter's Instincts",
+          "text": "Proficiency in one skill of your choice: Athletics, Intimidation, Perception, or Survival."
+        },
+        {
+          "name": "Daunting Roar",
+          "text": "Bonus action. Creatures of your choice within 10 feet that can hear you must succeed on a Wisdom saving throw or become frightened of you until the end of your next turn. Save DC = 8 + proficiency bonus + Constitution modifier. Once used, cannot be used again until you finish a short or long rest."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skills",
+          "label": "Hunter's Instincts: 1 skill",
+          "count": 1,
+          "from": [
+            "Athletics",
+            "Intimidation",
+            "Perception",
+            "Survival"
+          ]
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "loxodon",
+      "name": "Loxodon",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2,
+          "WIS": 1
+        }
+      },
+      "age": "Loxodons mature at the same rate as humans, but their people consider them mature at 60 years old. Lifespan can be as long as 450 years.",
+      "alignment": "Most Loxodons are lawful. They also tend to be good.",
+      "size": {
+        "category": "Medium",
+        "text": "Loxodons are between 7 and 8 feet (≈2.5 meters) tall and weigh between 300 (130kg) and 400 pounds (181kg)."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Loxodon"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Powerful Build",
+          "text": "Counts as one size larger when determining carrying capacity and the weight you can push, drag, or lift."
+        },
+        {
+          "name": "Loxodon Serenity",
+          "text": "Advantage against being charmed or frightened."
+        },
+        {
+          "name": "Natural Armour",
+          "text": "Thick, leathery skin. When not wearing armor, AC is 12 + Constitution modifier. Natural armor can be used to determine AC if the worn armor would give a lower AC. A shield's benefits apply as normal while using natural armor."
+        },
+        {
+          "name": "Trunk",
+          "text": "Can grasp things and use as a snorkel. Reach of 5 feet. Can lift a number of pounds equal to five times Strength score. Simple tasks: lift, drop, hold, push, or pull an object or creature; open or close a door or container; grapple someone; or make an unarmed strike. The DM might allow other simple tasks. Cannot wield weapons or shields, or do anything requiring manual precision, such as using tools or magic items or performing somatic spell components."
+        },
+        {
+          "name": "Keen Smell",
+          "text": "Thanks to the sensitive trunk, advantage on Wisdom (Perception), Wisdom (Survival), and Intelligence (Investigation) checks that involve smell."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "nekomimi",
+      "name": "Nekomimi",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2
+        }
+      },
+      "age": "Ages like a human, lives up to 120 years, with rare individuals reaching 150.",
+      "alignment": "Domestic nekos lean neutral, Wild nekos lean chaotic, and both are rarely evil.",
+      "size": {
+        "category": "Small or Medium",
+        "text": "Slightly taller than dwarves."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "60 feet. Dim light counts as bright and darkness counts as dim. No color in darkness, only shades of gray."
+        },
+        {
+          "name": "Great Flexibility",
+          "text": "Proficient in Acrobatics."
+        },
+        {
+          "name": "Naturally Graceful",
+          "text": "While unarmored or in light armor, halve falling damage and always land on your feet."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Acrobatics"
+        ]
+      },
+      "tables": [
+        {
+          "id": "size",
+          "name": "Size",
+          "mode": "choose",
+          "required": true,
+          "rows": [
+            {
+              "result": "Small"
+            },
+            {
+              "result": "Medium"
+            }
+          ]
+        }
+      ],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "domestic",
+          "name": "Domestic",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CHA": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Domesticated Skills",
+              "text": "Proficient in one tool of your choice."
+            },
+            {
+              "name": "Civilized Lurker",
+              "text": "Advantage on Dexterity (Stealth) checks in urban environments."
+            }
+          ],
+          "proficiencyChoices": [
+            {
+              "id": "tool",
+              "label": "Domesticated Skills: 1 tool",
+              "count": 1,
+              "from": "list:allTools"
+            }
+          ]
+        },
+        {
+          "id": "wild",
+          "name": "Wild",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "speed": {
+            "walk": 35
+          },
+          "features": [
+            {
+              "name": "Fleet of Foot",
+              "text": "Base walking speed becomes 35 feet."
+            },
+            {
+              "name": "Connection",
+              "text": "Proficient in History."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "History"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "otterfolk",
+      "name": "Otterfolk",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 1,
+          "INT": 1
+        }
+      },
+      "age": "Maturity at 2 years old; maximum lifespan of 60 years.",
+      "alignment": "Usually neutral, though lawful or chaotic is not unusual.",
+      "size": {
+        "category": "Small",
+        "text": "Typically 2 to 3 feet tall."
+      },
+      "speed": {
+        "walk": 25,
+        "swim": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Halfling"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Sees dim light within 60 feet as bright light and darkness as dim light; in darkness, only shades of gray."
+        },
+        {
+          "name": "Otter Resilience",
+          "text": "Advantage on Constitution saving throws against magic and against being poisoned."
+        },
+        {
+          "name": "Hold Breath",
+          "text": "Can hold breath for up to 1 hour."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "builder",
+          "name": "Builder",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Hard Worker",
+              "text": "Advantage on Constitution saving throws against exhaustion."
+            },
+            {
+              "name": "Natural Artisan",
+              "text": "Proficient with one artisan's tool of your choice."
+            }
+          ],
+          "proficiencyChoices": [
+            {
+              "id": "tool",
+              "label": "Natural Artisan: 1 artisan's tool",
+              "count": 1,
+              "from": "list:artisanTools"
+            }
+          ]
+        },
+        {
+          "id": "fighter",
+          "name": "Fighter",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Claws",
+              "text": "Unarmed strikes may deal slashing damage equal to 1d4 plus Strength modifier instead of normal bludgeoning damage."
+            },
+            {
+              "name": "Natural Athlete",
+              "text": "Proficient in the Athletics skill."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          }
+        },
+        {
+          "id": "fisher",
+          "name": "Fisher",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "speed": {
+            "swim": 40
+          },
+          "features": [
+            {
+              "name": "Fast Swimmer",
+              "text": "Swim speed increases by 10 feet."
+            },
+            {
+              "name": "Survivor's Instinct",
+              "text": "Advantage on Wisdom (Survival) checks made in naturally-occurring rivers, streams, and lakes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shifter",
+      "name": "Shifter",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 1
+        }
+      },
+      "age": "Reach adulthood at 10; rarely live past 70.",
+      "alignment": "Lean neutral, focused on survival; a love of freedom can push toward chaotic.",
+      "size": {
+        "category": "Medium",
+        "text": "5 to nearly 7 feet tall by subrace."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "See dim light within 60 feet as bright, darkness as dim; only shades of gray in darkness."
+        },
+        {
+          "name": "Keen Senses",
+          "text": "Proficient in Perception."
+        },
+        {
+          "name": "Shifting",
+          "text": "Bonus action for a bestial form lasting 1 minute, until death, or until reverted by bonus action. Gain temporary HP equal to level + Constitution modifier (minimum 1). Gain subrace benefits. Usable once per short or long rest."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception"
+        ]
+      },
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "beasthide",
+          "name": "Beasthide",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Tough",
+              "text": "Proficient in Athletics."
+            },
+            {
+              "name": "Shifting Feature",
+              "text": "Each shift grants 1d6 extra temporary HP; while shifted, +1 bonus to AC."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Athletics"
+            ]
+          }
+        },
+        {
+          "id": "longtooth",
+          "name": "Longtooth",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Fierce",
+              "text": "Proficient in Intimidation."
+            },
+            {
+              "name": "Shifting Feature",
+              "text": "While shifted, bonus action unarmed strike with fangs. On a hit, deal 1d6 + Strength modifier piercing damage instead of bludgeoning."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Intimidation"
+            ]
+          }
+        },
+        {
+          "id": "swiftstride",
+          "name": "Swiftstride",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1,
+              "CHA": 1
+            }
+          },
+          "speed": {
+            "walk": 35
+          },
+          "features": [
+            {
+              "name": "Graceful",
+              "text": "Proficient in Acrobatics."
+            },
+            {
+              "name": "Swift Stride",
+              "text": "Walking speed +5 feet."
+            },
+            {
+              "name": "Shifting Feature",
+              "text": "While shifted, walking speed +5 more feet. Reaction to move up to 10 feet when an enemy ends its turn within 5 feet; this movement provokes no opportunity attacks."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Acrobatics"
+            ]
+          }
+        },
+        {
+          "id": "wildhunt",
+          "name": "Wildhunt",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Natural Tracker",
+              "text": "Proficient in Survival."
+            },
+            {
+              "name": "Mark the Scent",
+              "text": "Bonus action to mark a visible creature within 10 feet. Until your next long rest, double proficiency bonus on checks to find it and always know its location within 60 feet. Reusable after a short or long rest."
+            },
+            {
+              "name": "Shifting Feature",
+              "text": "While shifted, advantage on Wisdom checks."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Survival"
+            ]
+          }
+        },
+        {
+          "id": "cliffwalk-ua",
+          "name": "Cliffwalk (UA)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Shifting Feature",
+              "text": "While shifting, climb speed 30 feet."
+            }
+          ]
+        },
+        {
+          "id": "razorclaw-ua",
+          "name": "Razorclaw (UA)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Shifting Feature",
+              "text": "While shifting, bonus action unarmed strike using Dexterity for attack and damage bonus, dealing slashing damage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tabaxi",
+      "name": "Tabaxi",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "CHA": 1
+        }
+      },
+      "age": "Lifespan matches humans.",
+      "alignment": "Usually chaotic, since impulse and whim guide choices. Rarely evil, with curiosity more often than greed or dark motives behind them.",
+      "size": {
+        "category": "Medium",
+        "text": "Taller on average than humans and slender."
+      },
+      "speed": {
+        "walk": 30,
+        "climb": 20
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Sees in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light. Cannot discern color in darkness, only shades of gray."
+        },
+        {
+          "name": "Feline Agility",
+          "text": "When you move on your turn in combat, you can double your speed until the end of that turn. After use, it returns only once you move 0 feet on one of your turns."
+        },
+        {
+          "name": "Cat's Claws",
+          "text": "Climbing speed is 20 feet. Claws are natural weapons for unarmed strikes, dealing 1d4 + Strength modifier slashing damage on a hit instead of bludgeoning."
+        },
+        {
+          "name": "Cat's Talent",
+          "text": "Proficiency in Perception and Stealth."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception",
+          "Stealth"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "rabbitfolk",
+      "name": "Rabbitfolk",
+      "group": "beast",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "choices": [
+          {
+            "id": "major",
+            "label": "+2 to one ability",
+            "count": 1,
+            "amount": 2,
+            "from": "any"
+          },
+          {
+            "id": "minor",
+            "label": "+1 to a different ability",
+            "count": 1,
+            "amount": 1,
+            "from": "any"
+          }
+        ]
+      },
+      "size": {
+        "category": "Small or Medium",
+        "text": "Chosen when you gain the race."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1,
+        "text": "Speak, read, and write Common plus one other language you and your DM agree is appropriate."
+      },
+      "features": [
+        {
+          "name": "Hare-Trigger",
+          "text": "Add your proficiency bonus to initiative rolls."
+        },
+        {
+          "name": "Leporine Senses",
+          "text": "Proficiency in the Perception skill."
+        },
+        {
+          "name": "Lucky Footwork",
+          "text": "After failing a Dexterity saving throw, use your reaction to roll a d4 and add it to the result, which may turn the failure into a success."
+        },
+        {
+          "name": "Rabbit Hop",
+          "text": "Once per turn, when you walk at least 5 feet, you can hop: roll a d12 and move that many feet in a direction you choose. The extra distance costs no movement, but you can hop only if your speed isn't 0."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception"
+        ]
+      },
+      "tables": [
+        {
+          "id": "size",
+          "name": "Size",
+          "mode": "choose",
+          "required": true,
+          "rows": [
+            {
+              "result": "Small"
+            },
+            {
+              "result": "Medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "half-elf",
+      "name": "Half-Elf",
+      "group": "half-breed",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 2
+        },
+        "choices": [
+          {
+            "id": "two",
+            "label": "+1 to two other abilities",
+            "count": 2,
+            "amount": 1,
+            "from": [
+              "STR",
+              "DEX",
+              "CON",
+              "INT",
+              "WIS"
+            ]
+          }
+        ]
+      },
+      "age": "Adulthood starts at 20, about the same pace as humans. Half-elves often live beyond 180 years.",
+      "alignment": "Like elves, they prize personal freedom and creative expression and don't seek to lead or follow. They chafe at rules and resent demands, and they can be unreliable or unpredictable. Good and evil appear in equal numbers among them, as among humans.",
+      "size": {
+        "category": "Medium",
+        "text": "Roughly human-sized, 5 to 6 feet tall."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Elven"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "You see dim light within 60 feet as if it were bright light, and darkness as if it were dim light. In darkness you perceive only shades of gray, not color."
+        },
+        {
+          "name": "Fey Ancestry",
+          "text": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+        }
+      ],
+      "tables": [
+        {
+          "id": "versatility",
+          "name": "Half-Elf Versatility",
+          "mode": "choose",
+          "required": true,
+          "text": "Choose one of these traits.",
+          "rows": [
+            {
+              "result": "Skill Versatility (General)",
+              "text": "You gain proficiency in two skills of your choice."
+            },
+            {
+              "result": "Elf Weapon Training (High or Wood Elf Heritage)",
+              "text": "You're proficient with the longsword, shortsword, shortbow, and longbow."
+            },
+            {
+              "result": "Cantrip (High Elf Heritage)",
+              "text": "You know one wizard-list cantrip of your choice. Intelligence is your spellcasting ability for it."
+            },
+            {
+              "result": "Fleet of Foot (Wood Elf Heritage)",
+              "text": "Base walking speed increases to 35 feet."
+            },
+            {
+              "result": "Mask of the Wild (Wood Elf Heritage)",
+              "text": "You can try to hide when only lightly obscured by foliage, heavy rain, falling snow, mist, or similar natural phenomena."
+            },
+            {
+              "result": "Drow Magic (Dark Elf Heritage)",
+              "text": "You know Dancing Lights. At 3rd level you can cast Faerie Fire once, recharging on a long rest. At 5th level you can cast Darkness once, recharging on a long rest. Charisma is your spellcasting ability for these."
+            },
+            {
+              "result": "Swim Speed (Sea Elf Heritage)",
+              "text": "Swimming speed is 30 feet."
+            }
+          ]
+        }
+      ],
+      "notes": "Skill Versatility's two skills, and the Cantrip option, are chosen outside the wizard for now."
+    },
+    {
+      "id": "half-orc",
+      "name": "Half-Orc",
+      "group": "half-breed",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 2,
+          "CON": 1
+        }
+      },
+      "age": "Half-orcs reach adulthood around 14, earlier than humans. They age faster and rarely exceed 75 years.",
+      "alignment": "They lean toward chaos from their orc parents and are not strongly good. Those raised among orcs who stay there are usually evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Larger and bulkier than humans, roughly 5 to over 6 feet tall."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Dwarvish",
+          "Orc"
+        ],
+        "choose": 0,
+        "text": "Speak, read, and write Common and Orc. Orc is harsh with hard consonants, has no script of its own, and is written in the Dwarvish script."
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Within 60 feet, dim light counts as bright light and darkness counts as dim light. In darkness you see only shades of gray, not color."
+        },
+        {
+          "name": "Menacing",
+          "text": "Proficiency in the Intimidation skill."
+        },
+        {
+          "name": "Relentless Endurance",
+          "text": "At 0 hit points but not killed outright, you drop to 1 hit point instead. You can't use this again until you finish a long rest."
+        },
+        {
+          "name": "Savage Attacks",
+          "text": "On a critical hit with a melee weapon attack, roll one of the weapon's damage dice one additional time and add it to the critical hit's extra damage."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Intimidation"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2
+        }
+      },
+      "age": "Dwarves mature at the same pace as humans but count as young until 50. They live about 350 years on average.",
+      "alignment": "Most are lawful and value a well-ordered society. They also lean good, with a strong sense of fair play and a belief that everyone deserves a share in a just order's benefits.",
+      "size": {
+        "category": "Medium",
+        "text": "Between 4 and 5 feet tall, averaging about 150 pounds."
+      },
+      "speed": {
+        "walk": 25,
+        "text": "Heavy armor doesn't reduce your speed."
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Dwarvish"
+        ],
+        "choose": 0,
+        "text": "Speak, read, and write Common and Dwarvish. Dwarvish's hard consonants and guttural sounds carry over into any other language a dwarf speaks."
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Dim light within 60 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible, not color."
+        },
+        {
+          "name": "Dwarven Resilience",
+          "text": "Advantage on saving throws against poison, and resistance to poison damage."
+        },
+        {
+          "name": "Dwarven Combat Training",
+          "text": "Proficient with the battleaxe, handaxe, light hammer, and warhammer."
+        },
+        {
+          "name": "Tool Proficiency",
+          "text": "Proficient with one set of artisan's tools of choice: smith's tools, brewer's supplies, or mason's tools."
+        },
+        {
+          "name": "Stonecunning",
+          "text": "On Intelligence (History) checks about the origin of stonework, you are proficient in History and add double your proficiency bonus instead of the normal bonus."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "tool",
+          "label": "Tool proficiency",
+          "count": 1,
+          "from": [
+            "Smith's tools",
+            "Brewer's supplies",
+            "Mason's tools"
+          ]
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "hill-dwarf",
+          "name": "Hill Dwarf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Dwarven Toughness",
+              "text": "Hit point maximum rises by 1, and rises by 1 more each time you gain a level."
+            }
+          ]
+        },
+        {
+          "id": "mountain-dwarf",
+          "name": "Mountain Dwarf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2
+            }
+          },
+          "features": [
+            {
+              "name": "Dwarven Armor Training",
+              "text": "Proficient with light and medium armor."
+            }
+          ]
+        },
+        {
+          "id": "duergar-gray-dwarf",
+          "name": "Duergar (Gray Dwarf)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Superior Darkvision",
+              "text": "Dim light within 120 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible, not color."
+            },
+            {
+              "name": "Duergar Resilience",
+              "text": "Advantage on saving throws against illusions, and against being charmed or paralyzed."
+            },
+            {
+              "name": "Duergar Magic",
+              "text": "At 3rd level, cast Enlarge/Reduce on yourself once, using only the enlarge option. At 5th level, cast Invisibility on yourself once. Neither needs material components, and neither can be cast in direct sunlight, though sunlight does not affect them once cast. Both recharge on a long rest. Intelligence is the spellcasting ability."
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "text": "Disadvantage on sight-based attack rolls and Wisdom (Perception) checks when you, your attack's target, or whatever you are perceiving is in direct sunlight."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2
+        }
+      },
+      "age": "Adulthood is claimed around age 100; lifespan can reach 750 years.",
+      "alignment": "Leans toward gentle chaos, values freedom, and is usually good. Drow are more often evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Medium, with a slender build, roughly under 5 to over 6 feet tall."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Elven"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Sees dim light within 60 feet as bright light and darkness as dim light. Colors can't be discerned in darkness."
+        },
+        {
+          "name": "Fey Ancestry",
+          "text": "Advantage on saving throws against being charmed. Magic can't put you to sleep."
+        },
+        {
+          "name": "Trance",
+          "text": "No sleep. Four hours of daily meditation gives the benefit of 8 hours of human sleep."
+        },
+        {
+          "name": "Keen Senses",
+          "text": "Proficiency in the Perception skill."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Perception"
+        ]
+      },
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "dark-elf",
+          "name": "Dark Elf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CHA": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Superior Darkvision",
+              "text": "Darkvision range is 120 feet instead of 60."
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "text": "Disadvantage on sight-based attack rolls and Wisdom (Perception) checks when you, your target, or what you're perceiving is in direct sunlight."
+            },
+            {
+              "name": "Drow Magic",
+              "text": "Knows the Dancing Lights cantrip. At 3rd level, casts Faerie Fire once per long rest. At 5th level, casts Darkness once per long rest. Charisma is the spellcasting ability."
+            },
+            {
+              "name": "Drow Weapon Training",
+              "text": "Proficiency with rapiers, shortswords, and hand crossbows."
+            }
+          ]
+        },
+        {
+          "id": "high-elf",
+          "name": "High Elf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "languages": {
+            "known": [],
+            "choose": 1
+          },
+          "features": [
+            {
+              "name": "Cantrip",
+              "text": "Knows one Wizard cantrip of your choice. Intelligence is the spellcasting ability for it."
+            },
+            {
+              "name": "Elf Weapon Training",
+              "text": "Proficiency with the longsword, shortsword, shortbow, and longbow."
+            },
+            {
+              "name": "Extra Language",
+              "text": "Can read, speak, and write one additional language of your choice."
+            }
+          ]
+        },
+        {
+          "id": "sea-elf",
+          "name": "Sea Elf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "speed": {
+            "swim": 30
+          },
+          "languages": {
+            "known": [
+              "Aquan"
+            ],
+            "choose": 0
+          },
+          "features": [
+            {
+              "name": "Sea Elf Training",
+              "text": "Proficiency with the spear, trident, light crossbow, and net."
+            },
+            {
+              "name": "Child of the Sea",
+              "text": "Swimming speed of 30 feet, and can breathe both air and water."
+            },
+            {
+              "name": "Friend of the Sea",
+              "text": "Uses gestures and sounds to convey simple ideas to beasts with an innate swimming speed."
+            }
+          ]
+        },
+        {
+          "id": "wood-elf",
+          "name": "Wood Elf",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "speed": {
+            "walk": 35
+          },
+          "features": [
+            {
+              "name": "Elf Weapon Training",
+              "text": "Proficiency with the longsword, shortsword, shortbow, and longbow."
+            },
+            {
+              "name": "Fleet of Foot",
+              "text": "Base walking speed increases to 35 feet."
+            },
+            {
+              "name": "Mask of the Wild",
+              "text": "Can attempt to hide when only lightly obscured by foliage, heavy rain, falling snow, mist, or similar natural phenomena."
+            }
+          ]
+        },
+        {
+          "id": "shadar-kai",
+          "name": "Shadar-Kai",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Necrotic Resistance",
+              "text": "Resistance to necrotic damage."
+            },
+            {
+              "name": "Blessing of the Raven Queen",
+              "text": "As a bonus action, teleport up to 30 feet to an unoccupied visible space. Usable again after a long rest. At 3rd level, gain resistance to all damage when teleporting, lasting until the start of your next turn, and appear ghostly and translucent during that time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gnome",
+      "name": "Gnome",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "INT": 2
+        }
+      },
+      "age": "Gnomes mature at the same rate as humans and usually settle into adult life around 40. They live 350 years on average, and reaching 500 is not too uncommon.",
+      "alignment": "Generally Good. Law-leaning gnomes are sages, engineers, researchers, scholars, investigators, or inventors. Chaos-leaning gnomes are often minstrels, tricksters, wanderers, or fanciful jewelers. Gnomes are light-hearted, and tricksters favor harmless pranks over vicious schemes.",
+      "size": {
+        "category": "Small",
+        "text": "3 to 4 feet tall and about 40 pounds."
+      },
+      "speed": {
+        "walk": 25
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Gnomish"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Dim light within 60 feet is seen as bright light, and darkness is seen as dim light. Colors can't be discerned in darkness, only shades of gray."
+        },
+        {
+          "name": "Gnome Cunning",
+          "text": "Advantage on Intelligence, Wisdom, and Charisma saves against magic."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "forest-gnome",
+          "name": "Forest Gnome",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Natural Illusionist",
+              "text": "Know the Minor Illusion cantrip. Intelligence is the spellcasting modifier for it."
+            },
+            {
+              "name": "Speak with Small Beasts",
+              "text": "Through sound and gestures, communicate simple ideas with Small or smaller beasts."
+            }
+          ]
+        },
+        {
+          "id": "rock-gnome",
+          "name": "Rock Gnome",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Artificer's Lore",
+              "text": "On Intelligence (History) checks related to magical, alchemical, or technological items, add twice your proficiency bonus instead of any other proficiency bonus that applies."
+            },
+            {
+              "name": "Tinker",
+              "text": "Proficiency with artisan tools (tinker's tools). Spend 1 hour and 10 gp of materials to build a Tiny clockwork device (AC 5, 1 hp). It stops working after 24 hours unless you spend 1 hour repairing it, or when you use your action to dismantle it, which lets you reclaim the materials. Up to three devices can be active at once. Choose one option when creating a device: Clockwork Toy (a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier; when placed on the ground, it moves 5 feet across the ground on each of your turns in a random direction and makes noises suited to the creature it represents), Fire Starter (produces a miniature flame to light a candle, torch, or campfire; using it requires your action), or Music Box (when opened, plays a single song at a moderate volume; it stops at the song's end or when closed)."
+            }
+          ],
+          "proficiencies": {
+            "tools": [
+              "Tinker's tools"
+            ]
+          }
+        },
+        {
+          "id": "svirfneblin-deep-gnome",
+          "name": "Svirfneblin (Deep Gnome)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Superior Darkvision",
+              "text": "Darkvision has a radius of 120 feet."
+            },
+            {
+              "name": "Stone Camouflage",
+              "text": "Advantage on Dexterity (stealth) checks to hide in rocky terrain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2
+        }
+      },
+      "age": "A halfling reaches adulthood at 20 and generally lives into the middle of their second century.",
+      "alignment": "Most halflings are lawful good. They are good-hearted and kind, hate to see others in pain, and have no tolerance for oppression. They are also orderly and traditional, leaning on their community and the old ways.",
+      "size": {
+        "category": "Small",
+        "text": "Halflings average about 3 feet tall and weigh about 40 pounds."
+      },
+      "speed": {
+        "walk": 25
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Halfling"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Lucky",
+          "text": "When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die. You must use the new result, even if it is a 1."
+        },
+        {
+          "name": "Brave",
+          "text": "You have advantage on saving throws against being frightened."
+        },
+        {
+          "name": "Nimble",
+          "text": "You can move through the space of any creature that is of a size larger than yours."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "lightfoot-halfling",
+          "name": "Lightfoot Halfling",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CHA": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Naturally Stealthy",
+              "text": "You can attempt to hide even when you are only obscured by a creature that is at least one size larger than you."
+            }
+          ]
+        },
+        {
+          "id": "stout-halfling",
+          "name": "Stout Halfling",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Stout Resilience",
+              "text": "You have advantage on saving throws against poison, and you have resistance to poison damage."
+            }
+          ]
+        },
+        {
+          "id": "ghostwise-halfling",
+          "name": "Ghostwise Halfling",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Silent Speech",
+              "text": "You can speak telepathically to any creature within 30 feet of you. The creature understands you only if the two of you share a language. You can speak telepathically in this way to one creature at a time."
+            }
+          ]
+        },
+        {
+          "id": "lotusden-halfling",
+          "name": "Lotusden Halfling",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Children of the Woods",
+              "text": "You know the Druidcraft cantrip. At 3rd level, you can cast Entangle once per long rest. At 5th level, you can cast Spike Growth once per long rest. These spells don't require the material components normally required. Wisdom is your spellcasting ability for these spells."
+            },
+            {
+              "name": "Timberwalk",
+              "text": "Ability checks made to track you are at disadvantage, and you can move through difficult terrain made of non-magical plants and overgrowth without expending extra movement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "name": "Human",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "age": "Adulthood starts in the late teens; lifespan is under a century.",
+      "alignment": "No default alignment tendency; both the best and worst people come from this group.",
+      "size": {
+        "category": "Medium",
+        "text": "Height ranges from about 5 feet to over 6 feet."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1,
+        "text": "Know Common plus one extra language of your choice. Humans often pick up other peoples' tongues, including obscure dialects, and mix foreign words into speech."
+      },
+      "features": [],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "standard-human",
+          "name": "Standard Human",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1,
+              "DEX": 1,
+              "CON": 1,
+              "INT": 1,
+              "WIS": 1,
+              "CHA": 1
+            }
+          },
+          "features": []
+        },
+        {
+          "id": "variant-human",
+          "name": "Variant Human",
+          "blurb": "",
+          "featChoice": true,
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "two",
+                "label": "+1 to two different abilities",
+                "count": 2,
+                "amount": 1,
+                "from": "any"
+              }
+            ]
+          },
+          "features": [
+            {
+              "name": "Skills",
+              "text": "Gain proficiency in one skill of your choice."
+            },
+            {
+              "name": "Feat",
+              "text": "Gain one feat of your choice."
+            }
+          ],
+          "proficiencyChoices": [
+            {
+              "id": "skill",
+              "label": "1 skill of your choice",
+              "count": 1,
+              "from": "list:skills"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalashtar",
+      "name": "Kalashtar",
+      "group": "human-adjacent",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "WIS": 2,
+          "CHA": 1
+        }
+      },
+      "age": "Kalashtar mature physically at the same rate as humans and have similar lifespans.",
+      "alignment": "The noble spirit bound to a kalashtar pushes it toward lawful and good conduct. Most blend strong self-discipline with compassion for all sentient beings, but some resist that influence.",
+      "size": {
+        "category": "Medium",
+        "text": "Kalashtar are built like humans but are usually a few inches taller."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Dual Mind",
+          "text": "Advantage on all Wisdom saving throws."
+        },
+        {
+          "name": "Mental Discipline",
+          "text": "Resistance to psychic damage."
+        },
+        {
+          "name": "Mind Link",
+          "text": "Telepathically speak to any creature you can see within 10 times your level in feet. Shared language isn't needed, but the creature must understand at least one language. Using this trait as an action, you can let one visible creature within range speak telepathically with you for 1 hour or until you end it as an action. Giving it to one creature removes it from another."
+        },
+        {
+          "name": "Severed from Dreams",
+          "text": "Kalashtar sleep but don't connect to the plane of dreams. You're immune to spells and effects requiring you to dream, such as Dream, but not to those that put you to sleep, such as Sleep."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "aasimar",
+      "name": "Aasimar",
+      "group": "other",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 2
+        }
+      },
+      "age": "Matures at the same pace as humans and can live up to 160 years.",
+      "alignment": "Filled with celestial power, most are good. Outcasts are usually neutral or even evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Height and weight match humans."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Celestial"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Within 60 feet, you see dim light as if it were bright and darkness as if it were dim. In darkness you perceive only shades of gray, not color."
+        },
+        {
+          "name": "Celestial Resistance",
+          "text": "Resistance to necrotic and radiant damage."
+        },
+        {
+          "name": "Healing Hands",
+          "text": "As an action, touch a creature to restore hit points equal to your level. Once used, it returns only after a long rest."
+        },
+        {
+          "name": "Light Bearer",
+          "text": "Know the Light cantrip. Charisma is the spellcasting ability for it."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "protector-aasimar",
+          "name": "Protector Aasimar",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Radiant Soul",
+              "text": "Starting at 3rd level, use your action to channel divine energy, making your eyes glimmer and two incorporeal wings appear. Lasts 1 minute or until ended as a bonus action. Flying speed is 30 feet. Once per turn, deal extra radiant damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest."
+            }
+          ]
+        },
+        {
+          "id": "scourge-aasimar",
+          "name": "Scourge Aasimar",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Radiant Consumption",
+              "text": "Starting at 3rd level, use your action to unleash searing light that pours from your eyes and mouth and threatens to char you. Lasts 1 minute or until ended as a bonus action. You shed bright light in a 10-foot radius and dim light for 10 more feet. At the end of each of your turns, you and each creature within 10 feet take radiant damage equal to half your level, rounded up. Once per turn, deal extra radiant damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest."
+            }
+          ]
+        },
+        {
+          "id": "fallen-aasimar",
+          "name": "Fallen Aasimar",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Necrotic Shroud",
+              "text": "Starting at 3rd level, use your action to channel divine energy, turning your eyes into dark pools and sprouting two skeletal, ghostly, flightless wings. The moment you transform, each creature within 10 feet that can see you must succeed on a Charisma saving throw (DC 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. Lasts 1 minute or until ended as a bonus action. Once per turn, deal extra necrotic damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changeling",
+      "name": "Changeling",
+      "group": "other",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 2
+        },
+        "choices": [
+          {
+            "id": "other",
+            "label": "+1 to one other ability",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "STR",
+              "DEX",
+              "CON",
+              "INT",
+              "WIS"
+            ]
+          }
+        ]
+      },
+      "age": "Matures a bit faster than humans but lives about as long, typically a century or less. Shapeshifting can hide age, but aging still catches up.",
+      "alignment": "Dislikes being bound and follows the Traveler's belief in chaos and change. Usually pragmatically neutral, and few are evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Natural form is 5 to 6 feet tall with a slender build."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 2
+      },
+      "features": [
+        {
+          "name": "Changeling Instincts",
+          "text": "Gain proficiency in two of: Deception, Insight, Intimidation, Persuasion, chosen by you."
+        },
+        {
+          "name": "Change Appearance",
+          "text": "As an action, change your appearance or revert to natural form. Can't copy a creature you've never seen. Reverts on death. You choose your looks, including height, weight, voice, and sex. Game stats stay the same, size and basic shape are fixed, and clothing doesn't change. Your disguise is usually undetectable. If suspicion arises, you have advantage on Charisma (Deception) checks to avoid detection. You stay in the new form until you use an action to revert or die."
+        },
+        {
+          "name": "Unsettling Visage",
+          "text": "When a creature you can see attacks you, use your reaction to give the attack roll disadvantage, before knowing if it hits. Reveals your shapeshifting to creatures within 30 feet that can see you. Usable again only after a short or long rest.",
+          "tag": "Optional"
+        },
+        {
+          "name": "Divergent Persona",
+          "text": "Gain proficiency with one tool of your choice and define a persona. While in that form, the related proficiency bonus is doubled on checks using that proficiency.",
+          "tag": "Optional"
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skills",
+          "label": "Changeling Instincts: 2 skills",
+          "count": 2,
+          "from": [
+            "Deception",
+            "Insight",
+            "Intimidation",
+            "Persuasion"
+          ]
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "genasi",
+      "name": "Genasi",
+      "group": "other",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2
+        }
+      },
+      "age": "Matures at about the same rate as humans, reaches adulthood in the late teens, and lives up to 120 years.",
+      "alignment": "Independent and self-reliant; tends toward neutral alignment.",
+      "size": {
+        "category": "Medium",
+        "text": "Built generally like humans, 5 feet to over 6 feet tall."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Primordial"
+        ],
+        "choose": 0
+      },
+      "features": [],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "air-genasi",
+          "name": "Air Genasi",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Unending Breath",
+              "text": "Can hold breath indefinitely while not incapacitated."
+            },
+            {
+              "name": "Mingle with the Wind",
+              "text": "Can cast Levitate once with this trait, with no material components; regains this use on a long rest. Constitution is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "earth-genasi",
+          "name": "Earth Genasi",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Earth Walk",
+              "text": "Can move across difficult terrain made of earth or stone without spending extra movement."
+            },
+            {
+              "name": "Merge with Stone",
+              "text": "Can cast Pass without Trace once with this trait, with no material components; regains this use on a long rest. Constitution is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "fire-genasi",
+          "name": "Fire Genasi",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "Sees in dim light within 60 feet as if bright light, and in darkness as if dim light; everything seen in darkness appears red."
+            },
+            {
+              "name": "Fire Resistance",
+              "text": "Resistance to fire damage."
+            },
+            {
+              "name": "Reach to the Blaze",
+              "text": "Knows Produce Flame cantrip. At 3rd level, can cast Burning Hands once as a 1st-level spell; regains this use on a long rest. Constitution is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "water-genasi",
+          "name": "Water Genasi",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "speed": {
+            "swim": 30
+          },
+          "features": [
+            {
+              "name": "Acid Resistance",
+              "text": "Resistance to acid damage."
+            },
+            {
+              "name": "Amphibious",
+              "text": "Can breathe air and water."
+            },
+            {
+              "name": "Swim",
+              "text": "Swimming speed of 30 feet."
+            },
+            {
+              "name": "Call to the Wave",
+              "text": "Knows Shape Water cantrip. At 3rd level, can cast Create or Destroy Water as a 2nd-level spell once; regains this use on a long rest. Constitution is the spellcasting ability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiefling",
+      "name": "Tiefling",
+      "group": "other",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 2
+        }
+      },
+      "age": "Matures at the same rate as humans and lives a few years longer.",
+      "alignment": "Not innately evil, though many end up that way. An independent nature often inclines them toward chaotic alignment.",
+      "size": {
+        "category": "Medium",
+        "text": "About human size and build."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Infernal"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Infernal heritage gives superior vision in dark and dim conditions. Sees dim light within 60 feet as bright light and darkness as dim light. Cannot discern color in darkness, only shades of gray."
+        },
+        {
+          "name": "Hellish Resistance",
+          "text": "Resistance to fire damage."
+        },
+        {
+          "name": "Rule",
+          "text": "Variants are permitted at the DM's discretion for tieflings not of Asmodeus's blood. Devil's Tongue, Hellfire, and Winged are mutually exclusive.",
+          "tag": "Variant (DM's discretion)"
+        },
+        {
+          "name": "Appearance",
+          "text": "Choose 1d4 + 1 features: small horns; fangs or sharp teeth; forked tongue; catlike eyes; six fingers on each hand; goat-like legs; cloven hooves; forked tail; leathery or scaly skin; red or dark blue skin; no shadow or reflection; smell of brimstone.",
+          "tag": "Variant (DM's discretion)"
+        },
+        {
+          "name": "Feral",
+          "text": "Intelligence score increases by 1 and Dexterity score increases by 2. Replaces the Ability Score Increase trait.",
+          "tag": "Variant (DM's discretion)"
+        },
+        {
+          "name": "Devil's Tongue",
+          "text": "Knows the Vicious Mockery cantrip. At 3rd level, casts Charm Person once as a 2nd-level spell. At 5th level, also casts Enthrall once. Requires a finished long rest to recast. Charisma is the spellcasting ability. Replaces the Infernal Legacy trait.",
+          "tag": "Variant (DM's discretion)"
+        },
+        {
+          "name": "Hellfire",
+          "text": "At 3rd level, casts Burning Hands once as a 2nd-level spell. Replaces the Hellish Rebuke spell of the Infernal Legacy trait.",
+          "tag": "Variant (DM's discretion)"
+        },
+        {
+          "name": "Winged",
+          "text": "Bat-like wings grow from the shoulders. Flying speed of 30 feet while not wearing heavy armor. Replaces the Infernal Legacy trait.",
+          "tag": "Variant (DM's discretion)"
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "bloodline-of-asmodeus",
+          "name": "Bloodline of Asmodeus",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Infernal Legacy",
+              "text": "Knows the Thaumaturgy cantrip. At 3rd level, casts Hellish Rebuke once as a 2nd-level spell. At 5th level, also casts Darkness once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-baalzebul",
+          "name": "Bloodline of Baalzebul",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Maladomini",
+              "text": "Knows the Thaumaturgy cantrip. At 3rd level, casts Ray of Sickness once as a 2nd-level spell. At 5th level, also casts Crown of Madness once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-dispater",
+          "name": "Bloodline of Dispater",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Dis",
+              "text": "Knows the Thaumaturgy cantrip. At 3rd level, casts Disguise Self once as a 2nd-level spell. At 5th level, also casts Detect Thoughts once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-fierna",
+          "name": "Bloodline of Fierna",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Phlegethos",
+              "text": "Knows the Friends cantrip. At 3rd level, casts Charm Person once as a 2nd-level spell. At 5th level, also casts Suggestion once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-glasya",
+          "name": "Bloodline of Glasya",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Malbolge",
+              "text": "Knows the Minor Illusion cantrip. At 3rd level, casts Disguise Self once as a 2nd-level spell. At 5th level, also casts Invisibility once as a 2nd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-levistus",
+          "name": "Bloodline of Levistus",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Stygia",
+              "text": "Knows the Ray of Frost cantrip. At 3rd level, casts Armor of Agathys once as a 2nd-level spell. At 5th level, also casts Darkness once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-mammon",
+          "name": "Bloodline of Mammon",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Minauros",
+              "text": "Knows the Mage Hand cantrip. At 3rd level, casts Tenser's Floating Disk once as a 2nd-level spell. At 5th level, also casts Arcane Lock once. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-mephistopheles",
+          "name": "Bloodline of Mephistopheles",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Cania",
+              "text": "Knows the Mage Hand cantrip. At 3rd level, casts Burning Hands once as a 2nd-level spell. At 5th level, also casts Flame Blade once as a 3rd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        },
+        {
+          "id": "bloodline-of-zariel",
+          "name": "Bloodline of Zariel",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Legacy of Avernus",
+              "text": "Knows the Thaumaturgy cantrip. At 3rd level, casts Searing Smite once as a 2nd-level spell. At 5th level, also casts Branding Smite once as a 3rd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warforged",
+      "name": "Warforged",
+      "group": "other",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2
+        },
+        "choices": [
+          {
+            "id": "other",
+            "label": "+1 to one other ability",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "STR",
+              "DEX",
+              "INT",
+              "WIS",
+              "CHA"
+            ]
+          }
+        ]
+      },
+      "age": "Typically two to thirty years old. Maximum lifespan is unknown, with no age-related decline seen so far. Immune to magical aging effects.",
+      "alignment": "Most lean toward law and neutrality, valuing order and discipline. Some have taken on the morality, or lack of it, of those they served.",
+      "size": {
+        "category": "Medium",
+        "text": "Medium. For random height and weight, roll 2d6 as a size modifier. Height = 5 feet + 10 inches + modifier in inches. Weight in pounds = 270 + (4 × modifier)."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Constructed Resilience",
+          "text": "Advantage on saving throws against being poisoned, and resistance to poison damage. No need to eat, drink, or breathe. Immune to disease. No need to sleep, and magic can't put you to sleep."
+        },
+        {
+          "name": "Sentry's Rest",
+          "text": "A long rest requires at least 6 hours inactive and motionless instead of sleep. You appear inert but stay conscious, and you can see and hear normally."
+        },
+        {
+          "name": "Integrated Protection",
+          "text": "+1 bonus to Armor Class. Can don only armor you're proficient with, which takes 1 hour of contact to incorporate and 1 hour to remove. You can rest during either process. While you live, the armor can't be removed against your will."
+        },
+        {
+          "name": "Specialized Design",
+          "text": "One skill proficiency and one tool proficiency of your choice."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skill",
+          "label": "Specialized Design: 1 skill",
+          "count": 1,
+          "from": "list:skills"
+        },
+        {
+          "id": "tool",
+          "label": "Specialized Design: 1 tool",
+          "count": 1,
+          "from": "list:allTools"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "dragonborn",
+      "name": "Dragonborn",
+      "group": "reptilian",
+      "blurb": "",
+      "images": [],
+      "age": "Hatch walking within hours. Reach a 10-year-old human's size and development by age 3, adulthood by 15, and live to about 80.",
+      "alignment": "Lean toward Good (Bahamut) or Evil (Tiamat) by conscious choice, with Evil followers often being kobolds. Some worship Chronepsis (Neutral) or Io, the Ninefold Dragon (all alignments).",
+      "size": {
+        "category": "Medium",
+        "text": "Taller and heavier than humans, over 6 feet and averaging almost 250 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Draconic"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Draconic Ancestry",
+          "text": "Choose one dragon type from the table; it sets breath weapon damage and area and the resistance you gain."
+        },
+        {
+          "name": "Breath Weapon",
+          "text": "Use an action to exhale energy in an area. Creatures make a saving throw (DC 8 + Constitution modifier + proficiency bonus). Failed save: 2d6 damage; success: half. Damage rises to 3d6 at 6th level, 4d6 at 11th, and 5d6 at 16th. Recharges on a short or long rest. Alternatively, use it a number of times equal to your Constitution modifier, regaining uses on a short or long rest."
+        }
+      ],
+      "tables": [
+        {
+          "id": "ancestry",
+          "name": "Draconic ancestry",
+          "mode": "choose",
+          "required": true,
+          "rows": [
+            {
+              "roll": "1",
+              "result": "Black",
+              "text": "Acid · 5' by 30' line (DEX save)"
+            },
+            {
+              "roll": "2",
+              "result": "Blue",
+              "text": "Lightning · 5' by 30' line (DEX save)"
+            },
+            {
+              "roll": "3",
+              "result": "Brass",
+              "text": "Fire · 5' by 30' line (DEX save)"
+            },
+            {
+              "roll": "4",
+              "result": "Bronze",
+              "text": "Lightning · 5' by 30' line (DEX save)"
+            },
+            {
+              "roll": "5",
+              "result": "Copper",
+              "text": "Acid · 5' by 30' line (DEX save)"
+            },
+            {
+              "roll": "6",
+              "result": "Gold",
+              "text": "Fire · 15' cone (DEX save)"
+            },
+            {
+              "roll": "7",
+              "result": "Green",
+              "text": "Poison · 15' cone (CON save)"
+            },
+            {
+              "roll": "8",
+              "result": "Red",
+              "text": "Fire · 15' cone (DEX save)"
+            },
+            {
+              "roll": "9",
+              "result": "Silver",
+              "text": "Cold · 15' cone (CON save)"
+            },
+            {
+              "roll": "10",
+              "result": "White",
+              "text": "Cold · 15' cone (CON save)"
+            }
+          ],
+          "text": "Sets your breath weapon's damage type and area, and your damage resistance."
+        }
+      ],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "standard-dragonborn",
+          "name": "Standard Dragonborn",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2,
+              "CHA": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Damage Resistance",
+              "text": "Resistance to your ancestry's damage type."
+            }
+          ]
+        },
+        {
+          "id": "draconblood",
+          "name": "Draconblood",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 2,
+              "CHA": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "See dim light within 60 feet as bright light and darkness as dim light. Only shades of gray in darkness."
+            },
+            {
+              "name": "Forceful Presence",
+              "text": "Once per long rest, make an Intimidation or Persuasion check with advantage."
+            }
+          ]
+        },
+        {
+          "id": "ravenite",
+          "name": "Ravenite",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2,
+              "CON": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "See dim light within 60 feet as bright light and darkness as dim light. Only shades of gray in darkness."
+            },
+            {
+              "name": "Vengeful Assault",
+              "text": "When damaged by a creature within range of a wielded weapon, use your reaction to attack it. Once per short or long rest."
+            }
+          ]
+        },
+        {
+          "id": "chromatic-dragonborn-ua",
+          "name": "Chromatic Dragonborn (UA)",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "major",
+                "label": "+2 to one ability",
+                "count": 1,
+                "amount": 2,
+                "from": "any"
+              },
+              {
+                "id": "minor",
+                "label": "+1 to a different ability",
+                "count": 1,
+                "amount": 1,
+                "from": "any"
+              }
+            ],
+            "text": "Or +1 to three different abilities instead; ask your DM."
+          },
+          "size": {
+            "category": "Medium",
+            "text": ""
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common"
+            ],
+            "choose": 1,
+            "text": "Speak, read, and write Common and one other language your DM approves."
+          },
+          "features": [
+            {
+              "name": "Chromatic Ancestry",
+              "text": "Choose a chromatic dragon from the table; it sets the damage type for your other traits."
+            },
+            {
+              "name": "Breath Weapon",
+              "text": "Replace one Attack action attack with a 30-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest."
+            },
+            {
+              "name": "Draconic Resistance",
+              "text": "Resistance to your ancestry's damage type."
+            },
+            {
+              "name": "Chromatic Warding",
+              "text": "Starting at 3rd level, use an action to become immune to your ancestry's damage type for 10 minutes. Once per long rest."
+            }
+          ],
+          "tables": [
+            {
+              "id": "ancestry",
+              "name": "Chromatic ancestry",
+              "mode": "choose",
+              "required": true,
+              "rows": [
+                {
+                  "result": "Black",
+                  "text": "Acid"
+                },
+                {
+                  "result": "Blue",
+                  "text": "Lightning"
+                },
+                {
+                  "result": "Green",
+                  "text": "Poison"
+                },
+                {
+                  "result": "Red",
+                  "text": "Fire"
+                },
+                {
+                  "result": "White",
+                  "text": "Cold"
+                }
+              ],
+              "text": "Sets the damage type for your other traits."
+            }
+          ]
+        },
+        {
+          "id": "metallic-dragonborn-ua",
+          "name": "Metallic Dragonborn (UA)",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "major",
+                "label": "+2 to one ability",
+                "count": 1,
+                "amount": 2,
+                "from": "any"
+              },
+              {
+                "id": "minor",
+                "label": "+1 to a different ability",
+                "count": 1,
+                "amount": 1,
+                "from": "any"
+              }
+            ],
+            "text": "Or +1 to three different abilities instead; ask your DM."
+          },
+          "size": {
+            "category": "Medium",
+            "text": ""
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common"
+            ],
+            "choose": 1,
+            "text": "Speak, read, and write Common and one other language your DM approves."
+          },
+          "features": [
+            {
+              "name": "Metallic Ancestry",
+              "text": "Choose a metallic dragon from the table; it sets the damage type for your other traits."
+            },
+            {
+              "name": "Breath Weapon",
+              "text": "Replace one Attack action attack with a 15-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest."
+            },
+            {
+              "name": "Draconic Resistance",
+              "text": "Resistance to your ancestry's damage type."
+            },
+            {
+              "name": "Metallic Breath Weapon",
+              "text": "At 3rd level, gain a second breath: replace one Attack action attack with a 15-foot cone of gas. Save DC 8 + Constitution modifier + proficiency bonus. Choose one effect: Strength save or pushed 20 feet and knocked prone; or Constitution save or incapacitated until the start of your next turn. Once per long rest."
+            }
+          ],
+          "tables": [
+            {
+              "id": "ancestry",
+              "name": "Metallic ancestry",
+              "mode": "choose",
+              "required": true,
+              "rows": [
+                {
+                  "result": "Brass",
+                  "text": "Fire"
+                },
+                {
+                  "result": "Bronze",
+                  "text": "Lightning"
+                },
+                {
+                  "result": "Copper",
+                  "text": "Acid"
+                },
+                {
+                  "result": "Gold",
+                  "text": "Fire"
+                },
+                {
+                  "result": "Silver",
+                  "text": "Cold"
+                }
+              ],
+              "text": "Sets the damage type for your other traits."
+            }
+          ]
+        },
+        {
+          "id": "gem-dragonborn-ua",
+          "name": "Gem Dragonborn (UA)",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "choices": [
+              {
+                "id": "major",
+                "label": "+2 to one ability",
+                "count": 1,
+                "amount": 2,
+                "from": "any"
+              },
+              {
+                "id": "minor",
+                "label": "+1 to a different ability",
+                "count": 1,
+                "amount": 1,
+                "from": "any"
+              }
+            ],
+            "text": "Or +1 to three different abilities instead; ask your DM."
+          },
+          "size": {
+            "category": "Medium",
+            "text": ""
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common"
+            ],
+            "choose": 1,
+            "text": "Speak, read, and write Common and one other language your DM approves."
+          },
+          "features": [
+            {
+              "name": "Gem Ancestry",
+              "text": "Choose a gem dragon from the table; it sets the damage type for your other traits."
+            },
+            {
+              "name": "Breath Weapon",
+              "text": "Replace one Attack action attack with a 15-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest."
+            },
+            {
+              "name": "Draconic Resistance",
+              "text": "Resistance to your ancestry's damage type."
+            },
+            {
+              "name": "Psionic Mind",
+              "text": "Telepathically speak to any creature you can see within 30 feet, without a shared language, if it understands at least one language. It cannot reply telepathically."
+            },
+            {
+              "name": "Gem Flight",
+              "text": "Starting at 3rd level, use a bonus action to summon spectral gem wings for 1 minute, gaining a flying speed equal to your walking speed and the ability to hover. Once per long rest."
+            }
+          ],
+          "tables": [
+            {
+              "id": "ancestry",
+              "name": "Gem ancestry",
+              "mode": "choose",
+              "required": true,
+              "rows": [
+                {
+                  "result": "Amethyst",
+                  "text": "Force"
+                },
+                {
+                  "result": "Crystal",
+                  "text": "Radiant"
+                },
+                {
+                  "result": "Emerald",
+                  "text": "Psychic"
+                },
+                {
+                  "result": "Sapphire",
+                  "text": "Thunder"
+                },
+                {
+                  "result": "Topaz",
+                  "text": "Necrotic"
+                }
+              ],
+              "text": "Sets the damage type for your other traits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kobold",
+      "name": "Kobold",
+      "group": "reptilian",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2
+        }
+      },
+      "age": "Reaches adulthood at age 6 and can live up to 120 years, though rarely does.",
+      "alignment": "Fundamentally selfish, which makes them evil, but reliance on group strength pulls them toward law.",
+      "size": {
+        "category": "Small",
+        "text": "2 to 3 feet tall, 25 to 35 pounds,."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Draconic"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Sees dim light within 60 feet as if bright, and darkness as if dim; in darkness, only shades of gray, no color."
+        },
+        {
+          "name": "Grovel, Cower, and Beg",
+          "text": "As an action on your turn, cower to distract nearby foes; allies get advantage on attack rolls against enemies within 10 feet that can see you, until the end of your next turn. Usable again only after a short or long rest."
+        },
+        {
+          "name": "Pack Tactics",
+          "text": "Advantage on an attack roll against a creature if at least one ally is within 5 feet of it and that ally isn't incapacitated."
+        },
+        {
+          "name": "Sunlight Sensitivity",
+          "text": "Disadvantage on attack rolls and on sight-based Wisdom (Perception) checks when you, your attack target, or what you're trying to perceive is in direct sunlight."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "lizardfolk",
+      "name": "Lizardfolk",
+      "group": "reptilian",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CON": 2,
+          "WIS": 1
+        }
+      },
+      "age": "Maturity arrives around age 14, and lifespans rarely pass 60 years.",
+      "alignment": "Most are neutral. They see a world of predators and prey where life and death are natural. They aim only to survive and prefer to leave other creatures alone.",
+      "size": {
+        "category": "Medium",
+        "text": "Somewhat bulkier and taller than humans, with colorful frills that make them look larger."
+      },
+      "speed": {
+        "walk": 30,
+        "swim": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Draconic"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Bite",
+          "text": "The fanged maw is a natural weapon for unarmed strikes. On a hit, it deals piercing damage of 1d6 + Strength modifier instead of the usual bludgeoning damage of an unarmed strike."
+        },
+        {
+          "name": "Cunning Artisan",
+          "text": "As part of a short rest, harvest bone and hide from a slain beast, construct, dragon, monstrosity, or plant creature of Small size or larger to make one of: a shield, a club, a javelin, or 1d4 darts or blowgun needles. Requires a blade such as a dagger, or artisan's tools such as leatherworker's tools."
+        },
+        {
+          "name": "Hold Breath",
+          "text": "Can hold breath for up to 15 minutes at a time."
+        },
+        {
+          "name": "Hunter's Lore",
+          "text": "Gain proficiency in two chosen skills from Animal Handling, Nature, Perception, Stealth, and Survival."
+        },
+        {
+          "name": "Natural Armor",
+          "text": "Tough, scaly skin. Without armor, AC is 13 + Dexterity modifier. Natural armor may be used instead of worn armor if that gives a lower AC. Shield benefits still apply."
+        },
+        {
+          "name": "Hungry Jaws",
+          "text": "As a bonus action in battle, make a special bite attack. On a hit, it deals normal damage and grants temporary hit points (minimum 1) equal to Constitution modifier. Usable again only after a short or long rest."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skills",
+          "label": "Hunter's Lore: 2 skills",
+          "count": 2,
+          "from": [
+            "Animal Handling",
+            "Nature",
+            "Perception",
+            "Stealth",
+            "Survival"
+          ]
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "firbolg",
+      "name": "Firbolg",
+      "group": "tribekin",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "WIS": 2,
+          "STR": 1
+        }
+      },
+      "age": "Adulthood around 30; the oldest can live 500 years. Firbolg are long-lived, being humanoids related to the fey.",
+      "alignment": "Typically neutral good, as caretakers who follow nature's rhythm. Evil firbolg are rare and usually the sworn enemies of their kind.",
+      "size": {
+        "category": "Medium",
+        "text": "7 to 8 feet tall, 240 to 300 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Elvish",
+          "Giant"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Firbolg Magic",
+          "text": "Cast Detect Magic and Disguise Self using Wisdom as the spellcasting ability. After casting either, you can't cast it again with this trait until a short or long rest. The Disguise Self version makes you seem up to 3 feet shorter than normal, to blend in with humans and elves."
+        },
+        {
+          "name": "Hidden Step",
+          "text": "As a bonus action, become invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw. Usable once per short or long rest."
+        },
+        {
+          "name": "Powerful Build",
+          "text": "Counts as one size larger for carrying capacity and for the weight you can push, drag, or lift."
+        },
+        {
+          "name": "Speech of Beast and Leaf",
+          "text": "Communicate in a limited way with beasts and plants, which understand your meaning, though you don't understand them in return. Advantage on Charisma checks to influence them."
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "group": "tribekin",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "DEX": 2,
+          "CON": 1
+        }
+      },
+      "age": "Adulthood at 8; live up to 60 years.",
+      "alignment": "Typically neutral evil, caring only for their own needs. A few may lean good or neutral, but rarely.",
+      "size": {
+        "category": "Small",
+        "text": "3 to 4 feet tall, 40 to 80 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Goblin"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "See in dim light within 60 feet as if bright, and in darkness as if dim. No color in darkness, only shades of gray."
+        },
+        {
+          "name": "Fury of the Small",
+          "text": "When you damage a creature with an attack or spell and its size is larger than yours, deal extra damage equal to your level. Once used, unavailable until you finish a short or long rest."
+        },
+        {
+          "name": "Nimble Escape",
+          "text": "Take the Disengage or Hide action as a bonus action on each turn."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "dankwood-goblin",
+          "name": "Dankwood Goblin",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 2,
+              "WIS": 1
+            }
+          },
+          "age": "Adulthood at 8; live up to 60 years.",
+          "alignment": "Typically neutral or neutral good. Some mischievous ones are chaotic neutral.",
+          "size": {
+            "category": "Small",
+            "text": "3 to 4 feet tall, 40 to 80 pounds."
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common",
+              "Goblin"
+            ],
+            "choose": 0
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "See in dim light within 60 feet as if bright, and in darkness as if dim. No color in darkness, only shades of gray."
+            },
+            {
+              "name": "Speak with Small Beasts",
+              "text": "Through sounds and gestures, communicate simple ideas with Small or smaller beasts. Often keep squirrels, badgers, rabbits, moles, woodpeckers, and other creatures as pets."
+            },
+            {
+              "name": "Nimble Escape",
+              "text": "Take the Disengage or Hide action as a bonus action on each turn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oni",
+      "name": "Oni",
+      "group": "tribekin",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 1,
+          "CON": 1
+        }
+      },
+      "age": "Oni mature around the same age as humans, then age much more slowly. Most live to about 1000 years.",
+      "alignment": "Most oni are naturally evil, and their strong sensitivity to Material Plane temptations often pushes them to steal, fight, and manipulate. Red oni favor simple pleasures and lean chaotic. Blue oni are colder and more calculating and lean lawful. Pale oni stay closer to the spirit world, often working to balance it with the material plane, and lean lawful neutral. Some red or blue oni devote their lives to good, usually under strict moral codes that keep their wild natures in check.",
+      "size": {
+        "category": "Medium",
+        "text": "Oni are large, reaching 7 and 8 feet tall at maturity and weighing 280 to 340 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Giant"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "You see dim light within 60 feet as bright light and darkness as dim light. In darkness, you perceive only shades of gray, not color."
+        },
+        {
+          "name": "Powerful Build",
+          "text": "You count as one size larger for carrying capacity and for the weight you can push, drag, or lift."
+        },
+        {
+          "name": "Yokai Resistance",
+          "text": "Yokai energy gives you resistance to poison damage and advantage on saving throws against being poisoned."
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "aka-oni-red-oni",
+          "name": "Aka Oni (Red Oni)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "DEX": 1
+            }
+          },
+          "features": [
+            {
+              "name": "The Revel Continues",
+              "text": "If reduced to 0 hit points but not killed outright, you drop to 1 hit point instead. You can't use this again until you finish a long rest."
+            }
+          ]
+        },
+        {
+          "id": "ao-oni-blue-oni",
+          "name": "Ao Oni (Blue Oni)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "INT": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Oni Magic",
+              "text": "You know the dancing lights cantrip. At 3rd level, you can cast charm person once, then must finish a long rest before casting it again. Intelligence is your spellcasting ability for these spells."
+            }
+          ]
+        },
+        {
+          "id": "shiro-oni-pale-oni",
+          "name": "Shiro Oni (Pale Oni)",
+          "blurb": "",
+          "abilityScoreIncrease": {
+            "fixed": {
+              "WIS": 1
+            }
+          },
+          "features": [
+            {
+              "name": "Spirit Walk",
+              "text": "As an action, you can magically teleport up to 30 feet to an unoccupied space of darkness that you can see. After using it, you must finish a short or long rest before using it again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "group": "tribekin",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "STR": 2,
+          "CON": 1
+        }
+      },
+      "age": "Adulthood begins at 12, and lifespan extends up to 50 years.",
+      "alignment": "Raiders who see the world as theirs to take, prize strength above all, and hold that the strong should dominate the weak so weakness doesn't spread. Usually chaotic evil.",
+      "size": {
+        "category": "Medium",
+        "text": "Typically over 6 feet tall and 230 to 280 pounds."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Orc"
+        ],
+        "choose": 0
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray."
+        },
+        {
+          "name": "Aggressive",
+          "text": "As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point."
+        },
+        {
+          "name": "Primal Intuition",
+          "text": "Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival."
+        },
+        {
+          "name": "Powerful Build",
+          "text": "Count as one size larger for carrying capacity and for pushing, dragging, or lifting."
+        }
+      ],
+      "proficiencyChoices": [
+        {
+          "id": "skills",
+          "label": "Primal Intuition: 2 skills",
+          "count": 2,
+          "from": [
+            "Animal Handling",
+            "Insight",
+            "Intimidation",
+            "Medicine",
+            "Nature",
+            "Perception",
+            "Survival"
+          ]
+        }
+      ],
+      "tables": [],
+      "subraceRequired": true,
+      "subraces": [
+        {
+          "id": "eberron-orc",
+          "name": "Eberron Orc",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2,
+              "CON": 1
+            }
+          },
+          "age": "Adulthood begins at 12, and lifespan extends up to 50 years.",
+          "alignment": "A passionate people shaped by strong emotion and deep faith. Generally chaotic, though any alignment is possible.",
+          "size": {
+            "category": "Medium",
+            "text": "Typically over 6 feet tall and 230 to 280 pounds. Height and weight may be rolled randomly: size modifier = 2d8; height = 5 feet + 4 inches + size modifier in inches; weight in pounds = 175 + (2d6 x size modifier)."
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common",
+              "Orc"
+            ],
+            "choose": 0
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray."
+            },
+            {
+              "name": "Aggressive",
+              "text": "As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point."
+            },
+            {
+              "name": "Powerful Build",
+              "text": "Count as one size larger for carrying capacity and for pushing, dragging, or lifting."
+            },
+            {
+              "name": "Primal Intuition",
+              "text": "Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival."
+            }
+          ],
+          "proficiencyChoices": [
+            {
+              "id": "skills",
+              "label": "Primal Intuition: 2 skills",
+              "count": 2,
+              "from": [
+                "Animal Handling",
+                "Insight",
+                "Intimidation",
+                "Medicine",
+                "Nature",
+                "Perception",
+                "Survival"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exandria-orc",
+          "name": "Exandria Orc",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2,
+              "CON": 1
+            }
+          },
+          "age": "Adulthood begins at 16, and lifespan extends up to 80 years.",
+          "alignment": "Dread a curse of ruin said to plague their race. They lean toward chaos (accepting that fate) or law (rejecting it).",
+          "size": {
+            "category": "Medium",
+            "text": "Stand about 8 feet tall with muscular, powerful builds, weighing up to 280 pounds."
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common",
+              "Orc"
+            ],
+            "choose": 0
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray."
+            },
+            {
+              "name": "Aggressive",
+              "text": "As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point."
+            },
+            {
+              "name": "Powerful Build",
+              "text": "Count as one size larger for carrying capacity and for pushing, dragging, or lifting."
+            },
+            {
+              "name": "Primal Intuition",
+              "text": "Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival."
+            }
+          ],
+          "proficiencyChoices": [
+            {
+              "id": "skills",
+              "label": "Primal Intuition: 2 skills",
+              "count": 2,
+              "from": [
+                "Animal Handling",
+                "Insight",
+                "Intimidation",
+                "Medicine",
+                "Nature",
+                "Perception",
+                "Survival"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ixalan-orc",
+          "name": "Ixalan Orc",
+          "blurb": "",
+          "replacesBase": true,
+          "abilityScoreIncrease": {
+            "fixed": {
+              "STR": 2,
+              "CON": 1
+            }
+          },
+          "age": "Mature somewhat faster than humans, reaching adulthood around 14. They age noticeably faster and rarely live past 75.",
+          "alignment": "Mostly lean chaotic, and many serve on pirate ships that push them toward evil.",
+          "size": {
+            "category": "Medium",
+            "text": "Average over 6 feet tall with stocky, strong builds."
+          },
+          "speed": {
+            "walk": 30
+          },
+          "languages": {
+            "known": [
+              "Common",
+              "Orc"
+            ],
+            "choose": 0,
+            "text": "Speak, read, and write Common (if it exists in your campaign) and Orc."
+          },
+          "features": [
+            {
+              "name": "Darkvision",
+              "text": "Superior vision in dark and dim conditions. See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray."
+            },
+            {
+              "name": "Menacing",
+              "text": "Gain proficiency in Intimidation."
+            },
+            {
+              "name": "Relentless Endurance",
+              "text": "At 0 hit points but not killed outright, drop to 1 hit point instead. Can't use again until a long rest is finished."
+            },
+            {
+              "name": "Savage Attacks",
+              "text": "On a critical hit with a melee weapon attack, roll one of the weapon's damage dice one more time and add it to the critical hit's extra damage."
+            }
+          ],
+          "proficiencies": {
+            "skills": [
+              "Intimidation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhampir",
+      "name": "Dhampir",
+      "group": "undead",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "choices": [
+          {
+            "id": "major",
+            "label": "+2 to one ability",
+            "count": 1,
+            "amount": 2,
+            "from": "any"
+          },
+          {
+            "id": "minor",
+            "label": "+1 to a different ability",
+            "count": 1,
+            "amount": 1,
+            "from": "any"
+          },
+          {
+            "id": "physical",
+            "label": "Physical Enhancement: +1 to Strength, Dexterity or Constitution",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "STR",
+              "DEX",
+              "CON"
+            ],
+            "stack": true
+          }
+        ]
+      },
+      "age": "Matures at roughly the human rate, stops aging after maturity, and does not die of old age.",
+      "alignment": "Chosen by the individual, but dhampirs easily fall to evil and lean slightly toward chaotic.",
+      "size": {
+        "category": "Medium",
+        "text": "Similar to humans in height and build."
+      },
+      "speed": {
+        "walk": 35
+      },
+      "languages": {
+        "known": [
+          "Common"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Dim light within 60 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible."
+        },
+        {
+          "name": "Vampiric Bite",
+          "text": "Natural simple melee weapon you're proficient with. Add Constitution modifier to attack and damage rolls. Deals 1d4 piercing on a hit. Advantage on bite attacks while missing half or more of your hit points. On a hit against a non-Construct, non-Undead creature, empower yourself by either regaining hit points equal to the bite's damage or gaining a bonus to your next ability check or attack roll equal to that damage. Uses per long rest equal to your proficiency bonus."
+        },
+        {
+          "name": "Vampiric Gaze",
+          "text": "Cast charm person once via this trait, using Charisma, with no components, requiring the target to see you. Regain use on a short or long rest."
+        }
+      ],
+      "tables": [
+        {
+          "id": "hunger",
+          "name": "Hunger",
+          "die": "d8",
+          "mode": "either",
+          "required": true,
+          "rows": [
+            {
+              "roll": "1",
+              "result": "Blood"
+            },
+            {
+              "roll": "2",
+              "result": "Flesh or raw meat"
+            },
+            {
+              "roll": "3",
+              "result": "Cerebral spinal fluid"
+            },
+            {
+              "roll": "4",
+              "result": "Esoteric humors"
+            },
+            {
+              "roll": "5",
+              "result": "Psychic energy"
+            },
+            {
+              "roll": "6",
+              "result": "A color from one's appearance"
+            },
+            {
+              "roll": "7",
+              "result": "Dreams"
+            },
+            {
+              "roll": "8",
+              "result": "Life energy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dullahan",
+      "name": "Dullahan",
+      "group": "undead",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "choices": [
+          {
+            "id": "two",
+            "label": "+1 to two different abilities",
+            "count": 2,
+            "amount": 1,
+            "from": "any"
+          }
+        ]
+      },
+      "age": "Physical maturity arrives in the early twenties, but intellectual adulthood comes around 200 years old, similar to elves. Dullahans do not die of old age.",
+      "alignment": "Usually neutral, since death comes for everyone.",
+      "size": {
+        "category": "Medium",
+        "text": "Heavy build, about a head and a half taller than humans."
+      },
+      "speed": {
+        "walk": 30
+      },
+      "languages": {
+        "known": [
+          "Common",
+          "Sylvan"
+        ],
+        "choose": 1
+      },
+      "features": [
+        {
+          "name": "Darkvision",
+          "text": "Dim light within 60 feet counts as bright light, and darkness counts as dim light. Color is not discernible in darkness, only shades of gray."
+        },
+        {
+          "name": "Fey Ancestry",
+          "text": "Advantage on saving throws against being charmed. Magic cannot put you to sleep."
+        },
+        {
+          "name": "Menacing",
+          "text": "Proficiency in the Intimidation skill."
+        },
+        {
+          "name": "Reaper's Mysticism",
+          "text": "Know and cast toll the dead at will. At 3rd level, cast comprehend languages once with this trait. At 5th level, cast find steed once with this trait. Charisma is the spellcasting ability. All uses regenerate on a long rest."
+        },
+        {
+          "name": "Flaming Skull",
+          "text": "Skull burns with colorful light that does not harm you or your clothes. It can harm others if you allow it, and you can extinguish it at will. A creature burned by it takes 1d4 fire damage."
+        },
+        {
+          "name": "Consecrated Undead",
+          "text": "Take no excess damage from radiant sources, and can enter holy places without harm."
+        }
+      ],
+      "proficiencies": {
+        "skills": [
+          "Intimidation"
+        ]
+      },
+      "tables": []
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "group": "undead",
+      "blurb": "",
+      "images": [],
+      "features": [],
+      "tables": [],
+      "notes": "No traits on the World Anvil page yet."
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "group": "undead",
+      "blurb": "",
+      "images": [],
+      "abilityScoreIncrease": {
+        "fixed": {
+          "CHA": 2
+        },
+        "choices": [
+          {
+            "id": "other",
+            "label": "+1 to one other ability",
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "STR",
+              "DEX",
+              "CON",
+              "INT",
+              "WIS"
+            ]
+          }
+        ]
+      },
+      "features": [
+        {
+          "name": "Blood Drinker",
+          "text": "Undead creatures need blood to sustain themselves. You are immune to disease. You don't need to eat or breathe, but you can consume food and drink, which always tastes bland and stale. If you go more than seven days without drinking at least one ration of blood, you gain one level of exhaustion at midnight on that day, removable only by drinking a ration. Drinking one ration removes all exhaustion. Reaching six levels of exhaustion from this trait destroys you."
+        },
+        {
+          "name": "Ration and Pint",
+          "text": "A ration is a vial of roughly 4 ounces, enough to sustain you weekly, though you still feel the urge to drink and may look twitchy or ravenous in battle or while treating a wounded ally. A pint, held in a flask, is a healthy amount that also curbs your less civilized behavior. A ration heals 1d4+1 hit points, and a pint heals 2d4+2 hit points."
+        },
+        {
+          "name": "Blood Connoisseur",
+          "text": "Under Blood Drinker, reaching six exhaustion levels from this trait makes you indefinitely paralyzed instead of destroying you, and you stop gaining exhaustion. Only exposure to a ration's worth of blood removes the paralysis."
+        },
+        {
+          "name": "Superior Darkvision",
+          "text": "Your darkvision range increases to 120 feet."
+        },
+        {
+          "name": "Vampire Fangs & Talons",
+          "text": "Bite damage increases by 1d6 at 5th level (2d6), 11th level (3d6), and 17th level (4d6). Your claws lengthen, and Claws trait damage increases to \"1d\" (the value is cut off on the page)."
+        },
+        {
+          "name": "Shapechanger",
+          "text": "Using an action, you can polymorph into a nightwing bat or back into your true form. In bat form, you can't speak, your walking speed is 10 feet, and your flying speed is 90 feet. Other stats stay the same except size and speed. Worn items transform with you, carried items don't, and you revert to true form if you die."
+        }
+      ],
+      "tables": [],
+      "notes": "World Anvil page has no Age, Alignment, Size, Speed or Languages; Claws damage is cut off at \"1d\"; refers to Bite and Claws traits it doesn't define."
+    }
+  ]
+}

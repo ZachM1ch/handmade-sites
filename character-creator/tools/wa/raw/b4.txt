@@ -1,0 +1,219 @@
+# race: aasimar
+## Aasimar Features
+- Ability Score Increase :: Charisma rises by 2.
+- Age :: Matures at the same pace as humans and can live up to 160 years.
+- Alignment :: Filled with celestial power, most are good. Outcasts are usually neutral or even evil.
+- Size :: Height and weight match humans. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Within 60 feet, you see dim light as if it were bright and darkness as if it were dim. In darkness you perceive only shades of gray, not color.
+- Celestial Resistance :: Resistance to necrotic and radiant damage.
+- Healing Hands :: As an action, touch a creature to restore hit points equal to your level. Once used, it returns only after a long rest.
+- Light Bearer :: Know the Light cantrip. Charisma is the spellcasting ability for it.
+- Languages :: Speak, read, and write Common and Celestial.
+## Protector Aasimar
+- Ability Score Increase :: Wisdom rises by 1.
+- Radiant Soul :: Starting at 3rd level, use your action to channel divine energy, making your eyes glimmer and two incorporeal wings appear. Lasts 1 minute or until ended as a bonus action. Flying speed is 30 feet. Once per turn, deal extra radiant damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest.
+## Scourge Aasimar
+- Ability Score Increase :: Constitution rises by 1.
+- Radiant Consumption :: Starting at 3rd level, use your action to unleash searing light that pours from your eyes and mouth and threatens to char you. Lasts 1 minute or until ended as a bonus action. You shed bright light in a 10-foot radius and dim light for 10 more feet. At the end of each of your turns, you and each creature within 10 feet take radiant damage equal to half your level, rounded up. Once per turn, deal extra radiant damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest.
+## Fallen Aasimar
+- Ability Score Increase :: Strength rises by 1.
+- Necrotic Shroud :: Starting at 3rd level, use your action to channel divine energy, turning your eyes into dark pools and sprouting two skeletal, ghostly, flightless wings. The moment you transform, each creature within 10 feet that can see you must succeed on a Charisma saving throw (DC 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. Lasts 1 minute or until ended as a bonus action. Once per turn, deal extra necrotic damage equal to your level to one target you damage with an attack or spell. After use, it returns only after a long rest.
+
+# race: changeling
+## Changeling Features
+- Ability Score Increase :: Charisma goes up by 2, and one other ability score of your choice goes up by 1.
+- Age :: Matures a bit faster than humans but lives about as long, typically a century or less. Shapeshifting can hide age, but aging still catches up.
+- Alignment :: Dislikes being bound and follows the Traveler's belief in chaos and change. Usually pragmatically neutral, and few are evil.
+- Size :: Natural form is 5 to 6 feet tall with a slender build. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Changeling Instincts :: Gain proficiency in two of: Deception, Insight, Intimidation, Persuasion, chosen by you.
+- Languages :: Speak, read, and write Common plus two other languages of your choice.
+- Change Appearance :: As an action, change your appearance or revert to natural form. Can't copy a creature you've never seen. Reverts on death. You choose your looks, including height, weight, voice, and sex. Game stats stay the same, size and basic shape are fixed, and clothing doesn't change. Your disguise is usually undetectable. If suspicion arises, you have advantage on Charisma (Deception) checks to avoid detection. You stay in the new form until you use an action to revert or die.
+## Changeling (Optional Abilities)
+- Unsettling Visage :: When a creature you can see attacks you, use your reaction to give the attack roll disadvantage, before knowing if it hits. Reveals your shapeshifting to creatures within 30 feet that can see you. Usable again only after a short or long rest.
+- Divergent Persona :: Gain proficiency with one tool of your choice and define a persona. While in that form, the related proficiency bonus is doubled on checks using that proficiency.
+NOTES: "Optional Abilities" section treated as optional base features, not a subrace.
+
+# race: genasi
+## Genasi Features
+- Ability Score Increase :: Constitution score increases by 2.
+- Age :: Matures at about the same rate as humans, reaches adulthood in the late teens, and lives up to 120 years.
+- Alignment :: Independent and self-reliant; tends toward neutral alignment.
+- Size :: Built generally like humans, 5 feet to over 6 feet tall; size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Languages :: Can speak, read, and write Common and Primordial.
+## Air Genasi
+- Ability Score Increase :: Dexterity score increases by 1.
+- Unending Breath :: Can hold breath indefinitely while not incapacitated.
+- Mingle with the Wind :: Can cast Levitate once with this trait, with no material components; regains this use on a long rest. Constitution is the spellcasting ability.
+## Earth Genasi
+- Ability Score Increase :: Strength score increases by 1.
+- Earth Walk :: Can move across difficult terrain made of earth or stone without spending extra movement.
+- Merge with Stone :: Can cast Pass without Trace once with this trait, with no material components; regains this use on a long rest. Constitution is the spellcasting ability.
+## Fire Genasi
+- Ability Score Increase :: Intelligence score increases by 1.
+- Darkvision :: Sees in dim light within 60 feet as if bright light, and in darkness as if dim light; everything seen in darkness appears red.
+- Fire Resistance :: Resistance to fire damage.
+- Reach to the Blaze :: Knows Produce Flame cantrip. At 3rd level, can cast Burning Hands once as a 1st-level spell; regains this use on a long rest. Constitution is the spellcasting ability.
+## Water Genasi
+- Ability Score Increase :: Wisdom score increases by 1.
+- Acid Resistance :: Resistance to acid damage.
+- Amphibious :: Can breathe air and water.
+- Swim :: Swimming speed of 30 feet.
+- Call to the Wave :: Knows Shape Water cantrip. At 3rd level, can cast Create or Destroy Water as a 2nd-level spell once; regains this use on a long rest. Constitution is the spellcasting ability.
+NOTES: Each subrace has unlabeled descriptive bullets (appearance) that were left out.
+
+# race: tiefling
+## Tiefling Features
+- Ability Score Increase :: Charisma score increases by 2.
+- Age :: Matures at the same rate as humans and lives a few years longer.
+- Alignment :: Not innately evil, though many end up that way. An independent nature often inclines them toward chaotic alignment.
+- Size :: About human size and build. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Infernal heritage gives superior vision in dark and dim conditions. Sees dim light within 60 feet as bright light and darkness as dim light. Cannot discern color in darkness, only shades of gray.
+- Hellish Resistance :: Resistance to fire damage.
+- Languages :: Can speak, read, and write Common and Infernal.
+## Bloodline of Asmodeus
+- Ability Score Increase :: Intelligence score increases by 1.
+- Infernal Legacy :: Knows the Thaumaturgy cantrip. At 3rd level, casts Hellish Rebuke once as a 2nd-level spell. At 5th level, also casts Darkness once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Baalzebul
+- Ability Score Increase :: Intelligence score increases by 1.
+- Legacy of Maladomini :: Knows the Thaumaturgy cantrip. At 3rd level, casts Ray of Sickness once as a 2nd-level spell. At 5th level, also casts Crown of Madness once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Dispater
+- Ability Score Increase :: Dexterity score increases by 1.
+- Legacy of Dis :: Knows the Thaumaturgy cantrip. At 3rd level, casts Disguise Self once as a 2nd-level spell. At 5th level, also casts Detect Thoughts once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Fierna
+- Ability Score Increase :: Wisdom score increases by 1.
+- Legacy of Phlegethos :: Knows the Friends cantrip. At 3rd level, casts Charm Person once as a 2nd-level spell. At 5th level, also casts Suggestion once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Glasya
+- Ability Score Increase :: Dexterity score increases by 1.
+- Legacy of Malbolge :: Knows the Minor Illusion cantrip. At 3rd level, casts Disguise Self once as a 2nd-level spell. At 5th level, also casts Invisibility once as a 2nd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Levistus
+- Ability Score Increase :: Constitution score increases by 1.
+- Legacy of Stygia :: Knows the Ray of Frost cantrip. At 3rd level, casts Armor of Agathys once as a 2nd-level spell. At 5th level, also casts Darkness once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Mammon
+- Ability Score Increase :: Intelligence score increases by 1.
+- Legacy of Minauros :: Knows the Mage Hand cantrip. At 3rd level, casts Tenser's Floating Disk once as a 2nd-level spell. At 5th level, also casts Arcane Lock once. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Mephistopheles
+- Ability Score Increase :: Intelligence score increases by 1.
+- Legacy of Cania :: Knows the Mage Hand cantrip. At 3rd level, casts Burning Hands once as a 2nd-level spell. At 5th level, also casts Flame Blade once as a 3rd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Bloodline of Zariel
+- Ability Score Increase :: Strength score increases by 1.
+- Legacy of Avernus :: Knows the Thaumaturgy cantrip. At 3rd level, casts Searing Smite once as a 2nd-level spell. At 5th level, also casts Branding Smite once as a 3rd-level spell. Requires a finished long rest to recast. Charisma is the spellcasting ability.
+## Tiefling Variants
+- Rule :: Variants are permitted at the DM's discretion for tieflings not of Asmodeus's blood. Devil's Tongue, Hellfire, and Winged are mutually exclusive.
+- Appearance :: Choose 1d4 + 1 features: small horns; fangs or sharp teeth; forked tongue; catlike eyes; six fingers on each hand; goat-like legs; cloven hooves; forked tail; leathery or scaly skin; red or dark blue skin; no shadow or reflection; smell of brimstone.
+- Feral :: Intelligence score increases by 1 and Dexterity score increases by 2. Replaces the Ability Score Increase trait.
+- Devil's Tongue :: Knows the Vicious Mockery cantrip. At 3rd level, casts Charm Person once as a 2nd-level spell. At 5th level, also casts Enthrall once. Requires a finished long rest to recast. Charisma is the spellcasting ability. Replaces the Infernal Legacy trait.
+- Hellfire :: At 3rd level, casts Burning Hands once as a 2nd-level spell. Replaces the Hellish Rebuke spell of the Infernal Legacy trait.
+- Winged :: Bat-like wings grow from the shoulders. Flying speed of 30 feet while not wearing heavy armor. Replaces the Infernal Legacy trait.
+NOTES: "Tiefling Variants" treated as optional base features (DM's discretion), not a subrace.
+
+# race: warforged
+## Warforged Features
+- Ability Score Increase :: Constitution +2, and one other ability score of your choice +1.
+- Age :: Typically two to thirty years old. Maximum lifespan is unknown, with no age-related decline seen so far. Immune to magical aging effects.
+- Alignment :: Most lean toward law and neutrality, valuing order and discipline. Some have taken on the morality, or lack of it, of those they served.
+- Size :: Medium. For random height and weight, roll 2d6 as a size modifier. Height = 5 feet + 10 inches + modifier in inches. Weight in pounds = 270 + (4 × modifier).
+- Speed :: Base walking speed 30 feet.
+- Constructed Resilience :: Advantage on saving throws against being poisoned, and resistance to poison damage. No need to eat, drink, or breathe. Immune to disease. No need to sleep, and magic can't put you to sleep.
+- Sentry's Rest :: A long rest requires at least 6 hours inactive and motionless instead of sleep. You appear inert but stay conscious, and you can see and hear normally.
+- Integrated Protection :: +1 bonus to Armor Class. Can don only armor you're proficient with, which takes 1 hour of contact to incorporate and 1 hour to remove. You can rest during either process. While you live, the armor can't be removed against your will.
+- Specialized Design :: One skill proficiency and one tool proficiency of your choice.
+- Languages :: Speak, read, and write Common and one other language of your choice.
+
+# race: dragonborn
+## Dragonborn Features
+- Age :: Hatch walking within hours. Reach a 10-year-old human's size and development by age 3, adulthood by 15, and live to about 80.
+- Alignment :: Lean toward Good (Bahamut) or Evil (Tiamat) by conscious choice, with Evil followers often being kobolds. Some worship Chronepsis (Neutral) or Io, the Ninefold Dragon (all alignments).
+- Size :: Taller and heavier than humans, over 6 feet and averaging almost 250 pounds. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Draconic Ancestry :: Choose one dragon type from the table; it sets breath weapon damage and area and the resistance you gain.
+- Breath Weapon :: Use an action to exhale energy in an area. Creatures make a saving throw (DC 8 + Constitution modifier + proficiency bonus). Failed save: 2d6 damage; success: half. Damage rises to 3d6 at 6th level, 4d6 at 11th, and 5d6 at 16th. Recharges on a short or long rest. Alternatively, use it a number of times equal to your Constitution modifier, regaining uses on a short or long rest.
+- Languages :: Read, speak, and write Common and Draconic.
+## Standard Dragonborn
+- Ability Score Increase :: Strength +2, Charisma +1.
+- Damage Resistance :: Resistance to your ancestry's damage type.
+## Draconblood
+- Ability Score Increase :: Intelligence +2, Charisma +1.
+- Darkvision :: See dim light within 60 feet as bright light and darkness as dim light. Only shades of gray in darkness.
+- Forceful Presence :: Once per long rest, make an Intimidation or Persuasion check with advantage.
+## Ravenite
+- Ability Score Increase :: Strength +2, Constitution +1.
+- Darkvision :: See dim light within 60 feet as bright light and darkness as dim light. Only shades of gray in darkness.
+- Vengeful Assault :: When damaged by a creature within range of a wielded weapon, use your reaction to attack it. Once per short or long rest.
+## Chromatic Dragonborn (UA)
+- Ability Score Increase :: Either +2 to one score and +1 to a different one, or +1 to three different scores.
+- Type :: Humanoid.
+- Size :: Medium.
+- Speed :: Walking speed 30 feet.
+- Chromatic Ancestry :: Choose a chromatic dragon from the table; it sets the damage type for your other traits.
+- Breath Weapon :: Replace one Attack action attack with a 30-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest.
+- Draconic Resistance :: Resistance to your ancestry's damage type.
+- Chromatic Warding :: Starting at 3rd level, use an action to become immune to your ancestry's damage type for 10 minutes. Once per long rest.
+- Languages :: Speak, read, and write Common and one other language your DM approves.
+## Metallic Dragonborn (UA)
+- Ability Score Increase :: Either +2 to one score and +1 to a different one, or +1 to three different scores.
+- Type :: Humanoid.
+- Size :: Medium.
+- Speed :: Walking speed 30 feet.
+- Metallic Ancestry :: Choose a metallic dragon from the table; it sets the damage type for your other traits.
+- Breath Weapon :: Replace one Attack action attack with a 15-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest.
+- Draconic Resistance :: Resistance to your ancestry's damage type.
+- Metallic Breath Weapon :: At 3rd level, gain a second breath: replace one Attack action attack with a 15-foot cone of gas. Save DC 8 + Constitution modifier + proficiency bonus. Choose one effect: Strength save or pushed 20 feet and knocked prone; or Constitution save or incapacitated until the start of your next turn. Once per long rest.
+- Languages :: Speak, read, and write Common and one other language your DM approves.
+## Gem Dragonborn (UA)
+- Ability Score Increase :: Either +2 to one score and +1 to a different one, or +1 to three different scores.
+- Type :: Humanoid.
+- Size :: Medium.
+- Speed :: Walking speed 30 feet.
+- Gem Ancestry :: Choose a gem dragon from the table; it sets the damage type for your other traits.
+- Breath Weapon :: Replace one Attack action attack with a 15-foot-by-5-foot line of energy. Dexterity save (DC 8 + Constitution modifier + proficiency bonus). Failed: 2d8 damage; success: half. Adds 1d8 at 5th (3d8), 11th (4d8), and 17th level (5d8). Uses equal your proficiency bonus, all regained on a long rest.
+- Draconic Resistance :: Resistance to your ancestry's damage type.
+- Psionic Mind :: Telepathically speak to any creature you can see within 30 feet, without a shared language, if it understands at least one language. It cannot reply telepathically.
+- Gem Flight :: Starting at 3rd level, use a bonus action to summon spectral gem wings for 1 minute, gaining a flying speed equal to your walking speed and the ability to hover. Once per long rest.
+- Languages :: Speak, read, and write Common and one other language your DM approves.
+TABLE draconic (base; applies to Standard, Draconblood, Ravenite):
+| Black | Acid · 5' by 30' line (DEX save)
+| Blue | Lightning · 5' by 30' line (DEX save)
+| Brass | Fire · 5' by 30' line (DEX save)
+| Bronze | Lightning · 5' by 30' line (DEX save)
+| Copper | Acid · 5' by 30' line (DEX save)
+| Gold | Fire · 15' cone (DEX save)
+| Green | Poison · 15' cone (CON save)
+| Red | Fire · 15' cone (DEX save)
+| Silver | Cold · 15' cone (CON save)
+| White | Cold · 15' cone (CON save)
+TABLE chromatic: Black Acid; Blue Lightning; Green Poison; Red Fire; White Cold
+TABLE metallic: Brass Fire; Bronze Lightning; Copper Acid; Gold Fire; Silver Cold
+TABLE gem: Amethyst Force; Crystal Radiant; Emerald Psychic; Sapphire Thunder; Topaz Necrotic (source says "Nectrotic")
+NOTES: UA subraces have flexible ASI (+2/+1 or +1/+1/+1).
+
+# race: kobold
+## Kobold Features
+- Ability Score Increase :: Dexterity increases by 2.
+- Age :: Reaches adulthood at age 6 and can live up to 120 years, though rarely does.
+- Alignment :: Fundamentally selfish, which makes them evil, but reliance on group strength pulls them toward law.
+- Size :: 2 to 3 feet tall, 25 to 35 pounds, size Small.
+- Speed :: Base walking speed of 30 feet.
+- Darkvision :: Sees dim light within 60 feet as if bright, and darkness as if dim; in darkness, only shades of gray, no color.
+- Grovel, Cower, and Beg :: As an action on your turn, cower to distract nearby foes; allies get advantage on attack rolls against enemies within 10 feet that can see you, until the end of your next turn. Usable again only after a short or long rest.
+- Pack Tactics :: Advantage on an attack roll against a creature if at least one ally is within 5 feet of it and that ally isn't incapacitated.
+- Sunlight Sensitivity :: Disadvantage on attack rolls and on sight-based Wisdom (Perception) checks when you, your attack target, or what you're trying to perceive is in direct sunlight.
+- Languages :: Speak, read, and write Common and Draconic.
+
+# race: lizardfolk
+## Lizardfolk Features
+- Ability Score Increase :: Constitution +2 and Wisdom +1.
+- Age :: Maturity arrives around age 14, and lifespans rarely pass 60 years.
+- Alignment :: Most are neutral. They see a world of predators and prey where life and death are natural. They aim only to survive and prefer to leave other creatures alone.
+- Size :: Somewhat bulkier and taller than humans, with colorful frills that make them look larger. Size is Medium.
+- Speed :: Base walking speed is 30 feet, and swimming speed is 30 feet.
+- Bite :: The fanged maw is a natural weapon for unarmed strikes. On a hit, it deals piercing damage of 1d6 + Strength modifier instead of the usual bludgeoning damage of an unarmed strike.
+- Cunning Artisan :: As part of a short rest, harvest bone and hide from a slain beast, construct, dragon, monstrosity, or plant creature of Small size or larger to make one of: a shield, a club, a javelin, or 1d4 darts or blowgun needles. Requires a blade such as a dagger, or artisan's tools such as leatherworker's tools.
+- Hold Breath :: Can hold breath for up to 15 minutes at a time.
+- Hunter's Lore :: Gain proficiency in two chosen skills from Animal Handling, Nature, Perception, Stealth, and Survival.
+- Natural Armor :: Tough, scaly skin. Without armor, AC is 13 + Dexterity modifier. Natural armor may be used instead of worn armor if that gives a lower AC. Shield benefits still apply.
+- Hungry Jaws :: As a bonus action in battle, make a special bite attack. On a hit, it deals normal damage and grants temporary hit points (minimum 1) equal to Constitution modifier. Usable again only after a short or long rest.
+- Languages :: Speak, read, and write Common and Draconic.

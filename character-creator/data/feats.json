@@ -1,0 +1,1149 @@
+{
+  "intro": "At certain levels you can raise your ability scores or take a feat instead. If you're in a faction, you can raise your faction rank instead.",
+  "asiLabel": "Ability Score Improvement",
+  "asiMax": 20,
+  "sources": {
+    "ERLW": "Eberron: Rising from the Last War",
+    "PHB": "Player's Handbook",
+    "DSotDQ": "Dragonlance: Shadow of the Dragon Queen",
+    "TCE": "Tasha's Cauldron of Everything",
+    "XGE": "Xanathar's Guide to Everything",
+    "BMT": "The Book of Many Things",
+    "BGG": "Bigby Presents: Glory of the Giants",
+    "FTD": "Fizban's Treasury of Dragons",
+    "PS": "Planescape: Adventures in the Multiverse",
+    "SCC": "Strixhaven: A Curriculum of Chaos",
+    "EE": "Elemental Evil Player's Companion"
+  },
+  "feats": [
+    {
+      "id": "aberrant-dragonmark",
+      "name": "Aberrant Dragonmark",
+      "source": "ERLW",
+      "prerequisite": "No other dragonmark",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:aberrant-dragonmark"
+    },
+    {
+      "id": "actor",
+      "name": "Actor",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:actor"
+    },
+    {
+      "id": "adept-of-the-black-robes",
+      "name": "Adept of the Black Robes",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Initiate of High Sorcery feat, Evil alignment",
+      "requires": {
+        "level": 4,
+        "feat": "initiate-of-high-sorcery"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:adept-of-the-black-robes"
+    },
+    {
+      "id": "adept-of-the-red-robes",
+      "name": "Adept of the Red Robes",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Initiate of High Sorcery feat, Neutral alignment",
+      "requires": {
+        "level": 4,
+        "feat": "initiate-of-high-sorcery"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:adept-of-the-red-robes"
+    },
+    {
+      "id": "adept-of-the-white-robes",
+      "name": "Adept of the White Robes",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Initiate of High Sorcery feat, Good alignment",
+      "requires": {
+        "level": 4,
+        "feat": "initiate-of-high-sorcery"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:adept-of-the-white-robes"
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:alert"
+    },
+    {
+      "id": "artificer-initiate",
+      "name": "Artificer Initiate",
+      "source": "TCE",
+      "url": "https://dnd5e.wikidot.com/feat:artificer-initiate"
+    },
+    {
+      "id": "athlete",
+      "name": "Athlete",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:athlete"
+    },
+    {
+      "id": "bountiful-luck",
+      "name": "Bountiful Luck",
+      "source": "XGE",
+      "prerequisite": "Halfling",
+      "requires": {
+        "race": [
+          "halfling"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:bountiful-luck"
+    },
+    {
+      "id": "cartomancer",
+      "name": "Cartomancer",
+      "source": "BMT",
+      "prerequisite": "4th level, Spellcasting feature",
+      "requires": {
+        "level": 4
+      },
+      "url": "https://dnd5e.wikidot.com/feat:cartomancer"
+    },
+    {
+      "id": "charger",
+      "name": "Charger",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:charger"
+    },
+    {
+      "id": "chef",
+      "name": "Chef",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:chef"
+    },
+    {
+      "id": "crossbow-expert",
+      "name": "Crossbow Expert",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:crossbow-expert"
+    },
+    {
+      "id": "crusher",
+      "name": "Crusher",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:crusher"
+    },
+    {
+      "id": "defensive-duelist",
+      "name": "Defensive Duelist",
+      "source": "PHB",
+      "prerequisite": "Dexterity 13 or higher",
+      "requires": {
+        "ability": {
+          "any": [
+            "DEX"
+          ],
+          "min": 13
+        }
+      },
+      "url": "https://dnd5e.wikidot.com/feat:defensive-duelist"
+    },
+    {
+      "id": "divinely-favored",
+      "name": "Divinely Favored",
+      "source": "DSotDQ",
+      "url": "https://dnd5e.wikidot.com/feat:divinely-favored"
+    },
+    {
+      "id": "dragon-fear",
+      "name": "Dragon Fear",
+      "source": "XGE",
+      "prerequisite": "Dragonborn",
+      "requires": {
+        "race": [
+          "dragonborn"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:dragon-fear"
+    },
+    {
+      "id": "dragon-hide",
+      "name": "Dragon Hide",
+      "source": "XGE",
+      "prerequisite": "Dragonborn",
+      "requires": {
+        "race": [
+          "dragonborn"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:dragon-hide"
+    },
+    {
+      "id": "drow-high-magic",
+      "name": "Drow High Magic",
+      "source": "XGE",
+      "prerequisite": "Elf (drow)",
+      "requires": {
+        "race": [
+          "elf/dark-elf"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:drow-high-magic"
+    },
+    {
+      "id": "dual-wielder",
+      "name": "Dual Wielder",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:dual-wielder"
+    },
+    {
+      "id": "dungeon-delver",
+      "name": "Dungeon Delver",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:dungeon-delver"
+    },
+    {
+      "id": "durable",
+      "name": "Durable",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:durable"
+    },
+    {
+      "id": "dwarven-fortitude",
+      "name": "Dwarven Fortitude",
+      "source": "XGE",
+      "prerequisite": "Dwarf",
+      "requires": {
+        "race": [
+          "dwarf"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:dwarven-fortitude"
+    },
+    {
+      "id": "eldritch-adept",
+      "name": "Eldritch Adept",
+      "source": "TCE",
+      "prerequisite": "Spellcasting or Pact Magic feature",
+      "url": "https://dnd5e.wikidot.com/feat:eldritch-adept"
+    },
+    {
+      "id": "elemental-adept",
+      "name": "Elemental Adept",
+      "source": "PHB",
+      "prerequisite": "The ability to cast at least one spell",
+      "repeatable": true,
+      "url": "https://dnd5e.wikidot.com/feat:elemental-adept"
+    },
+    {
+      "id": "elven-accuracy",
+      "name": "Elven Accuracy",
+      "source": "XGE",
+      "prerequisite": "Elf or half-elf",
+      "requires": {
+        "race": [
+          "elf",
+          "half-elf"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "DEX",
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:elven-accuracy"
+    },
+    {
+      "id": "ember-of-the-fire-giant",
+      "name": "Ember of the Fire Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Fire Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:ember-of-the-fire-giant"
+    },
+    {
+      "id": "fade-away",
+      "name": "Fade Away",
+      "source": "XGE",
+      "prerequisite": "Gnome",
+      "requires": {
+        "race": [
+          "gnome"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "DEX",
+          "INT"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:fade-away"
+    },
+    {
+      "id": "fey-teleportation",
+      "name": "Fey Teleportation",
+      "source": "XGE",
+      "prerequisite": "Elf (high elf)",
+      "requires": {
+        "race": [
+          "elf/high-elf"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:fey-teleportation"
+    },
+    {
+      "id": "fey-touched",
+      "name": "Fey Touched",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:fey-touched"
+    },
+    {
+      "id": "fighting-initiate",
+      "name": "Fighting Initiate",
+      "source": "TCE",
+      "prerequisite": "Proficiency with a martial weapon",
+      "url": "https://dnd5e.wikidot.com/feat:fighting-initiate"
+    },
+    {
+      "id": "flames-of-phlegethos",
+      "name": "Flames of Phlegethos",
+      "source": "XGE",
+      "prerequisite": "Tiefling",
+      "requires": {
+        "race": [
+          "tiefling"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:flames-of-phlegethos"
+    },
+    {
+      "id": "fury-of-the-frost-giant",
+      "name": "Fury of the Frost Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Frost Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:fury-of-the-frost-giant"
+    },
+    {
+      "id": "gift-of-the-chromatic-dragon",
+      "name": "Gift of the Chromatic Dragon",
+      "source": "FTD",
+      "url": "https://dnd5e.wikidot.com/feat:gift-of-the-chromatic-dragon"
+    },
+    {
+      "id": "gift-of-the-gem-dragon",
+      "name": "Gift of the Gem Dragon",
+      "source": "FTD",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:gift-of-the-gem-dragon"
+    },
+    {
+      "id": "gift-of-the-metallic-dragon",
+      "name": "Gift of the Metallic Dragon",
+      "source": "FTD",
+      "url": "https://dnd5e.wikidot.com/feat:gift-of-the-metallic-dragon"
+    },
+    {
+      "id": "grappler",
+      "name": "Grappler",
+      "source": "PHB",
+      "prerequisite": "Strength 13 or higher",
+      "requires": {
+        "ability": {
+          "any": [
+            "STR"
+          ],
+          "min": 13
+        }
+      },
+      "url": "https://dnd5e.wikidot.com/feat:grappler"
+    },
+    {
+      "id": "great-weapon-master",
+      "name": "Great Weapon Master",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:great-weapon-master"
+    },
+    {
+      "id": "guile-of-the-cloud-giant",
+      "name": "Guile of the Cloud Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Cloud Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:guile-of-the-cloud-giant"
+    },
+    {
+      "id": "gunner",
+      "name": "Gunner",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:gunner"
+    },
+    {
+      "id": "healer",
+      "name": "Healer",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:healer"
+    },
+    {
+      "id": "heavily-armored",
+      "name": "Heavily Armored",
+      "source": "PHB",
+      "prerequisite": "Proficiency with medium armor",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:heavily-armored"
+    },
+    {
+      "id": "heavy-armor-master",
+      "name": "Heavy Armor Master",
+      "source": "PHB",
+      "prerequisite": "Proficiency with heavy armor",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:heavy-armor-master"
+    },
+    {
+      "id": "infernal-constitution",
+      "name": "Infernal Constitution",
+      "source": "XGE",
+      "prerequisite": "Tiefling",
+      "requires": {
+        "race": [
+          "tiefling"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:infernal-constitution"
+    },
+    {
+      "id": "initiate-of-high-sorcery",
+      "name": "Initiate of High Sorcery",
+      "source": "DSotDQ",
+      "url": "https://dnd5e.wikidot.com/feat:initiate-of-high-sorcery"
+    },
+    {
+      "id": "inspiring-leader",
+      "name": "Inspiring Leader",
+      "source": "PHB",
+      "prerequisite": "Charisma 13 or higher",
+      "requires": {
+        "ability": {
+          "any": [
+            "CHA"
+          ],
+          "min": 13
+        }
+      },
+      "url": "https://dnd5e.wikidot.com/feat:inspiring-leader"
+    },
+    {
+      "id": "keen-mind",
+      "name": "Keen Mind",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:keen-mind"
+    },
+    {
+      "id": "keenness-of-the-stone-giant",
+      "name": "Keenness of the Stone Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Stone Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:keenness-of-the-stone-giant"
+    },
+    {
+      "id": "knight-of-the-crown",
+      "name": "Knight of the Crown",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Squire of Solamnia feat",
+      "requires": {
+        "level": 4,
+        "feat": "squire-of-solamnia"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:knight-of-the-crown"
+    },
+    {
+      "id": "knight-of-the-rose",
+      "name": "Knight of the Rose",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Squire of Solamnia feat",
+      "requires": {
+        "level": 4,
+        "feat": "squire-of-solamnia"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:knight-of-the-rose"
+    },
+    {
+      "id": "knight-of-the-sword",
+      "name": "Knight of the Sword",
+      "source": "DSotDQ",
+      "prerequisite": "4th level, Squire of Solamnia feat",
+      "requires": {
+        "level": 4,
+        "feat": "squire-of-solamnia"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:knight-of-the-sword"
+    },
+    {
+      "id": "lightly-armored",
+      "name": "Lightly Armored",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:lightly-armored"
+    },
+    {
+      "id": "linguist",
+      "name": "Linguist",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:linguist"
+    },
+    {
+      "id": "lucky",
+      "name": "Lucky",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:lucky"
+    },
+    {
+      "id": "mage-slayer",
+      "name": "Mage Slayer",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:mage-slayer"
+    },
+    {
+      "id": "magic-initiate",
+      "name": "Magic Initiate",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:magic-initiate"
+    },
+    {
+      "id": "martial-adept",
+      "name": "Martial Adept",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:martial-adept"
+    },
+    {
+      "id": "medium-armor-master",
+      "name": "Medium Armor Master",
+      "source": "PHB",
+      "prerequisite": "Proficiency with medium armor",
+      "url": "https://dnd5e.wikidot.com/feat:medium-armor-master"
+    },
+    {
+      "id": "metamagic-adept",
+      "name": "Metamagic Adept",
+      "source": "TCE",
+      "prerequisite": "Spellcasting or Pact Magic feature",
+      "url": "https://dnd5e.wikidot.com/feat:metamagic-adept"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:mobile"
+    },
+    {
+      "id": "moderately-armored",
+      "name": "Moderately Armored",
+      "source": "PHB",
+      "prerequisite": "Proficiency with light armor",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:moderately-armored"
+    },
+    {
+      "id": "mounted-combatant",
+      "name": "Mounted Combatant",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:mounted-combatant"
+    },
+    {
+      "id": "observant",
+      "name": "Observant",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:observant"
+    },
+    {
+      "id": "orcish-fury",
+      "name": "Orcish Fury",
+      "source": "XGE",
+      "prerequisite": "Half-orc",
+      "requires": {
+        "race": [
+          "half-orc"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:orcish-fury"
+    },
+    {
+      "id": "piercer",
+      "name": "Piercer",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:piercer"
+    },
+    {
+      "id": "poisoner",
+      "name": "Poisoner",
+      "source": "TCE",
+      "url": "https://dnd5e.wikidot.com/feat:poisoner"
+    },
+    {
+      "id": "polearm-master",
+      "name": "Polearm Master",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:polearm-master"
+    },
+    {
+      "id": "prodigy",
+      "name": "Prodigy",
+      "source": "XGE",
+      "prerequisite": "Half-elf, half-orc or human",
+      "requires": {
+        "race": [
+          "half-elf",
+          "half-orc",
+          "human"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:prodigy"
+    },
+    {
+      "id": "resilient",
+      "name": "Resilient",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": "any"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:resilient"
+    },
+    {
+      "id": "revenant-blade",
+      "name": "Revenant Blade",
+      "source": "ERLW",
+      "prerequisite": "Elf",
+      "requires": {
+        "race": [
+          "elf"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "DEX",
+          "STR"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:revenant-blade"
+    },
+    {
+      "id": "ritual-caster",
+      "name": "Ritual Caster",
+      "source": "PHB",
+      "prerequisite": "Intelligence or Wisdom 13 or higher",
+      "requires": {
+        "ability": {
+          "any": [
+            "INT",
+            "WIS"
+          ],
+          "min": 13
+        }
+      },
+      "url": "https://dnd5e.wikidot.com/feat:ritual-caster"
+    },
+    {
+      "id": "rune-shaper",
+      "name": "Rune Shaper",
+      "source": "BGG",
+      "url": "https://dnd5e.wikidot.com/feat:rune-shaper"
+    },
+    {
+      "id": "savage-attacker",
+      "name": "Savage Attacker",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:savage-attacker"
+    },
+    {
+      "id": "scion-of-the-outer-planes",
+      "name": "Scion of the Outer Planes",
+      "source": "PS",
+      "url": "https://dnd5e.wikidot.com/feat:scion-of-the-outer-planes"
+    },
+    {
+      "id": "second-chance",
+      "name": "Second Chance",
+      "source": "XGE",
+      "prerequisite": "Halfling",
+      "requires": {
+        "race": [
+          "halfling"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "DEX",
+          "CON",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:second-chance"
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:sentinel"
+    },
+    {
+      "id": "shadow-touched",
+      "name": "Shadow Touched",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:shadow-touched"
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Sharpshooter",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:sharpshooter"
+    },
+    {
+      "id": "shield-master",
+      "name": "Shield Master",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:shield-master"
+    },
+    {
+      "id": "skill-expert",
+      "name": "Skill Expert",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": "any"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:skill-expert"
+    },
+    {
+      "id": "skilled",
+      "name": "Skilled",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:skilled"
+    },
+    {
+      "id": "skulker",
+      "name": "Skulker",
+      "source": "PHB",
+      "prerequisite": "Dexterity 13 or higher",
+      "requires": {
+        "ability": {
+          "any": [
+            "DEX"
+          ],
+          "min": 13
+        }
+      },
+      "url": "https://dnd5e.wikidot.com/feat:skulker"
+    },
+    {
+      "id": "slasher",
+      "name": "Slasher",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:slasher"
+    },
+    {
+      "id": "soul-of-the-storm-giant",
+      "name": "Soul of the Storm Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Storm Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:soul-of-the-storm-giant"
+    },
+    {
+      "id": "spell-sniper",
+      "name": "Spell Sniper",
+      "source": "PHB",
+      "prerequisite": "The ability to cast at least one spell",
+      "url": "https://dnd5e.wikidot.com/feat:spell-sniper"
+    },
+    {
+      "id": "squat-nimbleness",
+      "name": "Squat Nimbleness",
+      "source": "XGE",
+      "prerequisite": "Dwarf or a Small race",
+      "requires": {
+        "race": [
+          "dwarf",
+          "size:Small"
+        ]
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:squat-nimbleness"
+    },
+    {
+      "id": "squire-of-solamnia",
+      "name": "Squire of Solamnia",
+      "source": "DSotDQ",
+      "url": "https://dnd5e.wikidot.com/feat:squire-of-solamnia"
+    },
+    {
+      "id": "strike-of-the-giants",
+      "name": "Strike of the Giants",
+      "source": "BGG",
+      "prerequisite": "Proficiency with any martial weapon",
+      "url": "https://dnd5e.wikidot.com/feat:strike-of-the-giants"
+    },
+    {
+      "id": "strixhaven-initiate",
+      "name": "Strixhaven Initiate",
+      "source": "SCC",
+      "url": "https://dnd5e.wikidot.com/feat:strixhaven-initiate"
+    },
+    {
+      "id": "strixhaven-mascot",
+      "name": "Strixhaven Mascot",
+      "source": "SCC",
+      "prerequisite": "4th level, Strixhaven Initiate feat",
+      "requires": {
+        "level": 4,
+        "feat": "strixhaven-initiate"
+      },
+      "url": "https://dnd5e.wikidot.com/feat:strixhaven-mascot"
+    },
+    {
+      "id": "svirfneblin-magic",
+      "name": "Svirfneblin Magic",
+      "source": "EE",
+      "prerequisite": "Gnome (deep gnome)",
+      "requires": {
+        "race": [
+          "gnome/svirfneblin-deep-gnome"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:svirfneblin-magic"
+    },
+    {
+      "id": "tavern-brawler",
+      "name": "Tavern Brawler",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:tavern-brawler"
+    },
+    {
+      "id": "telekinetic",
+      "name": "Telekinetic",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:telekinetic"
+    },
+    {
+      "id": "telepathic",
+      "name": "Telepathic",
+      "source": "TCE",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:telepathic"
+    },
+    {
+      "id": "tough",
+      "name": "Tough",
+      "source": "PHB",
+      "url": "https://dnd5e.wikidot.com/feat:tough"
+    },
+    {
+      "id": "vigor-of-the-hill-giant",
+      "name": "Vigor of the Hill Giant",
+      "source": "BGG",
+      "prerequisite": "4th level, Strike of the Giants (Hill Strike)",
+      "requires": {
+        "level": 4,
+        "feat": "strike-of-the-giants"
+      },
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "CON",
+          "WIS"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:vigor-of-the-hill-giant"
+    },
+    {
+      "id": "war-caster",
+      "name": "War Caster",
+      "source": "PHB",
+      "prerequisite": "The ability to cast at least one spell",
+      "url": "https://dnd5e.wikidot.com/feat:war-caster"
+    },
+    {
+      "id": "weapon-master",
+      "name": "Weapon Master",
+      "source": "PHB",
+      "abilityIncrease": {
+        "amount": 1,
+        "from": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:weapon-master"
+    },
+    {
+      "id": "wood-elf-magic",
+      "name": "Wood Elf Magic",
+      "source": "XGE",
+      "prerequisite": "Elf (wood elf)",
+      "requires": {
+        "race": [
+          "elf/wood-elf"
+        ]
+      },
+      "url": "https://dnd5e.wikidot.com/feat:wood-elf-magic"
+    }
+  ]
+}

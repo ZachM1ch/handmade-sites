@@ -1,0 +1,146 @@
+# race: firbolg
+## Firbolg Features
+- Ability Score Increase :: Wisdom +2 and Strength +1.
+- Age :: Adulthood around 30; the oldest can live 500 years. Firbolg are long-lived, being humanoids related to the fey.
+- Alignment :: Typically neutral good, as caretakers who follow nature's rhythm. Evil firbolg are rare and usually the sworn enemies of their kind.
+- Size :: 7 to 8 feet tall, 240 to 300 pounds. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Firbolg Magic :: Cast Detect Magic and Disguise Self using Wisdom as the spellcasting ability. After casting either, you can't cast it again with this trait until a short or long rest. The Disguise Self version makes you seem up to 3 feet shorter than normal, to blend in with humans and elves.
+- Hidden Step :: As a bonus action, become invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw. Usable once per short or long rest.
+- Powerful Build :: Counts as one size larger for carrying capacity and for the weight you can push, drag, or lift.
+- Speech of Beast and Leaf :: Communicate in a limited way with beasts and plants, which understand your meaning, though you don't understand them in return. Advantage on Charisma checks to influence them.
+- Languages :: Speak, read, and write Common, Elvish, and Giant.
+
+# race: goblin
+## Goblin Features
+- Ability Score Increase :: Dexterity +2 and Constitution +1.
+- Age :: Adulthood at 8; live up to 60 years.
+- Alignment :: Typically neutral evil, caring only for their own needs. A few may lean good or neutral, but rarely.
+- Size :: 3 to 4 feet tall, 40 to 80 pounds. Size is Small.
+- Speed :: Base walking speed of 30 feet.
+- Darkvision :: See in dim light within 60 feet as if bright, and in darkness as if dim. No color in darkness, only shades of gray.
+- Fury of the Small :: When you damage a creature with an attack or spell and its size is larger than yours, deal extra damage equal to your level. Once used, unavailable until you finish a short or long rest.
+- Nimble Escape :: Take the Disengage or Hide action as a bonus action on each turn.
+- Languages :: Speak, read, and write Common and Goblin.
+## Dankwood Goblin
+- Ability Score Increase :: Dexterity +2 and Wisdom +1.
+- Age :: Adulthood at 8; live up to 60 years.
+- Alignment :: Typically neutral or neutral good. Some mischievous ones are chaotic neutral.
+- Size :: 3 to 4 feet tall, 40 to 80 pounds. Size is Small.
+- Speed :: Base walking speed of 30 feet.
+- Darkvision :: See in dim light within 60 feet as if bright, and in darkness as if dim. No color in darkness, only shades of gray.
+- Speak with Small Beasts :: Through sounds and gestures, communicate simple ideas with Small or smaller beasts. Often keep squirrels, badgers, rabbits, moles, woodpeckers, and other creatures as pets.
+- Nimble Escape :: Take the Disengage or Hide action as a bonus action on each turn.
+- Languages :: Speak, read, and write Common and Goblin.
+
+# race: oni
+## Oni Features
+- Ability Score Increase :: Strength and Constitution each rise by 1.
+- Age :: Oni mature around the same age as humans, then age much more slowly. Most live to about 1000 years.
+- Alignment :: Most oni are naturally evil, and their strong sensitivity to Material Plane temptations often pushes them to steal, fight, and manipulate. Red oni favor simple pleasures and lean chaotic. Blue oni are colder and more calculating and lean lawful. Pale oni stay closer to the spirit world, often working to balance it with the material plane, and lean lawful neutral. Some red or blue oni devote their lives to good, usually under strict moral codes that keep their wild natures in check.
+- Size :: Oni are large, reaching 7 and 8 feet tall at maturity and weighing 280 to 340 pounds. Your size is Medium.
+- Speed :: Your base walking speed is 30 feet.
+- Darkvision :: You see dim light within 60 feet as bright light and darkness as dim light. In darkness, you perceive only shades of gray, not color.
+- Powerful Build :: You count as one size larger for carrying capacity and for the weight you can push, drag, or lift.
+- Yokai Resistance :: Yokai energy gives you resistance to poison damage and advantage on saving throws against being poisoned.
+- Languages :: You can speak, read, and write Common and Giant.
+## Aka Oni (Red Oni)
+- Ability Score Increase :: Dexterity rises by 1.
+- The Revel Continues :: If reduced to 0 hit points but not killed outright, you drop to 1 hit point instead. You can't use this again until you finish a long rest.
+## Ao Oni (Blue Oni)
+- Ability Score Increase :: Intelligence rises by 1.
+- Oni Magic :: You know the dancing lights cantrip. At 3rd level, you can cast charm person once, then must finish a long rest before casting it again. Intelligence is your spellcasting ability for these spells.
+## Shiro Oni (Pale Oni)
+- Ability Score Increase :: Wisdom rises by 1.
+- Spirit Walk :: As an action, you can magically teleport up to 30 feet to an unoccupied space of darkness that you can see. After using it, you must finish a short or long rest before using it again.
+NOTES: Alignment typo "alignments.." on page.
+
+# race: orc
+## Orc Features
+- Ability Score Increase :: Strength rises by 2 and Constitution rises by 1.
+- Age :: Adulthood begins at 12, and lifespan extends up to 50 years.
+- Alignment :: Raiders who see the world as theirs to take, prize strength above all, and hold that the strong should dominate the weak so weakness doesn't spread. Usually chaotic evil.
+- Size :: Typically over 6 feet tall and 230 to 280 pounds. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray.
+- Aggressive :: As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point.
+- Primal Intuition :: Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival.
+- Powerful Build :: Count as one size larger for carrying capacity and for pushing, dragging, or lifting.
+- Languages :: Speak, read, and write Common and Orc.
+## Eberron Orc
+- Ability Score Increase :: Strength rises by 2 and Constitution rises by 1.
+- Age :: Adulthood begins at 12, and lifespan extends up to 50 years.
+- Alignment :: A passionate people shaped by strong emotion and deep faith. Generally chaotic, though any alignment is possible.
+- Size :: Typically over 6 feet tall and 230 to 280 pounds. Size is Medium. Height and weight may be rolled randomly: size modifier = 2d8; height = 5 feet + 4 inches + size modifier in inches; weight in pounds = 175 + (2d6 x size modifier).
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray.
+- Aggressive :: As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point.
+- Powerful Build :: Count as one size larger for carrying capacity and for pushing, dragging, or lifting.
+- Primal Intuition :: Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival.
+- Languages :: Speak, read, and write Common and Orc.
+## Exandria Orc
+- Ability Score Increase :: Strength rises by 2 and Constitution rises by 1.
+- Age :: Adulthood begins at 16, and lifespan extends up to 80 years.
+- Alignment :: Dread a curse of ruin said to plague their race. They lean toward chaos (accepting that fate) or law (rejecting it).
+- Size :: Stand about 8 feet tall with muscular, powerful builds, weighing up to 280 pounds. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray.
+- Aggressive :: As a bonus action, move up to your speed toward a chosen enemy you can see or hear. The move must end closer to that enemy than your starting point.
+- Powerful Build :: Count as one size larger for carrying capacity and for pushing, dragging, or lifting.
+- Primal Intuition :: Proficiency in two chosen skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, and Survival.
+- Languages :: Speak, read, and write Common and Orc.
+## Ixalan Orc
+- Ability Score Increase :: Strength rises by 2 and Constitution rises by 1.
+- Age :: Mature somewhat faster than humans, reaching adulthood around 14. They age noticeably faster and rarely live past 75.
+- Alignment :: Mostly lean chaotic, and many serve on pirate ships that push them toward evil.
+- Size :: Average over 6 feet tall with stocky, strong builds. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Superior vision in dark and dim conditions. See dim light within 60 feet as bright light and darkness as dim light. Color can't be told apart in darkness; only shades of gray.
+- Menacing :: Gain proficiency in Intimidation.
+- Relentless Endurance :: At 0 hit points but not killed outright, drop to 1 hit point instead. Can't use again until a long rest is finished.
+- Savage Attacks :: On a critical hit with a melee weapon attack, roll one of the weapon's damage dice one more time and add it to the critical hit's extra damage.
+- Languages :: Speak, read, and write Common (if it exists in your campaign) and Orc.
+NOTES: Source spells "Orcs" as "Ores" in the Exandria section.
+
+# race: dhampir
+## Dhampir Features
+- Ability Score Increase :: Raise one ability score by 2 and a different one by 1.
+- Physical Enhancement :: Inherited from an undead parent; raise your choice of Strength, Dexterity, or Constitution by 1.
+- Age :: Matures at roughly the human rate, stops aging after maturity, and does not die of old age.
+- Alignment :: Chosen by the individual, but dhampirs easily fall to evil and lean slightly toward chaotic.
+- Size :: Similar to humans in height and build; Medium.
+- Speed :: Base walking speed is 35 feet.
+- Darkvision :: Dim light within 60 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible.
+- Vampiric Bite :: Natural simple melee weapon you're proficient with. Add Constitution modifier to attack and damage rolls. Deals 1d4 piercing on a hit. Advantage on bite attacks while missing half or more of your hit points. On a hit against a non-Construct, non-Undead creature, empower yourself by either regaining hit points equal to the bite's damage or gaining a bonus to your next ability check or attack roll equal to that damage. Uses per long rest equal to your proficiency bonus.
+- Vampiric Gaze :: Cast charm person once via this trait, using Charisma, with no components, requiring the target to see you. Regain use on a short or long rest.
+- Languages :: Speak, read, and write Common plus one language of your choice.
+TABLE hunger d8: Blood; Flesh or raw meat; Cerebral spinal fluid; Esoteric humors; Psychic energy; A color from one's appearance; Dreams; Life energy
+
+# race: dullahan
+## Dullahan Features
+- Ability Score Increase :: Choose two ability scores; each increases by 1.
+- Age :: Physical maturity arrives in the early twenties, but intellectual adulthood comes around 200 years old, similar to elves. Dullahans do not die of old age.
+- Alignment :: Usually neutral, since death comes for everyone.
+- Size :: Heavy build, about a head and a half taller than humans. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Dim light within 60 feet counts as bright light, and darkness counts as dim light. Color is not discernible in darkness, only shades of gray.
+- Fey Ancestry :: Advantage on saving throws against being charmed. Magic cannot put you to sleep.
+- Menacing :: Proficiency in the Intimidation skill.
+- Reaper's Mysticism :: Know and cast toll the dead at will. At 3rd level, cast comprehend languages once with this trait. At 5th level, cast find steed once with this trait. Charisma is the spellcasting ability. All uses regenerate on a long rest.
+- Flaming Skull :: Skull burns with colorful light that does not harm you or your clothes. It can harm others if you allow it, and you can extinguish it at will. A creature burned by it takes 1d4 fire damage.
+- Consecrated Undead :: Take no excess damage from radiant sources, and can enter holy places without harm.
+- Languages :: Speak, read, and write Common, Sylvan, and one language of your choice.
+
+# race: skeleton
+NOTES: Page has no trait list yet (title, images and comments only).
+
+# race: vampire
+## Vampire Features
+- Ability Score Increase :: Charisma increases by 2, and one other score increases by 1.
+- Blood Drinker :: Undead creatures need blood to sustain themselves. You are immune to disease. You don't need to eat or breathe, but you can consume food and drink, which always tastes bland and stale. If you go more than seven days without drinking at least one ration of blood, you gain one level of exhaustion at midnight on that day, removable only by drinking a ration. Drinking one ration removes all exhaustion. Reaching six levels of exhaustion from this trait destroys you.
+- Ration and Pint :: A ration is a vial of roughly 4 ounces, enough to sustain you weekly, though you still feel the urge to drink and may look twitchy or ravenous in battle or while treating a wounded ally. A pint, held in a flask, is a healthy amount that also curbs your less civilized behavior. A ration heals 1d4+1 hit points, and a pint heals 2d4+2 hit points.
+- Blood Connoisseur :: Under Blood Drinker, reaching six exhaustion levels from this trait makes you indefinitely paralyzed instead of destroying you, and you stop gaining exhaustion. Only exposure to a ration's worth of blood removes the paralysis.
+- Superior Darkvision :: Your darkvision range increases to 120 feet.
+- Vampire Fangs & Talons :: Bite damage increases by 1d6 at 5th level (2d6), 11th level (3d6), and 17th level (4d6). Your claws lengthen, and Claws trait damage increases to "1d" (the value is cut off on the page).
+- Shapechanger :: Using an action, you can polymorph into a nightwing bat or back into your true form. In bat form, you can't speak, your walking speed is 10 feet, and your flying speed is 90 feet. Other stats stay the same except size and speed. Worn items transform with you, carried items don't, and you revert to true form if you die.
+NOTES: No Age, Alignment, Size, Speed or Languages on the page. Claws damage cut off at "1d". References Bite and Claws traits that the page doesn't define.

@@ -1,0 +1,146 @@
+# race: khenra
+## Khenra Features
+- Ability Score Increase :: Dexterity increases by 2 and Strength increases by 1.
+- Age :: Khenra reach adulthood in their early teens. Initiates are usually the youngest in a crop and finish the trials by their late teens. Even without a violent death, they rarely live past 60.
+- Alignment :: Most khenra lean chaotic. They have no particular inclination toward good or evil.
+- Size :: Similar builds to humans. Size is Medium.
+- Speed :: Base walking speed is 35 feet.
+- Khenra Weapon Training :: Proficiency with the khopesh, spear, and javelin.
+- Khenra Twins :: If your twin is alive and you can see them, whenever you roll a 1 on an attack roll, ability check, or saving throw, you can reroll and must use the new roll. If your twin is dead, or you were born without one, you can't be frightened.
+- Languages :: Can speak, read, and write Common and Khenra.
+
+# race: leonin
+## Leonin Features
+- Ability Score Increase :: Constitution +2 and Strength +1.
+- Age :: Leonin mature and age at about the same rate as humans.
+- Alignment :: Leonin tend toward good alignments. Those focused on pride lean toward lawful good.
+- Size :: Typically over 6 feet tall, with some over 7 feet. Size is Medium.
+- Speed :: Base walking speed is 35 feet.
+- Darkvision :: See in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light. Cannot discern color in darkness, only shades of gray.
+- Claws :: Natural weapons usable for unarmed strikes. On a hit, deal slashing damage equal to 1d4 + Strength modifier.
+- Hunter's Instincts :: Proficiency in one skill of your choice: Athletics, Intimidation, Perception, or Survival.
+- Daunting Roar :: Bonus action. Creatures of your choice within 10 feet that can hear you must succeed on a Wisdom saving throw or become frightened of you until the end of your next turn. Save DC = 8 + proficiency bonus + Constitution modifier. Once used, cannot be used again until you finish a short or long rest.
+- Languages :: Speak, read, and write Common and Leonin.
+
+# race: loxodon
+## Loxodon Features
+- Ability Score Increase :: Constitution increases by 2, and Wisdom increases by 1.
+- Age :: Loxodons mature at the same rate as humans, but their people consider them mature at 60 years old. Lifespan can be as long as 450 years.
+- Alignment :: Most Loxodons are lawful. They also tend to be good.
+- Size :: Loxodons are between 7 and 8 feet (≈2.5 meters) tall and weigh between 300 (130kg) and 400 pounds (181kg). Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Powerful Build :: Counts as one size larger when determining carrying capacity and the weight you can push, drag, or lift.
+- Loxodon Serenity :: Advantage against being charmed or frightened.
+- Natural Armour :: Thick, leathery skin. When not wearing armor, AC is 12 + Constitution modifier. Natural armor can be used to determine AC if the worn armor would give a lower AC. A shield's benefits apply as normal while using natural armor.
+- Trunk :: Can grasp things and use as a snorkel. Reach of 5 feet. Can lift a number of pounds equal to five times Strength score. Simple tasks: lift, drop, hold, push, or pull an object or creature; open or close a door or container; grapple someone; or make an unarmed strike. The DM might allow other simple tasks. Cannot wield weapons or shields, or do anything requiring manual precision, such as using tools or magic items or performing somatic spell components.
+- Keen Smell :: Thanks to the sensitive trunk, advantage on Wisdom (Perception), Wisdom (Survival), and Intelligence (Investigation) checks that involve smell.
+- Languages :: Can speak, read, and write Common and Loxodon.
+
+# race: nekomimi
+## Nekomimi Features
+- Ability Score Increase :: Dexterity +2.
+- Age :: Ages like a human, lives up to 120 years, with rare individuals reaching 150.
+- Alignment :: Domestic nekos lean neutral, Wild nekos lean chaotic, and both are rarely evil.
+- Size :: Small or Medium, slightly taller than dwarves.
+- Speed :: Base walking speed 30 feet.
+- Darkvision :: 60 feet. Dim light counts as bright and darkness counts as dim. No color in darkness, only shades of gray.
+- Great Flexibility :: Proficient in Acrobatics.
+- Naturally Graceful :: While unarmored or in light armor, halve falling damage and always land on your feet.
+- Languages :: Common plus one language of your choice. Speak, read, and write.
+- Subrace :: Choose Domestic or Wild.
+## Domestic
+- Ability Score Increase :: Charisma +1.
+- Domesticated Skills :: Proficient in one tool of your choice.
+- Civilized Lurker :: Advantage on Dexterity (Stealth) checks in urban environments.
+## Wild
+- Ability Score Increase :: Wisdom +1.
+- Fleet of Foot :: Base walking speed becomes 35 feet.
+- Connection :: Proficient in History.
+
+# race: otterfolk
+## Otterfolk Features
+- Ability Score Increase :: Strength and Intelligence each increase by 1.
+- Age :: Maturity at 2 years old; maximum lifespan of 60 years.
+- Alignment :: Usually neutral, though lawful or chaotic is not unusual.
+- Size :: Typically 2 to 3 feet tall; size is Small.
+- Speed :: Base walking speed of 25 feet and swim speed of 30 feet.
+- Darkvision :: Sees dim light within 60 feet as bright light and darkness as dim light; in darkness, only shades of gray.
+- Otter Resilience :: Advantage on Constitution saving throws against magic and against being poisoned.
+- Hold Breath :: Can hold breath for up to 1 hour.
+- Languages :: Speaks Common and Halfling.
+- Subrace :: Must choose Builder, Fighter, or Fisher.
+## Builder
+- Ability Score Increase :: Constitution increases by 1.
+- Hard Worker :: Advantage on Constitution saving throws against exhaustion.
+- Natural Artisan :: Proficient with one artisan's tool of your choice.
+## Fighter
+- Ability Score Increase :: Strength increases by 1.
+- Claws :: Unarmed strikes may deal slashing damage equal to 1d4 plus Strength modifier instead of normal bludgeoning damage.
+- Natural Athlete :: Proficient in the Athletics skill.
+## Fisher
+- Ability Score Increase :: Dexterity increases by 1.
+- Fast Swimmer :: Swim speed increases by 10 feet.
+- Survivor's Instinct :: Advantage on Wisdom (Survival) checks made in naturally-occurring rivers, streams, and lakes.
+
+# race: shifter
+## Shifter Features
+- Ability Score Increase :: Dexterity +1.
+- Age :: Reach adulthood at 10; rarely live past 70.
+- Alignment :: Lean neutral, focused on survival; a love of freedom can push toward chaotic.
+- Size :: 5 to nearly 7 feet tall by subrace; Medium.
+- Speed :: Base walking speed 30 feet.
+- Darkvision :: See dim light within 60 feet as bright, darkness as dim; only shades of gray in darkness.
+- Keen Senses :: Proficient in Perception.
+- Shifting :: Bonus action for a bestial form lasting 1 minute, until death, or until reverted by bonus action. Gain temporary HP equal to level + Constitution modifier (minimum 1). Gain subrace benefits. Usable once per short or long rest.
+- Languages :: Read and write Common plus one language of choice.
+## Beasthide
+- Ability Score Increase :: Constitution +2.
+- Tough :: Proficient in Athletics.
+- Shifting Feature :: Each shift grants 1d6 extra temporary HP; while shifted, +1 bonus to AC.
+## Longtooth
+- Ability Score Increase :: Strength +2.
+- Fierce :: Proficient in Intimidation.
+- Shifting Feature :: While shifted, bonus action unarmed strike with fangs. On a hit, deal 1d6 + Strength modifier piercing damage instead of bludgeoning.
+## Swiftstride
+- Ability Score Increase :: Dexterity +1 and Charisma +1.
+- Graceful :: Proficient in Acrobatics.
+- Swift Stride :: Walking speed +5 feet.
+- Shifting Feature :: While shifted, walking speed +5 more feet. Reaction to move up to 10 feet when an enemy ends its turn within 5 feet; this movement provokes no opportunity attacks.
+## Wildhunt
+- Ability Score Increase :: Wisdom +2.
+- Natural Tracker :: Proficient in Survival.
+- Mark the Scent :: Bonus action to mark a visible creature within 10 feet. Until your next long rest, double proficiency bonus on checks to find it and always know its location within 60 feet. Reusable after a short or long rest.
+- Shifting Feature :: While shifted, advantage on Wisdom checks.
+## Cliffwalk (UA)
+- Ability Score Increase :: Dexterity +1.
+- Shifting Feature :: While shifting, climb speed 30 feet.
+## Razorclaw (UA)
+- Ability Score Increase :: Dexterity +1.
+- Shifting Feature :: While shifting, bonus action unarmed strike using Dexterity for attack and damage bonus, dealing slashing damage.
+
+# race: tabaxi
+## Tabaxi Features
+- Ability Score Increase :: Dexterity rises by 2 and Charisma rises by 1.
+- Age :: Lifespan matches humans.
+- Alignment :: Usually chaotic, since impulse and whim guide choices. Rarely evil, with curiosity more often than greed or dark motives behind them.
+- Size :: Taller on average than humans and slender. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Sees in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light. Cannot discern color in darkness, only shades of gray.
+- Feline Agility :: When you move on your turn in combat, you can double your speed until the end of that turn. After use, it returns only once you move 0 feet on one of your turns.
+- Cat's Claws :: Climbing speed is 20 feet. Claws are natural weapons for unarmed strikes, dealing 1d4 + Strength modifier slashing damage on a hit instead of bludgeoning.
+- Cat's Talent :: Proficiency in Perception and Stealth.
+- Languages :: Speak, read, and write Common plus one other language of your choice.
+NOTES: Source has "tum" for "turn".
+
+# race: rabbitfolk
+## Rabbitfolk Features
+- Ability Score Increase :: Raise one ability score by 2 and a different one by 1.
+- Type :: Humanoid.
+- Size :: Medium or Small, chosen when you gain the race.
+- Speed :: Walking speed of 30 feet.
+- Hare-Trigger :: Add your proficiency bonus to initiative rolls.
+- Leporine Senses :: Proficiency in the Perception skill.
+- Lucky Footwork :: After failing a Dexterity saving throw, use your reaction to roll a d4 and add it to the result, which may turn the failure into a success.
+- Rabbit Hop :: Once per turn, when you walk at least 5 feet, you can hop: roll a d12 and move that many feet in a direction you choose. The extra distance costs no movement, but you can hop only if your speed isn't 0.
+- Languages :: Speak, read, and write Common plus one other language you and your DM agree is appropriate.
+NOTES: No Age or Alignment on the page.

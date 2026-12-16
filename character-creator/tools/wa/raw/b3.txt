@@ -1,0 +1,174 @@
+# race: half-elf
+## Half-Elf Features
+- Ability Score Increase :: Charisma rises by 2, and two other ability scores of your choice each rise by 1.
+- Age :: Adulthood starts at 20, about the same pace as humans. Half-elves often live beyond 180 years.
+- Alignment :: Like elves, they prize personal freedom and creative expression and don't seek to lead or follow. They chafe at rules and resent demands, and they can be unreliable or unpredictable. Good and evil appear in equal numbers among them, as among humans.
+- Size :: Roughly human-sized, 5 to 6 feet tall. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: You see dim light within 60 feet as if it were bright light, and darkness as if it were dim light. In darkness you perceive only shades of gray, not color.
+- Fey Ancestry :: You have advantage on saving throws against being charmed, and magic can't put you to sleep.
+- Languages :: You can read, speak, and write Common, Elven, and one language of your choice.
+- Half-Elf Versatility :: Choose one of the following traits.
+- Skill Versatility (General) :: You gain proficiency in two skills of your choice.
+- Elf Weapon Training (High or Wood Elf Heritage) :: You're proficient with the longsword, shortsword, shortbow, and longbow.
+- Cantrip (High Elf Heritage) :: You know one wizard-list cantrip of your choice. Intelligence is your spellcasting ability for it.
+- Fleet of Foot (Wood Elf Heritage) :: Base walking speed increases to 35 feet.
+- Mask of the Wild (Wood Elf Heritage) :: You can try to hide when only lightly obscured by foliage, heavy rain, falling snow, mist, or similar natural phenomena.
+- Drow Magic (Dark Elf Heritage) :: You know Dancing Lights. At 3rd level you can cast Faerie Fire once, recharging on a long rest. At 5th level you can cast Darkness once, recharging on a long rest. Charisma is your spellcasting ability for these.
+- Swim Speed (Sea Elf Heritage) :: Swimming speed is 30 feet.
+NOTES: Versatility options are pick-one.
+
+# race: half-orc
+## Half-Orc Features
+- Ability Score Increase :: Strength rises by 2 and Constitution rises by 1.
+- Age :: Half-orcs reach adulthood around 14, earlier than humans. They age faster and rarely exceed 75 years.
+- Alignment :: They lean toward chaos from their orc parents and are not strongly good. Those raised among orcs who stay there are usually evil.
+- Size :: Larger and bulkier than humans, roughly 5 to over 6 feet tall. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Within 60 feet, dim light counts as bright light and darkness counts as dim light. In darkness you see only shades of gray, not color.
+- Menacing :: Proficiency in the Intimidation skill.
+- Relentless Endurance :: At 0 hit points but not killed outright, you drop to 1 hit point instead. You can't use this again until you finish a long rest.
+- Savage Attacks :: On a critical hit with a melee weapon attack, roll one of the weapon's damage dice one additional time and add it to the critical hit's extra damage.
+- Languages :: Speak, read, and write Common and Orc. Orc is harsh with hard consonants, has no script of its own, and is written in the Dwarvish script.
+
+# race: dwarf
+## Dwarf Features
+- Ability Score Increase :: Constitution rises by 2.
+- Age :: Dwarves mature at the same pace as humans but count as young until 50. They live about 350 years on average.
+- Alignment :: Most are lawful and value a well-ordered society. They also lean good, with a strong sense of fair play and a belief that everyone deserves a share in a just order's benefits.
+- Size :: Between 4 and 5 feet tall, averaging about 150 pounds. Size is Medium.
+- Speed :: Base walking speed is 25 feet. Heavy armor does not reduce it.
+- Darkvision :: Dim light within 60 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible, not color.
+- Dwarven Resilience :: Advantage on saving throws against poison, and resistance to poison damage.
+- Dwarven Combat Training :: Proficient with the battleaxe, handaxe, light hammer, and warhammer.
+- Tool Proficiency :: Proficient with one set of artisan's tools of choice: smith's tools, brewer's supplies, or mason's tools.
+- Stonecunning :: On Intelligence (History) checks about the origin of stonework, you are proficient in History and add double your proficiency bonus instead of the normal bonus.
+- Languages :: Speak, read, and write Common and Dwarvish. Dwarvish's hard consonants and guttural sounds carry over into any other language a dwarf speaks.
+## Hill Dwarf
+- Ability Score Increase :: Wisdom rises by 1.
+- Dwarven Toughness :: Hit point maximum rises by 1, and rises by 1 more each time you gain a level.
+## Mountain Dwarf
+- Ability Score Increase :: Strength rises by 2.
+- Dwarven Armor Training :: Proficient with light and medium armor.
+## Duergar (Gray Dwarf)
+- Ability Score Increase :: Strength rises by 1.
+- Superior Darkvision :: Dim light within 120 feet counts as bright light, and darkness counts as dim light. In darkness, only shades of gray are discernible, not color.
+- Duergar Resilience :: Advantage on saving throws against illusions, and against being charmed or paralyzed.
+- Duergar Magic :: At 3rd level, cast Enlarge/Reduce on yourself once, using only the enlarge option. At 5th level, cast Invisibility on yourself once. Neither needs material components, and neither can be cast in direct sunlight, though sunlight does not affect them once cast. Both recharge on a long rest. Intelligence is the spellcasting ability.
+- Sunlight Sensitivity :: Disadvantage on sight-based attack rolls and Wisdom (Perception) checks when you, your attack's target, or whatever you are perceiving is in direct sunlight.
+
+# race: elf
+## Elf Features
+- Ability Score Increase :: Dexterity increases by 2.
+- Age :: Adulthood is claimed around age 100; lifespan can reach 750 years.
+- Alignment :: Leans toward gentle chaos, values freedom, and is usually good. Drow are more often evil.
+- Size :: Medium, with a slender build, roughly under 5 to over 6 feet tall.
+- Speed :: Base walking speed is 30 feet.
+- Darkvision :: Sees dim light within 60 feet as bright light and darkness as dim light. Colors can't be discerned in darkness.
+- Fey Ancestry :: Advantage on saving throws against being charmed. Magic can't put you to sleep.
+- Trance :: No sleep. Four hours of daily meditation gives the benefit of 8 hours of human sleep.
+- Keen Senses :: Proficiency in the Perception skill.
+- Languages :: Can speak, read, and write Common and Elven.
+## Dark Elf
+- Ability Score Increase :: Charisma increases by 1.
+- Superior Darkvision :: Darkvision range is 120 feet instead of 60.
+- Sunlight Sensitivity :: Disadvantage on sight-based attack rolls and Wisdom (Perception) checks when you, your target, or what you're perceiving is in direct sunlight.
+- Drow Magic :: Knows the Dancing Lights cantrip. At 3rd level, casts Faerie Fire once per long rest. At 5th level, casts Darkness once per long rest. Charisma is the spellcasting ability.
+- Drow Weapon Training :: Proficiency with rapiers, shortswords, and hand crossbows.
+## High Elf
+- Ability Score Increase :: Intelligence increases by 1.
+- Cantrip :: Knows one Wizard cantrip of your choice. Intelligence is the spellcasting ability for it.
+- Elf Weapon Training :: Proficiency with the longsword, shortsword, shortbow, and longbow.
+- Extra Language :: Can read, speak, and write one additional language of your choice.
+## Sea Elf
+- Ability Score Increase :: Constitution increases by 1.
+- Sea Elf Training :: Proficiency with the spear, trident, light crossbow, and net.
+- Child of the Sea :: Swimming speed of 30 feet, and can breathe both air and water.
+- Friend of the Sea :: Uses gestures and sounds to convey simple ideas to beasts with an innate swimming speed.
+- Languages :: Can speak, read, and write Aquan.
+## Wood Elf
+- Ability Score Increase :: Wisdom increases by 1.
+- Elf Weapon Training :: Proficiency with the longsword, shortsword, shortbow, and longbow.
+- Fleet of Foot :: Base walking speed increases to 35 feet.
+- Mask of the Wild :: Can attempt to hide when only lightly obscured by foliage, heavy rain, falling snow, mist, or similar natural phenomena.
+## Shadar-Kai
+- Ability Score Increase :: Constitution increases by 1.
+- Necrotic Resistance :: Resistance to necrotic damage.
+- Blessing of the Raven Queen :: As a bonus action, teleport up to 30 feet to an unoccupied visible space. Usable again after a long rest. At 3rd level, gain resistance to all damage when teleporting, lasting until the start of your next turn, and appear ghostly and translucent during that time.
+NOTES: Page typo "onceand" in the Darkness line.
+
+# race: gnome
+## Gnome Features
+- Ability Score Increase :: Intelligence score increases by 2.
+- Age :: Gnomes mature at the same rate as humans and usually settle into adult life around 40. They live 350 years on average, and reaching 500 is not too uncommon.
+- Alignment :: Generally Good. Law-leaning gnomes are sages, engineers, researchers, scholars, investigators, or inventors. Chaos-leaning gnomes are often minstrels, tricksters, wanderers, or fanciful jewelers. Gnomes are light-hearted, and tricksters favor harmless pranks over vicious schemes.
+- Size :: 3 to 4 feet tall and about 40 pounds. Size is Small.
+- Speed :: Base walking speed is 25 feet.
+- Darkvision :: Dim light within 60 feet is seen as bright light, and darkness is seen as dim light. Colors can't be discerned in darkness, only shades of gray.
+- Gnome Cunning :: Advantage on Intelligence, Wisdom, and Charisma saves against magic.
+- Languages :: Read, speak, and write Common and Gnomish.
+## Forest Gnome
+- Ability Score Increase :: Dexterity score increases by 1.
+- Natural Illusionist :: Know the Minor Illusion cantrip. Intelligence is the spellcasting modifier for it.
+- Speak with Small Beasts :: Through sound and gestures, communicate simple ideas with Small or smaller beasts.
+## Rock Gnome
+- Ability Score Increase :: Constitution score increases by 1.
+- Artificer's Lore :: On Intelligence (History) checks related to magical, alchemical, or technological items, add twice your proficiency bonus instead of any other proficiency bonus that applies.
+- Tinker :: Proficiency with artisan tools (tinker's tools). Spend 1 hour and 10 gp of materials to build a Tiny clockwork device (AC 5, 1 hp). It stops working after 24 hours unless you spend 1 hour repairing it, or when you use your action to dismantle it, which lets you reclaim the materials. Up to three devices can be active at once. Choose one option when creating a device: Clockwork Toy (a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier; when placed on the ground, it moves 5 feet across the ground on each of your turns in a random direction and makes noises suited to the creature it represents), Fire Starter (produces a miniature flame to light a candle, torch, or campfire; using it requires your action), or Music Box (when opened, plays a single song at a moderate volume; it stops at the song's end or when closed).
+## Svirfneblin (Deep Gnome)
+- Ability Score Increase :: Dexterity score increases by 1.
+- Superior Darkvision :: Darkvision has a radius of 120 feet.
+- Stone Camouflage :: Advantage on Dexterity (stealth) checks to hide in rocky terrain.
+NOTES: Tinker also has a paragraph letting the DM allow other similar objects; device options folded into Tinker.
+
+# race: halfling
+## Halfling Features
+- Ability Score Increase :: Your Dexterity score increases by 2.
+- Age :: A halfling reaches adulthood at 20 and generally lives into the middle of their second century.
+- Alignment :: Most halflings are lawful good. They are good-hearted and kind, hate to see others in pain, and have no tolerance for oppression. They are also orderly and traditional, leaning on their community and the old ways.
+- Size :: Halflings average about 3 feet tall and weigh about 40 pounds. Your size is small.
+- Speed :: Your base walking speed is 25 feet.
+- Lucky :: When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die. You must use the new result, even if it is a 1.
+- Brave :: You have advantage on saving throws against being frightened.
+- Nimble :: You can move through the space of any creature that is of a size larger than yours.
+- Languages :: You can speak, read, and write Common and Halfling.
+## Lightfoot Halfling
+- Ability Score Increase :: Your Charisma score increases by 1.
+- Naturally Stealthy :: You can attempt to hide even when you are only obscured by a creature that is at least one size larger than you.
+## Stout Halfling
+- Ability Score Increase :: Your Constitution score increases by 1.
+- Stout Resilience :: You have advantage on saving throws against poison, and you have resistance to poison damage.
+## Ghostwise Halfling
+- Ability Score Increase :: Your Wisdom score increases by 1.
+- Silent Speech :: You can speak telepathically to any creature within 30 feet of you. The creature understands you only if the two of you share a language. You can speak telepathically in this way to one creature at a time.
+## Lotusden Halfling
+- Ability Score Increase :: Your Wisdom score increases by 1.
+- Children of the Woods :: You know the Druidcraft cantrip. At 3rd level, you can cast Entangle once per long rest. At 5th level, you can cast Spike Growth once per long rest. These spells don't require the material components normally required. Wisdom is your spellcasting ability for these spells.
+- Timberwalk :: Ability checks made to track you are at disadvantage, and you can move through difficult terrain made of non-magical plants and overgrowth without expending extra movement.
+
+# race: human
+## Human Features
+- Age :: Adulthood starts in the late teens; lifespan is under a century.
+- Alignment :: No default alignment tendency; both the best and worst people come from this group.
+- Size :: Height ranges from about 5 feet to over 6 feet. Size is Medium regardless.
+- Speed :: Base walking speed is 30 feet.
+- Languages :: Know Common plus one extra language of your choice. Humans often pick up other peoples' tongues, including obscure dialects, and mix foreign words into speech.
+## Standard Human
+- Ability Score Increase :: Each of your ability scores rises by 1.
+## Variant Human
+- Ability Score Increase :: Two different ability scores of your choice each rise by 1.
+- Skills :: Gain proficiency in one skill of your choice.
+- Feat :: Gain one feat of your choice.
+
+# race: kalashtar
+## Kalashtar Features
+- Ability Score Increase :: Wisdom increases by 2 and Charisma increases by 1.
+- Age :: Kalashtar mature physically at the same rate as humans and have similar lifespans.
+- Alignment :: The noble spirit bound to a kalashtar pushes it toward lawful and good conduct. Most blend strong self-discipline with compassion for all sentient beings, but some resist that influence.
+- Size :: Kalashtar are built like humans but are usually a few inches taller. Size is Medium.
+- Speed :: Base walking speed is 30 feet.
+- Dual Mind :: Advantage on all Wisdom saving throws.
+- Mental Discipline :: Resistance to psychic damage.
+- Mind Link :: Telepathically speak to any creature you can see within 10 times your level in feet. Shared language isn't needed, but the creature must understand at least one language. Using this trait as an action, you can let one visible creature within range speak telepathically with you for 1 hour or until you end it as an action. Giving it to one creature removes it from another.
+- Severed from Dreams :: Kalashtar sleep but don't connect to the plane of dreams. You're immune to spells and effects requiring you to dream, such as Dream, but not to those that put you to sleep, such as Sleep.
+- Languages :: Read and write Common and one other language of your choice.
