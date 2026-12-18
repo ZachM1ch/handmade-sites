@@ -110,7 +110,7 @@
         "order"
       ],
       "blurb": "Sample god with one parent.",
-      "images": [],
+      "images": []
     },
     {
       "id": "euphram",
@@ -126,7 +126,7 @@
         "light"
       ],
       "blurb": "Sample god with two parents, one of whom isn't a god in this file (written as plain text).",
-      "images": [],
+      "images": []
     },
     {
       "id": "fiori",
@@ -144,7 +144,7 @@
 		  "twilight"
       ],
       "blurb": "Sample god.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "iszara",
@@ -159,7 +159,7 @@
         "temptest"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
     {
       "id": "mercedes",
@@ -173,7 +173,7 @@
         "twilight"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "mirah",
@@ -189,7 +189,7 @@
         "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "ronas",
@@ -203,7 +203,7 @@
         "strength"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 
 	 {
@@ -218,7 +218,7 @@
 		  "strength"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "forlow",
@@ -232,7 +232,7 @@
 		  "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "metiphes",
@@ -248,7 +248,7 @@
         "tempest"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "milo",
@@ -262,7 +262,7 @@
 		  "mind"
 		],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "pajoras",
@@ -276,7 +276,7 @@
 		  "life"
       ],
       "blurb": "Sample god with three parents and no titles to.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "rebah",
@@ -290,7 +290,7 @@
 		  "trickery"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 
 	 {
@@ -305,7 +305,7 @@
 		  "tempest"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "otemis",
@@ -319,7 +319,7 @@
 		  "trickery"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "ruphus",
@@ -333,7 +333,7 @@
 		  "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "toara",
@@ -347,7 +347,7 @@
 		  "peace"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 
 	 {
@@ -363,7 +363,7 @@
         "twilight"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "beaut",
@@ -377,7 +377,7 @@
 		  "knowledge"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "belladonna",
@@ -391,7 +391,7 @@
 		  "light"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "heon",
@@ -405,7 +405,7 @@
 		  "order"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "kalden",
@@ -419,7 +419,7 @@
 		  "peace"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "salorni",
@@ -434,7 +434,7 @@
         "strength"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     },
 	 {
       "id": "walanai",
@@ -448,7 +448,7 @@
 		  "twilight"
       ],
       "blurb": "Sample god with three parents and no titles.",
-      "images": [],
+      "images": []
     }
   ]
 }
