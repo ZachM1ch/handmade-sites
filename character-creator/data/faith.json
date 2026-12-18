@@ -57,117 +57,398 @@
   },
   "pantheons": [
     {
-      "id": "tide-court",
-      "name": "The Tide Court",
-      "blurb": "Sample pantheon. Replace with your own.",
-      "sample": true
+      "id": "the-eight",
+      "name": "The Eight",
+      "blurb": "The first eight gods."
     },
     {
-      "id": "hollow-saints",
-      "name": "The Hollow Saints",
-      "blurb": "Sample pantheon. Replace with your own.",
-      "sample": true
+      "id": "the-pure",
+      "name": "The Pure",
+      "blurb": "The gods embodying concept."
+    },
+	 {
+      "id": "the-emotions",
+      "name": "The Emotions",
+      "blurb": "The gods embodying emotion."
+    },
+	 {
+      "id": "the-skilled",
+      "name": "The Skilled",
+      "blurb": "The gods embodying ability."
     }
   ],
   "gods": [
     {
-      "id": "maresh",
-      "name": "Maresh",
+      "id": "Dakhelia",
+      "name": "Dakhelia",
       "titles": [
-        "The Deep Mother",
-        "She Who Remembers"
+        "Goddess of Souls and Peace"
       ],
-      "parents": [],
-      "pantheon": "tide-court",
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
       "alignment": "n",
       "domains": [
-        "life",
-        "tempest",
-        "nature"
+        "death",
+        "grave",
+        "peace"
       ],
       "blurb": "Sample god with no parents. Replace this text with your own.",
-      "images": [],
-      "sample": true
+      "images": []
     },
     {
-      "id": "ovel",
-      "name": "Ovel",
+      "id": "dorhmaia-alra",
+      "name": "Dorhmaia Alra",
       "titles": [
-        "The Lantern-Keeper"
+        "God of Vode, Knowledge and Sanity"
       ],
-      "parents": [
-        "maresh"
-      ],
-      "pantheon": "tide-court",
+      "parents": [],
+      "pantheon": "the-eight",
       "alignment": "lg",
       "domains": [
-        "light",
-        "order",
-        "peace"
+        "arcana",
+        "knowledge",
+        "order"
       ],
       "blurb": "Sample god with one parent.",
       "images": [],
-      "sample": true
     },
     {
-      "id": "siskra",
-      "name": "Siskra",
+      "id": "euphram",
+      "name": "Euphram",
       "titles": [
-        "The Undertow"
+        "God of the Sky and the Sun"
       ],
-      "parents": [
-        "maresh",
-        "The Nameless Dark"
-      ],
-      "pantheon": "tide-court",
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
       "alignment": "ce",
       "domains": [
-        "tempest",
-        "trickery",
-        "death"
+        "grave",
+        "light"
       ],
       "blurb": "Sample god with two parents, one of whom isn't a god in this file (written as plain text).",
       "images": [],
-      "sample": true
     },
     {
-      "id": "brother-ash",
-      "name": "Brother Ash",
+      "id": "fiori",
+      "name": "Fiori",
       "titles": [
-        "Keeper of the Last Fire",
-        "The Patient Smith"
+        "Goddess of Kadamir, the Unknown, and Insanity"
       ],
       "parents": [],
-      "pantheon": "hollow-saints",
+      "pantheon": "the-eight",
       "alignment": "ln",
       "domains": [
-        "grave",
-        "forge",
-        "knowledge"
+        "blood",
+        "mind",
+        "trickery",
+		  "twilight"
       ],
       "blurb": "Sample god.",
       "images": [],
-      "sample": true
     },
-    {
-      "id": "quiet-child",
-      "name": "The Quiet Child",
-      "titles": [],
-      "parents": [
-        "ovel",
-        "siskra",
-        "brother-ash"
-      ],
-      "pantheon": "hollow-saints",
+	 {
+      "id": "iszara",
+      "name": "Iszara",
+      "titles": ["Goddess of the Seas and Exploration"],
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
       "alignment": "cn",
       "domains": [
-        "twilight",
-        "trickery",
-        "arcana"
+        "arcana",
+        "arctic",
+        "temptest"
       ],
       "blurb": "Sample god with three parents and no titles.",
       "images": [],
-      "sample": true
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes",
+      "titles": ["Goddess of the Sky and the Night"],
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
+      "alignment": "cn",
+      "domains": [
+        "grave",
+        "twilight"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "mirah",
+      "name": "Mirah",
+      "titles": ["Goddess of the Frost and Death"],
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
+      "alignment": "cn",
+      "domains": [
+        "arctic",
+		  "death",
+        "tempest",
+        "war"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "ronas",
+      "name": "Ronas",
+      "titles": ["God of "],
+      "parents": ["dorhmaia-alra", "fiori"],
+      "pantheon": "the-eight",
+      "alignment": "cn",
+      "domains": [
+        "forge",
+        "strength"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+
+	 {
+      "id": "ezuvia",
+      "name": "Ezuvia",
+      "titles": ["Goddess of the Wilds and Instinct"],
+      "parents": ["ronas", "mirah"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "nature",
+		  "strength"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "forlow",
+      "name": "Forlow",
+      "titles": ["God of Strength and Power"],
+      "parents": ["euphram", "mercedes"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "strength",
+		  "war"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "metiphes",
+      "name": "Metiphes",
+      "titles": ["Goddess of the Sands and Loneliness"],
+      "parents": ["ronas"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "forge",
+		  "light",
+        "nature",
+        "tempest"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "milo",
+      "name": "Milo",
+      "titles": ["God of the Harvest and Fortune"],
+      "parents": ["Ronas", "Mirah"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "nature",
+		  "mind"
+		],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "pajoras",
+      "name": "Pajoras",
+      "titles": ["Goddess of Love and Fertility"],
+      "parents": ["euphram", "mercedes"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "beauty",
+		  "life"
+      ],
+      "blurb": "Sample god with three parents and no titles to.",
+      "images": [],
+    },
+	 {
+      "id": "rebah",
+      "name": "Rebah",
+      "titles": ["Goddess of Lust and Deceit"],
+      "parents": ["iszara", "mirah"],
+      "pantheon": "the-pure",
+      "alignment": "cn",
+      "domains": [
+        "beauty",
+		  "trickery"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+
+	 {
+      "id": "eo",
+      "name": "Eo",
+      "titles": ["God of Despair and Regret"],
+      "parents": ["ruphus, otemis"],
+      "pantheon": "the-emotions",
+      "alignment": "cn",
+      "domains": [
+        "order",
+		  "tempest"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "otemis",
+      "name": "Otemis",
+      "titles": ["God of Jealousy and Greed"],
+      "parents": ["forlow", "rebah"],
+      "pantheon": "the-emotions",
+      "alignment": "cn",
+      "domains": [
+        "blood",
+		  "trickery"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "ruphus",
+      "name": "Ruphus",
+      "titles": ["God of Hatred and Pride"],
+      "parents": ["forlow", "rebah"],
+      "pantheon": "the-emotions",
+      "alignment": "cn",
+      "domains": [
+        "death",
+		  "war"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "toara",
+      "name": "Toara",
+      "titles": ["Goddess Happiness and Kindness"],
+      "parents": ["ruphus", "otemis"],
+      "pantheon": "the-emotions",
+      "alignment": "cn",
+      "domains": [
+        "life",
+		  "peace"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+
+	 {
+      "id": "apolopa",
+      "name": "Apolopa",
+      "titles": ["God of Music and Dexterity"],
+      "parents": ["dakhelia", "ezuvia"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "death",
+		  "peace",
+        "twilight"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "beaut",
+      "name": "Beaut",
+      "titles": ["Goddess Magic and Wisdom"],
+      "parents": ["dakhelia", "forlow"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "arcana",
+		  "knowledge"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "belladonna",
+      "name": "Belladonna",
+      "titles": ["Goddess of Medicine and Generosity"],
+      "parents": ["dakhelia", "pajoras"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "life",
+		  "light"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "heon",
+      "name": "Heon",
+      "titles": ["God of Humanity and Justice"],
+      "parents": ["salorni", "kalden"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "mind",
+		  "order"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "kalden",
+      "name": "Kalden",
+      "titles": ["God of Humility and Safety"],
+      "parents": ["beaut", "apolopa"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "order",
+		  "peace"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "salorni",
+      "name": "Sa'Lorni",
+      "titles": ["Goddess of Construction and Resourcefulness"],
+      "parents": ["belladonna", "dakhelia"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "knowledge",
+		  "mind",
+        "strength"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
+    },
+	 {
+      "id": "walanai",
+      "name": "Walanai",
+      "titles": ["Goddess of Security and Rest"],
+      "parents": ["salorni", "kalden"],
+      "pantheon": "the-skilled",
+      "alignment": "cn",
+      "domains": [
+        "beauty",
+		  "twilight"
+      ],
+      "blurb": "Sample god with three parents and no titles.",
+      "images": [],
     }
   ]
 }
