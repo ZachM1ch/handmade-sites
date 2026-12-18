@@ -200,7 +200,7 @@
       "alignment": "cn",
       "domains": [
         "forge",
-        "strength"
+        "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
       "images": []
@@ -215,7 +215,7 @@
       "alignment": "cn",
       "domains": [
         "nature",
-		  "strength"
+		  "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
       "images": []
@@ -228,7 +228,7 @@
       "pantheon": "the-pure",
       "alignment": "cn",
       "domains": [
-        "strength",
+        "order",
 		  "war"
       ],
       "blurb": "Sample god with three parents and no titles.",
@@ -431,7 +431,7 @@
       "domains": [
         "knowledge",
 		  "mind",
-        "strength"
+        "forge"
       ],
       "blurb": "Sample god with three parents and no titles.",
       "images": []

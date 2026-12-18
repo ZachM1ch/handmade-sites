@@ -1408,6 +1408,113 @@
      ]
     },
     {
+     "id": "arctic",
+     "name": "Arctic Domain",
+     "source": "HB",
+     "blurb": "Channelers of the powr of unyeilding winter.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Ice Prison"
+      },
+      {
+       "level": 6,
+       "name": "Glacial Soul"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Herald of the Arctic"
+      }
+     ]
+    },
+    {
+     "id": "beauty",
+     "name": "Beauty Domain",
+     "source": "HB",
+     "blurb": "Beacons of light that bring hope to the world by bending minds and inspiring hearts.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Beauty's Refuge"
+      },
+      {
+       "level": 1,
+       "name": "Rebuke the Defiler"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Beauty's Truce"
+      },
+      {
+       "level": 6,
+       "name": "Superior Refuge"
+      },
+      {
+       "level": 8,
+       "name": "Potent Cantrip"
+      },
+      {
+       "level": 17,
+       "name": "Soul of Beauty"
+      }
+     ]
+    },
+    {
+     "id": "blood",
+     "name": "Blood Domain",
+     "source": "HB",
+     "blurb": "Those who seek to understand the natural life force within their own body.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Bonus Proficiency"
+      },
+      {
+       "level": 1,
+       "name": "Bloodletting Focus"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Blood Puppet"
+      },
+      {
+       "level": 6,
+       "name": "Channel Divinity: Crimson Bond"
+      },
+      {
+       "level": 8,
+       "name": "Sanguine Recall"
+      },
+      {
+       "level": 17,
+       "name": "Vascular Corruption Aura"
+      }
+     ]
+    },
+    {
      "id": "death",
      "name": "Death Domain",
      "source": "DMG",
@@ -1622,6 +1729,43 @@
       {
        "level": 17,
        "name": "Corona of Light"
+      }
+     ]
+    },
+    {
+     "id": "mind",
+     "name": "Mind Domain",
+     "source": "HB",
+     "blurb": "Those who blend divine devotion with psychic power.",
+     "images": [],
+     "features": [
+      {
+       "level": 1,
+       "name": "Domain Spells"
+      },
+      {
+       "level": 1,
+       "name": "Flash of Insight"
+      },
+      {
+       "level": 1,
+       "name": "Psychic Force"
+      },
+      {
+       "level": 2,
+       "name": "Channel Divinity: Psychic Feedback"
+      },
+      {
+       "level": 6,
+       "name": "Gestalt Anchor"
+      },
+      {
+       "level": 8,
+       "name": "Potent Spellcasting"
+      },
+      {
+       "level": 17,
+       "name": "Bend Reality"
       }
      ]
     },
