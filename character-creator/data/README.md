@@ -17,7 +17,7 @@ Every entry can carry `"sample": true` (shows a small badge) and `"notes"` (your
 | `subtitle` | string | Line under the title |
 | `welcome` | string | Intro text on the Welcome step |
 | `startingLevel.min` / `.max` | number | Range of level buttons (default 1–20) |
-| `startingLevel.options` | array or null | Use instead of min/max to offer specific levels, e.g. `[1, 3, 5]` |
+| `startingLevel.options` | array or null | Use instead of min/max to offer specific levels, e.g. `[1, 3, 5]`. A levelled-up character keeps any level from 1 to 20. |
 | `startingLevel.default` | number or null | Pre-selected level |
 | `startingLevel.note` | string | Hint under the heading |
 | `abilities` | array | `{ "id": "STR", "name": "Strength" }` — ids used everywhere else |
@@ -148,6 +148,7 @@ A subrace with `"replacesBase": true` ignores the base race entirely and uses on
 | `features` | array | Names only: `{ "level": 2, "name": "Reckless Attack" }`. Only those at or below the starting level are shown. |
 | `choices` | array | Picks made on the Class features step — see below |
 | `subclasses` | array | See below |
+| `multiclass` | object | Rules for taking this class as a second (or third…) class — see below |
 
 Top-level `sources` maps book codes (PHB, XGE, TCE…) to full names for the subclass panel.
 
@@ -195,6 +196,23 @@ Options the class already grants, or that the race or origin already gives, are 
 ```
 
 A choice with only one option is picked automatically. `goldAlternative` adds a "take gold instead" switch.
+
+### multiclass
+
+```json
+"multiclass": {
+  "requires": { "STR": 13, "DEX": 13 },
+  "requiresAny": true,
+  "proficiencies": { "armor": ["Light armor", "Medium armor", "Shields"], "weapons": ["Simple weapons", "Martial weapons"] },
+  "proficiencyChoices": [{ "id": "skills", "label": "Skill", "count": 1, "from": ["Acrobatics", "Athletics"] }]
+}
+```
+
+- `requires`: ability scores needed to multiclass into the class (and out of it, when it's the first class). All of them, or any one with `"requiresAny": true`. Unmet prerequisites are only flagged ("Check with your DM"); they never block a choice.
+- `proficiencies` / `proficiencyChoices`: what the class gives when it **isn't** the character's first class. These replace the class's normal `proficiencies` and `proficiencyChoices`, which only the first class gets. Same formats as above.
+- A class without `multiclass` can still be taken, with no prerequisites and no proficiencies (the data checks warn about it).
+
+**How multiclassing works in the app:** the character level (Welcome step) is shared between classes. On the Class step, "Add another class" takes levels from the first class, which always keeps at least 1. The first class alone sets saving throws, starting equipment and full hit points at level 1. Every class has its own subclass, Class features choices and spell picks, each at that class's own level. Ability Score Improvements come from each class's features (labelled e.g. "Fighter 4"). Hit points add the average for every other level of every class.
 
 ### Rebuilding
 
@@ -531,7 +549,8 @@ Keyed by class id, or `class/subclass` for subclass casters (`fighter/eldritch-k
 |---|---|
 | `ability` | Spellcasting ability |
 | `type` | `known` (uses `known`), `prepared` (ability modifier + level × `levelFactor`, min 1, from level `start`), or `spellbook` (`spellbook.base` + `spellbook.perLevel` per level after 1st; also shows how many to prepare) |
-| `cantrips`, `known`, `maxSpellLevel` | 20 numbers, one per character level |
+| `cantrips`, `known`, `maxSpellLevel` | 20 numbers, one per class level |
+| `caster` | How the class counts toward spell slots: `full`, `half` (Paladin, Ranger), `halfUp` (Artificer, rounds up), `third` (Eldritch Knight, Arcane Trickster) or `pact` (Warlock Pact Magic, kept separate). One spellcasting class uses its own slot table; two or more combine with the multiclass rules. |
 | `list` | Which spell list to use, if not the class's own (Eldritch Knight uses `wizard`) |
 | `schools`, `anySchoolAt` | Eldritch Knight / Arcane Trickster: leveled spells should be from these schools, except one more "any school" spell at each listed level |
 | `offListAt` | Bard Magical Secrets: `{ "10": 2 }` = 2 spells from any class list from level 10 |
@@ -548,7 +567,7 @@ The same format is used in `spellcasting.json` (`classes.*.grants`, `subclasses.
 
 | Field | Notes |
 |---|---|
-| `level` | Character level it's gained at (default 1) |
+| `level` | Level it's gained at (default 1): the class level for class and subclass grants, the character level for everything else |
 | `ifChoice` | Only applies if a Class features choice was made: `"s-land=Forest"`, `"c-pact=Pact of the Tome"` (`c-` class choice id, `s-` subclass choice id) |
 | `spells` | Granted spell names. They don't count against limits unless `"counts": true` (Arcane Trickster's Mage Hand) |
 | `choose` | Number of extra picks; these get their own entry under "Choosing for" and don't count against class limits |
@@ -571,8 +590,9 @@ The same format is used in `spellcasting.json` (`classes.*.grants`, `subclasses.
 
 **Review** summarizes everything and offers:
 
-- **Save character (.erie):** a JSON file `{ "app": "erie-character-creator", "format": 1, "exported": "…", "setting": "…", "character": { …the saved state… } }`. In the Claude preview the file is named `.erie.json`, because artifact downloads only allow common extensions; on your own server it's `.erie`. **Load character** accepts either, and asks before replacing the current character.
+- **Level up:** adds one character level to one of the character's classes, or a first level in a new class (multiclassing). It's meant for a character loaded from a file: load it, level up, finish anything listed under "Still to finish", then save again. The note after levelling lists the new features and has a one-step **Undo**.
+- **Save character (.erie):** a JSON file `{ "app": "erie-character-creator", "format": 1, "exported": "…", "setting": "…", "character": { …the saved state… } }`. Extra classes are saved in `character.multi`; files saved before multiclassing existed load as single-class characters. In the Claude preview the file is named `.erie.json`, because artifact downloads only allow common extensions; on your own server it's `.erie`. **Load character** (at the top of the page) accepts either, and asks before replacing the current character.
 - **Character sheet (PDF):** built in the browser by a small PDF writer in `js/app.js` (no libraries, standard Helvetica).
 - **Character sheet (text)** and **Copy sheet text**.
 
-The sheet is built in one place (`buildSheet()` in js/app.js), so Review, the text file and the PDF always match. Derived numbers on it: proficiency bonus, ability modifiers, saving throws, skill bonuses (with expertise), average hit points, initiative, passive Perception, spell save DC and spell attack.
+The sheet is built in one place (`buildSheet()` in js/app.js), so Review, the text file and the PDF always match. Derived numbers on it: proficiency bonus, ability modifiers, saving throws, skill bonuses (with expertise), average hit points, initiative, passive Perception, spell save DC and spell attack (one row per class when multiclassed), and spell slots.

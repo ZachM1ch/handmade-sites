@@ -623,6 +623,40 @@ CLASSES.append({
       "2 Arcane Deflection; 2 Tactical Wit; 6 Power Surge; 10 Durable Magic; 14 Deflecting Shroud"),
  ]})
 
+# Multiclassing (PHB chapter 6): the scores needed to take or leave the class, and the
+# proficiencies it gives when it isn't the character's first class.
+# (requires, any-one-of, proficiencies, choices); "class-skill" = one skill from the class's own list
+MULTICLASS = {
+ "artificer": ({"INT": 13}, False, {"armor": ["Light armor", "Medium armor", "Shields"], "tools": ["Thieves' tools", "Tinker's tools"]}, []),
+ "barbarian": ({"STR": 13}, False, {"armor": ["Shields"], "weapons": ["Simple weapons", "Martial weapons"]}, []),
+ "bard":      ({"CHA": 13}, False, {"armor": ["Light armor"]},
+               [{"id": "skills", "label": "Skill", "count": 1, "from": "list:skills"},
+                {"id": "instruments", "label": "Musical instrument", "count": 1, "from": "list:musicalInstruments"}]),
+ "cleric":    ({"WIS": 13}, False, {"armor": ["Light armor", "Medium armor", "Shields"]}, []),
+ "druid":     ({"WIS": 13}, False, {"armor": ["Light armor", "Medium armor", "Shields (non-metal)"]}, []),
+ "fighter":   ({"STR": 13, "DEX": 13}, True, {"armor": ["Light armor", "Medium armor", "Shields"], "weapons": ["Simple weapons", "Martial weapons"]}, []),
+ "monk":      ({"DEX": 13, "WIS": 13}, False, {"weapons": ["Simple weapons", "Shortswords"]}, []),
+ "paladin":   ({"STR": 13, "CHA": 13}, False, {"armor": ["Light armor", "Medium armor", "Shields"], "weapons": ["Simple weapons", "Martial weapons"]}, []),
+ "ranger":    ({"DEX": 13, "WIS": 13}, False, {"armor": ["Light armor", "Medium armor", "Shields"], "weapons": ["Simple weapons", "Martial weapons"]}, ["class-skill"]),
+ "rogue":     ({"DEX": 13}, False, {"armor": ["Light armor"], "tools": ["Thieves' tools"]}, ["class-skill"]),
+ "sorcerer":  ({"CHA": 13}, False, {}, []),
+ "warlock":   ({"CHA": 13}, False, {"armor": ["Light armor"], "weapons": ["Simple weapons"]}, []),
+ "wizard":    ({"INT": 13}, False, {}, []),
+}
+
+def multiclass(c):
+    req, any_one, profs, choices = MULTICLASS[c["id"]]
+    skills = next(x["from"] for x in c["proficiencyChoices"] if x["id"] == "skills")
+    out = {"requires": req}
+    if any_one:
+        out["requiresAny"] = True
+    out["proficiencies"] = profs
+    out["proficiencyChoices"] = [{"id": "skills", "label": "Skill", "count": 1, "from": skills} if ch == "class-skill" else ch for ch in choices]
+    return out
+
+for c in CLASSES:
+    c["multiclass"] = multiclass(c)
+
 CLASSES.sort(key=lambda c: c["name"])
 for c in CLASSES:
     c.setdefault("images", [])

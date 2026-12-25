@@ -49,7 +49,8 @@
     5,
     5,
     5
-   ]
+   ],
+   "caster": "halfUp"
   },
   "bard": {
    "ability": "CHA",
@@ -125,7 +126,8 @@
     "14": 2,
     "18": 2
    },
-   "offListNote": "Magical Secrets lets you take spells from any class list."
+   "offListNote": "Magical Secrets lets you take spells from any class list.",
+   "caster": "full"
   },
   "cleric": {
    "ability": "WIS",
@@ -175,7 +177,8 @@
     9,
     9,
     9
-   ]
+   ],
+   "caster": "full"
   },
   "druid": {
    "ability": "WIS",
@@ -225,7 +228,8 @@
     9,
     9,
     9
-   ]
+   ],
+   "caster": "full"
   },
   "paladin": {
    "ability": "CHA",
@@ -264,7 +268,8 @@
      ],
      "label": "Blessed Warrior cantrips"
     }
-   ]
+   ],
+   "caster": "half"
   },
   "ranger": {
    "ability": "WIS",
@@ -323,7 +328,8 @@
      ],
      "label": "Druidic Warrior cantrips"
     }
-   ]
+   ],
+   "caster": "half"
   },
   "sorcerer": {
    "ability": "CHA",
@@ -393,7 +399,8 @@
     9,
     9,
     9
-   ]
+   ],
+   "caster": "full"
   },
   "warlock": {
    "ability": "CHA",
@@ -516,7 +523,8 @@
      ],
      "label": "Mystic Arcanum (9th level)"
     }
-   ]
+   ],
+   "caster": "pact"
   },
   "wizard": {
    "ability": "INT",
@@ -568,7 +576,8 @@
     9,
     9,
     9
-   ]
+   ],
+   "caster": "full"
   },
   "fighter/eldritch-knight": {
    "ability": "INT",
@@ -649,7 +658,8 @@
     8,
     14,
     20
-   ]
+   ],
+   "caster": "third"
   },
   "rogue/arcane-trickster": {
    "ability": "INT",
@@ -730,7 +740,8 @@
     8,
     14,
     20
-   ]
+   ],
+   "caster": "third"
   }
  },
  "subclasses": {

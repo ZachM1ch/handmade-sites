@@ -208,6 +208,23 @@ button.trow:hover{background:var(--card)}
 .btn.sm{min-height:36px;padding:4px 12px;font-size:15px}
 .export{border:1.5px solid var(--lake);border-radius:var(--radius);padding:4px 16px 12px;margin:16px 0}
 .export .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* ---------- multiclassing and level up ---------- */
+.field.sel select{width:100%;min-height:46px;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.field.sel select:focus{border-color:var(--lake)}
+.mc{margin-top:28px;padding-top:4px;border-top:2px solid var(--line)}
+.mc>h3:first-child{margin-top:20px}
+.mc-entry{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 16px 4px;margin:0 0 12px;background:var(--card)}
+.mc-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-bottom:10px}
+.mc-row .field.sel{margin:0;flex:1 1 220px}
+.mc-lv{display:grid;gap:5px}
+.mc-lv>span:first-child{font-weight:600}
+.mc-row .btn.sm{margin-left:auto}
+.mc-h{margin:28px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
+.mc-h:first-child{margin-top:0;padding-top:0;border-top:0}
+.levelup .lu-new{align-items:flex-end}
+.levelup .lu-new .field.sel{margin:0;flex:0 1 320px}
+.lvl-note{margin:16px 0 0}
 .file-btn{cursor:pointer;display:inline-flex;align-items:center}
 .confirm{border-radius:10px;background:var(--lake-soft);padding:8px 14px;margin:8px 0}
 .done-note{color:#3a8f5c;font-weight:600}

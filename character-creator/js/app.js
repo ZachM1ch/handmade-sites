@@ -49,13 +49,17 @@ const fresh = () => ({
   race: { id: "", sub: "", asi: {}, langs: [], tables: {}, prof: {} },
   cls: { id: "", sub: "", prof: {}, equip: {}, gold: false, feat: {} },
   origin: { nation: "", id: "", asi: {}, prof: {} },
-  bg: { id: "", langs: [], tables: {}, persona: {}, prof: {}, custom: { name: "", equipment: "" } }
+  bg: { id: "", langs: [], tables: {}, persona: {}, prof: {}, custom: { name: "", equipment: "" } },
+  multi: []   /* extra classes: { uid, id, sub, level, prof, feat }. The first class (cls) gets the levels these don't use. */
 });
+const freshMulti = uid => ({ uid, id: "", sub: "", level: 1, prof: {}, feat: {} });
 function normalizeState(v) {
   if (!v || typeof v !== "object" || v.v !== 3) return null;
   const f = fresh(), out = Object.assign(f, v);
   ["race", "cls", "origin", "bg", "faith", "faction"].forEach(k => { out[k] = Object.assign(fresh()[k], v[k] || {}); });
   out.bg.custom = Object.assign(fresh().bg.custom, out.bg.custom || {});
+  out.multi = (Array.isArray(v.multi) ? v.multi : []).filter(m => m && typeof m === "object")
+    .map(m => Object.assign(freshMulti(""), m, { level: Math.max(1, Math.floor(+m.level) || 1) }));
   return out;
 }
 function load() { try { return normalizeState(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
@@ -246,58 +250,109 @@ function knownLanguages(except) {
 
 const raceGranted = () => { const m = mergedRace(); return m ? [...allProfs(m.profs), ...m.profChoices.flatMap(c => arr(S.race.prof[c.key]))] : []; };
 
-/* ---------- classes ---------- */
-const cls = () => byId(D.classes.classes, S.cls.id);
-const subclass = () => { const c = cls(); return c ? byId(c.subclasses, S.cls.sub) : null; };
+/* ---------- classes ----------
+   A character has a first class (S.cls) and any number of extra classes (S.multi). S.level is the character level;
+   the first class gets whatever the extra classes don't use. Each "entry" below is one class with its own class level,
+   choices and storage prefix: "" for the first class, "<uid>." for an extra one (spell picks, feat slots). */
+const MAX_LEVEL = 20;
+const classById = id => byId(D.classes.classes, id);
+const multi = () => (Array.isArray(S.multi) ? S.multi : []);
+const extraLevels = () => multi().reduce((t, m) => t + (m.level || 1), 0);
+const lvl = () => S.level || 1;   /* character level */
+function entryOf(st, first) {
+  const c = classById(st.id), sc = c ? byId(c.subclasses, st.sub) : null;
+  return { uid: first ? "" : st.uid, pre: first ? "" : st.uid + ".", st, c, sc, first,
+    level: first ? Math.max(1, lvl() - extraLevels()) : Math.max(1, st.level || 1) };
+}
+const firstEntry = () => entryOf(S.cls, true);
+const entries = () => [firstEntry(), ...multi().map(m => entryOf(m, false))];
+const classEntries = () => entries().filter(e => e.c);   /* only those with a class picked */
+const entryByUid = uid => entries().find(e => e.uid === (uid || "")) || null;
+const isMulti = () => classEntries().length > 1;
+const cls = () => classById(S.cls.id);
+const subclass = () => firstEntry().sc;
+const classLabel = (e, withSub = true) => `${e.c.name}${isMulti() ? ` ${e.level}` : ""}${withSub && e.sc ? ` (${e.sc.name})` : ""}`;
+const classesText = (withSub = true) => classEntries().map(e => classLabel(e, withSub)).join(" / ");
+const newUid = () => { let n = 1; while (multi().some(m => m.uid === "m" + n)) n++; return "m" + n; };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/* forget an extra class's spell picks and feat slots (it was removed or changed) */
+function dropEntryData(uid) {
+  const re = new RegExp("^" + reEsc(uid + "."));
+  Object.keys(S.spellPicks).forEach(k => { if (re.test(k)) delete S.spellPicks[k]; });
+  Object.keys(S.feats).forEach(k => { if (re.test(k)) delete S.feats[k]; });
+}
+/* the extra classes can't push the first class below level 1: trim them, last first */
+function clampLevels() {
+  if (!Array.isArray(S.multi)) S.multi = [];
+  if (S.level == null) return;
+  let over = extraLevels() - (S.level - 1);
+  for (let i = S.multi.length - 1; i >= 0 && over > 0; i--) { const m = S.multi[i], cut = Math.min(over, (m.level || 1) - 1); m.level = (m.level || 1) - cut; over -= cut; }
+}
+
 const optLabel = o => (typeof o === "string" ? o : o.label);
 const optSpec = o => (typeof o === "string" ? "" : o.specify || "");
-const subclassLater = c => !!(c.subclassLevel && S.level != null && S.level < c.subclassLevel);
-const subclassNeeded = c => !!((c.subclasses || []).length && c.subclassRequired !== false && !subclassLater(c));
+const subclassLater = e => !!(e.c.subclassLevel && S.level != null && e.level < e.c.subclassLevel);
+const subclassNeeded = e => !!((e.c.subclasses || []).length && e.c.subclassRequired !== false && !subclassLater(e));
 
-/* level-gated features and class choices */
-const lvl = () => S.level || 1;
-const upTo = list => (list || []).filter(f => (f.level || 1) <= lvl());
-function featureList(list, label) {
-  const fs = upTo(list);
-  return `<h3>${esc(label)}${tag("through level " + lvl())}</h3>${fs.length ? `<ul class="flist">${fs.map(f =>
+/* multiclassing: ability prerequisites ("" when met) and what an extra class grants */
+function mcReqProblem(c) {
+  const mc = c.multiclass || {}, req = mc.requires || {}, ks = Object.keys(req);
+  if (!ks.length) return "";
+  const ok = k => totalScore(k) >= req[k];
+  if (mc.requiresAny ? ks.some(ok) : ks.every(ok)) return "";
+  return ks.map(k => `${abilityName(k)} ${req[k]}`).join(mc.requiresAny ? " or " : " and ");
+}
+const profSource = e => (e.first ? e.c : e.c.multiclass || {});
+const classFixedProfs = e => profSource(e).proficiencies || {};
+const classProfChoices = e => arr(profSource(e).proficiencyChoices);
+const entryGranted = e => [...allProfs(classFixedProfs(e)), ...classProfChoices(e).flatMap(pc => arr((e.st.prof || {})[pc.id]))];
+const classGranted = () => classEntries().flatMap(entryGranted);
+
+/* level-gated features and class choices; L is the class level */
+const upTo = (list, L = lvl()) => (list || []).filter(f => (f.level || 1) <= L);
+function featureList(list, label, L = lvl()) {
+  const fs = upTo(list, L);
+  return `<h3>${esc(label)}${tag("through level " + L)}</h3>${fs.length ? `<ul class="flist">${fs.map(f =>
     `<li><span class="lv">${f.level}</span>${esc(f.name)}</li>`).join("")}</ul>` : `<p class="hint">None yet at this level.</p>`}`;
 }
-const countAt = c => {
+const countAt = (c, L = lvl()) => {
   if (typeof c.count === "number") return c.count;
-  let n = 0; Object.entries(c.count || {}).forEach(([l, v]) => { if (+l <= lvl()) n = v; }); return n;
+  let n = 0; Object.entries(c.count || {}).forEach(([l, v]) => { if (+l <= L) n = v; }); return n;
 };
 const optName = o => (typeof o === "string" ? o : o.name);
-/* every class + subclass choice that applies at the starting level, with a storage key */
-function classChoices() {
-  const c = cls(); if (!c) return [];
-  const sc = subclass();
-  return [...(c.choices || []).map(x => ({ ...x, key: "c-" + x.id, src: c.name })),
-          ...(sc ? (sc.choices || []).map(x => ({ ...x, key: "s-" + x.id, src: sc.name })) : [])]
-    .filter(x => (x.level || 1) <= lvl() && (x.type === "text" || countAt(x) > 0));
+/* every class + subclass choice that applies at the entry's class level, with a storage key */
+function classChoices(e = firstEntry()) {
+  if (!e || !e.c) return [];
+  return [...(e.c.choices || []).map(x => ({ ...x, key: "c-" + x.id, src: e.c.name })),
+          ...(e.sc ? (e.sc.choices || []).map(x => ({ ...x, key: "s-" + x.id, src: e.sc.name })) : [])]
+    .filter(x => (x.level || 1) <= e.level && (x.type === "text" || countAt(x, e.level) > 0));
 }
-const chosenFeatValues = () => classChoices().flatMap(x => arr(S.cls.feat[x.key]));
-function optionBlocked(o) {
+const featOf = e => e.st.feat || (e.st.feat = {});
+const chosenFeatValues = e => classChoices(e).flatMap(x => arr(featOf(e)[x.key]));
+function optionBlocked(o, e) {
   if (typeof o === "string") return "";
-  if (o.level && o.level > lvl()) return `level ${o.level}`;
-  if (o.requires && !chosenFeatValues().includes(o.requires)) return `needs ${o.requires}`;
+  if (o.level && o.level > e.level) return `level ${o.level}`;
+  if (o.requires && !chosenFeatValues(e).includes(o.requires)) return `needs ${o.requires}`;
   return "";
 }
 /* skills (and listed extras such as thieves' tools) the character is proficient in, for Expertise */
 function expertiseOptions(x) {
-  const c = cls(); if (!c) return [];
+  if (!classEntries().length) return [];
   const skills = lc(lists().skills || []);
-  const have = [...allProfs(c.proficiencies), ...Object.values(S.cls.prof).flat(), ...otherGranted()];
+  const have = [...classGranted(), ...otherGranted()];
   const out = [...new Set(have.filter(h => skills.has(String(h).toLowerCase())))];
   (x.extra || []).forEach(e => { if (lc(have).has(e.toLowerCase())) out.push(e); });
   return out.sort();
 }
-function choiceOptions(x) { return x.type === "expertise" ? expertiseOptions(x) : (x.options || []).map(optName); }
 /* drop picks that no longer fit (level lowered, prerequisite removed, skill no longer proficient) */
 function reconcileFeats() {
-  for (let pass = 0; pass < 3; pass++) classChoices().forEach(x => {
-    if (x.type === "text") return;
-    const valid = x.type === "expertise" ? expertiseOptions(x) : (x.options || []).filter(o => !optionBlocked(o)).map(optName);
-    S.cls.feat[x.key] = arr(S.cls.feat[x.key]).filter(v => valid.includes(v)).slice(0, countAt(x));
+  classEntries().forEach(e => {
+    const F = featOf(e);
+    for (let pass = 0; pass < 3; pass++) classChoices(e).forEach(x => {
+      if (x.type === "text") return;
+      const valid = x.type === "expertise" ? expertiseOptions(x) : (x.options || []).filter(o => !optionBlocked(o, e)).map(optName);
+      F[x.key] = arr(F[x.key]).filter(v => valid.includes(v)).slice(0, countAt(x, e.level));
+    });
   });
 }
 
@@ -334,13 +389,18 @@ const bgChoices = () => { const b = bg(); return b && !b.custom ? (b.proficiency
 const bgGranted = () => { const b = bg(); return b && !b.custom ? [...allProfs(b.proficiencies), ...bgChoices().flatMap(c => arr((S.bg.prof || {})[c.key]))] : []; };
 const srcName = (doc, code) => ((doc || {}).sources || {})[code] || code;
 
-/* class picks can't repeat something the origin already grants */
+/* class picks can't repeat something the origin already grants, or that an earlier class gives */
 function reconcile() {
-  const c = cls(); if (!c) return;
-  if (!S.cls.feat) S.cls.feat = {};
+  clampLevels();
+  const es = classEntries(); if (!es.length) return;
   const granted = lc(otherGranted());
-  (c.proficiencyChoices || []).forEach(pc => { S.cls.prof[pc.id] = arr(S.cls.prof[pc.id]).filter(x => !granted.has(x.toLowerCase())); });
+  es.forEach(e => {
+    if (!e.st.prof) e.st.prof = {};
+    classProfChoices(e).forEach(pc => { e.st.prof[pc.id] = arr(e.st.prof[pc.id]).filter(x => !granted.has(x.toLowerCase())); });
+    entryGranted(e).forEach(x => granted.add(String(x).toLowerCase()));
+  });
   reconcileFeats();
+  if (S.patron && !patron()) S.patron = "";
 }
 
 /* ---------- ability scores: point buy + bonuses from other steps ---------- */
@@ -356,9 +416,11 @@ const featById = id => byId(D.feats.feats, id);
 const alignment = () => byId(D.alignments.alignments, S.alignment);
 
 /* ---------- warlock patrons ---------- */
-const isPatronClass = () => !!cls() && cls().id === (D.patrons.patronClass || "warlock");
-const patronRule = () => ((D.patrons.subclassRules || {})[S.cls.sub]) || {};
-const patronsFor = () => isPatronClass() && S.cls.sub ? D.patrons.patrons.filter(p => p.subclass === S.cls.sub) : [];
+/* the warlock class, first or extra */
+const patronEntry = () => classEntries().find(e => e.c.id === (D.patrons.patronClass || "warlock")) || null;
+const isPatronClass = () => !!patronEntry();
+const patronRule = () => { const e = patronEntry(); return (e && (D.patrons.subclassRules || {})[e.st.sub]) || {}; };
+const patronsFor = () => { const e = patronEntry(); return e && e.st.sub ? D.patrons.patrons.filter(p => p.subclass === e.st.sub) : []; };
 const patron = () => patronsFor().find(p => p.id === S.patron) || null;
 /* Hexblade-style rule: the character's alignment must share its order or its morality with the patron's */
 function sharesAxis(aId, bId) {
@@ -387,18 +449,18 @@ const spellLine = sp => sp.level === 0 ? `${sp.school} cantrip` : `${levelName(s
 const listName = id => ((D.spells.classLists || {})[id] || { name: id }).name;
 const SC = () => D.spellcasting;
 const abilityMod = a => Math.floor((totalScore(a) - 10) / 2);
-const choiceIs = cond => { const [k, v] = cond.split("="); return arr(S.cls.feat[k]).includes(v); };
-const castKey = () => { const c = cls(); return !c ? "" : SC().classes[`${c.id}/${S.cls.sub}`] ? `${c.id}/${S.cls.sub}` : SC().classes[c.id] ? c.id : ""; };
-/* the class spell list that matches the character (class, or class + subclass for Eldritch Knight / Arcane Trickster) */
-function ownSpellList() {
-  const c = cls(); if (!c) return "";
-  const cast = SC().classes[castKey()]; if (cast && cast.list) return cast.list;
-  return Object.entries(D.spells.classLists || {}).find(([, L]) => L.class === c.id && (!L.subclass || L.subclass === S.cls.sub))?.[0] || "";
+const choiceIs = (cond, e = firstEntry()) => { const [k, v] = cond.split("="); return arr(featOf(e)[k]).includes(v); };
+const castKey = (e = firstEntry()) => !e.c ? "" : SC().classes[`${e.c.id}/${e.st.sub}`] ? `${e.c.id}/${e.st.sub}` : SC().classes[e.c.id] ? e.c.id : "";
+/* the class spell list that matches the class (class, or class + subclass for Eldritch Knight / Arcane Trickster) */
+function ownSpellList(e = firstEntry()) {
+  if (!e.c) return "";
+  const cast = SC().classes[castKey(e)]; if (cast && cast.list) return cast.list;
+  return Object.entries(D.spells.classLists || {}).find(([, L]) => L.class === e.c.id && (!L.subclass || L.subclass === e.st.sub))?.[0] || "";
 }
-/* the class's own picks: limits from the 2014 tables */
-function classTarget() {
-  const c = SC().classes[castKey()]; if (!c) return null;
-  const L = lvl(), i = L - 1, sub = SC().subclasses[`${cls().id}/${S.cls.sub}`] || {};
+/* one class's own picks: limits from the 2014 tables, at that class's level (multiclassed casters pick as if single-classed) */
+function classTarget(e) {
+  const c = SC().classes[castKey(e)]; if (!c) return null;
+  const L = e.level, i = L - 1, sub = SC().subclasses[`${e.c.id}/${e.st.sub}`] || {};
   const cantrips = arr(c.cantrips)[i] || 0, maxLevel = arr(c.maxSpellLevel)[i] || 0;
   let spells = 0, prepared = null, what = "spells known";
   if (c.type === "known") spells = arr(c.known)[i] || 0;
@@ -406,18 +468,30 @@ function classTarget() {
   else if (c.type === "spellbook") { spells = c.spellbook.base + c.spellbook.perLevel * (L - 1); prepared = Math.max(1, abilityMod(c.ability) + L); what = "spellbook"; }
   if (!cantrips && !spells) return null;
   const sum = at => Object.entries(at || {}).reduce((t, [l, n]) => t + (+l <= L ? n : 0), 0);
-  return { key: "class", kind: "class", label: `${castKey().includes("/") && subclass() ? subclass().name : cls().name} ${what}`, cantrips, spells, maxLevel, prepared, type: c.type, ability: c.ability, levelFactor: c.levelFactor || 1,
-    lists: [ownSpellList(), ...arr(sub.extraLists)].filter(Boolean), offList: sum(c.offListAt), offListNote: c.offListNote,
+  return { key: e.pre + "class", kind: "class", uid: e.uid, cname: e.c.name, label: `${castKey(e).includes("/") && e.sc ? e.sc.name : e.c.name} ${what}`, cantrips, spells, maxLevel, prepared, type: c.type, ability: c.ability, levelFactor: c.levelFactor || 1,
+    lists: [ownSpellList(e), ...arr(sub.extraLists)].filter(Boolean), offList: sum(c.offListAt), offListNote: c.offListNote,
     schools: c.schools, anySchool: arr(c.anySchoolAt).filter(l => l <= L).length, maxNote: c.maxNote, subNote: sub.note };
 }
-/* every source of granted spells / extra picks: subclass, class options, feats, race, origin, background, faction, patron */
+/* spell slots: one class uses its own table; several combine by the multiclass rules (Pact Magic stays separate) */
+const SLOT_TABLE = [[2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1],
+  [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1, 1], [4, 3, 3, 3, 3, 1, 1, 1, 1], [4, 3, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 3, 2, 2, 1, 1]];
+function spellSlots() {
+  const cs = classEntries().map(e => ({ e, t: (SC().classes[castKey(e)] || {}).caster })).filter(x => x.t);
+  const shared = cs.filter(x => x.t !== "pact"), solo = shared.length === 1;
+  const part = (t, L) => t === "full" ? L : t === "halfUp" ? Math.ceil(L / 2)
+    : t === "half" ? (solo ? (L >= 2 ? Math.ceil(L / 2) : 0) : Math.floor(L / 2))
+    : t === "third" ? (solo ? (L >= 3 ? Math.ceil(L / 3) : 0) : Math.floor(L / 3)) : 0;
+  const cl = Math.min(MAX_LEVEL, shared.reduce((n, x) => n + part(x.t, x.e.level), 0)), p = cs.find(x => x.t === "pact");
+  return { slots: cl ? SLOT_TABLE[cl - 1] : [], pact: p ? { n: p.e.level >= 17 ? 4 : p.e.level >= 11 ? 3 : p.e.level >= 2 ? 2 : 1, level: Math.min(5, Math.ceil(p.e.level / 2)) } : null };
+}
+/* every source of granted spells / extra picks: class options and subclass (for each class), feats, race, origin, background, faction, patron */
 function spellSources() {
-  const out = [], c = cls(), L = lvl();
-  const add = (key, label, grants) => { if (arr(grants).length) out.push({ key, label, grants: arr(grants) }); };
-  if (c) {
-    add("class-opt", c.name, (SC().classes[c.id] || {}).grants);
-    if (S.cls.sub && subclass()) add("subclass", subclass().name, (SC().subclasses[`${c.id}/${S.cls.sub}`] || {}).grants);
-  }
+  const out = [], L = lvl();
+  const add = (key, label, grants, e = null) => { if (arr(grants).length) out.push({ key, label, grants: arr(grants), e }); };
+  classEntries().forEach(e => {
+    add(e.pre + "class-opt", e.c.name, (SC().classes[e.c.id] || {}).grants, e);
+    if (e.sc) add(e.pre + "subclass", e.sc.name, (SC().subclasses[`${e.c.id}/${e.st.sub}`] || {}).grants, e);
+  });
   featSlots().forEach(sl => { const f = featById(slotFeat(sl)); if (f) add(`feat-${sl.id}`, `${f.name} (${sl.label})`, SC().feats[f.id] || f.spellGrants); });
   const m = mergedRace(); if (m) add("race", m.subName || m.name, m.spellGrants);
   if (nation()) add("nation", nation().name, nation().spellGrants);
@@ -426,21 +500,22 @@ function spellSources() {
   activeSets().forEach(({ r, ri }) => add(`faction-r${ri}`, faction() ? `${faction().name}: ${r.name}` : (D.factions.noFaction || {}).name || "No faction",
     r.benefits.filter(b => b.type === "spells")));
   const p = patron(); if (p && patronRule().kind !== "weapon" && arr(p.spells).length) add("patron", p.name, [{ spells: p.spells }]);
-  return out.map(src => ({ ...src, grants: src.grants.map((g, gi) => ({ ...g, gi })).filter(g => (g.level || 1) <= L && (!g.ifChoice || choiceIs(g.ifChoice))) }));
+  /* class and subclass grants go by that class's level; everything else by character level */
+  return out.map(src => ({ ...src, grants: src.grants.map((g, gi) => ({ ...g, gi })).filter(g => (g.level || 1) <= (src.e ? src.e.level : L) && (!g.ifChoice || choiceIs(g.ifChoice, src.e || firstEntry()))) }));
 }
 /* everything the Spells step needs, worked out once per render */
 function spellCtx() {
-  const granted = [], targets = [], ct = classTarget();
-  if (ct) targets.push(ct);
+  const granted = [], targets = classEntries().map(classTarget).filter(Boolean);
   spellSources().forEach(src => src.grants.forEach(g => {
-    if (g.spells) arr(g.spells).forEach(n => granted.push({ name: n, sp: spellByName(n), from: src.label, counts: !!g.counts, note: g.note }));
+    if (g.spells) arr(g.spells).forEach(n => granted.push({ name: n, sp: spellByName(n), from: src.label, counts: !!g.counts, note: g.note, uid: src.e ? src.e.uid : "" }));
     if (g.choose) targets.push({ key: `${src.key}#${g.gi}`, kind: "choice", label: g.label || `${src.label}: choose ${g.choose}`, from: src.label,
       count: g.choose, spellLevel: g.spellLevel, lists: arr(g.lists), schools: arr(g.schools), ritual: !!g.ritual, names: arr(g.names).map(n => n.toLowerCase()) });
   }));
   const grantedIds = new Map(); granted.forEach(g => { if (g.sp && !grantedIds.has(g.sp.id)) grantedIds.set(g.sp.id, g); });
   const owner = new Map(); targets.forEach(t => picksOf(t.key).forEach(id => owner.set(id, t)));
   const cur = targets.find(t => t.key === S.spellTarget) || targets[0] || null;
-  return { granted, grantedIds, targets, owner, cur, maxLevel: ct ? ct.maxLevel : 9 };
+  const cts = targets.filter(t => t.kind === "class");
+  return { granted, grantedIds, targets, owner, cur, maxLevel: cts.length ? Math.max(...cts.map(t => t.maxLevel)) : 9 };
 }
 const picksOf = key => arr(S.spellPicks[key]);
 const dropSpellPicks = re => Object.keys(S.spellPicks).forEach(k => { if (re.test(k)) delete S.spellPicks[k]; });
@@ -459,7 +534,7 @@ function targetStatus(t, ctx) {
   const picks = picksOf(t.key).map(spellById).filter(Boolean), counts = [], warn = [], need = [];
   const line = (label, have, max) => { counts.push({ label, have, max }); if (have > max) warn.push(`${have - max} over your ${label.toLowerCase()} limit. Check with your DM.`); if (have < max) need.push(`${t.label}: choose ${max - have} more ${label.toLowerCase()}`); };
   if (t.kind === "class") {
-    const extra = ctx.granted.filter(g => g.counts && g.sp).map(g => g.sp);
+    const extra = ctx.granted.filter(g => g.counts && g.sp && g.uid === t.uid).map(g => g.sp);
     const all = [...picks, ...extra];
     if (t.cantrips || all.some(x => !x.level)) line("Cantrips", all.filter(x => !x.level).length, t.cantrips);
     if (t.spells || all.some(x => x.level)) line(t.type === "spellbook" ? "Spellbook spells" : t.type === "prepared" ? "Prepared spells" : "Spells", all.filter(x => x.level).length, t.spells);
@@ -531,7 +606,8 @@ function refreshSpells() {
 /* move the filters to suit a target: its list and level */
 function filtersFor(t) {
   if (!t) return;
-  S.spellUI.list = t.kind === "class" ? null : t.lists.length === 1 ? t.lists[0] : "";
+  /* null = the first class's own list; an extra class's target names its list */
+  S.spellUI.list = t.kind === "class" ? (t.uid ? t.lists[0] || "" : null) : t.lists.length === 1 ? t.lists[0] : "";
   S.spellUI.level = t.kind === "choice" && typeof t.spellLevel === "number" ? String(t.spellLevel) : "";
 }
 
@@ -540,24 +616,27 @@ const NO_GOD = "__none";
 const godById = id => byId(D.faith.gods, id);
 const god = () => godById(S.faith.god);
 const noGod = () => S.faith.god === NO_GOD && D.faith.noGod && D.faith.noGod.enabled !== false;
-const isDomainClass = () => !!cls() && cls().id === (D.faith.domainClass || "cleric");
+/* the cleric class, first or extra */
+const domainEntry = () => classEntries().find(e => e.c.id === (D.faith.domainClass || "cleric")) || null;
+const isDomainClass = () => !!domainEntry();
 const domainName = id => { const c = byId(D.classes.classes, D.faith.domainClass || "cleric"), sc = c && byId(c.subclasses, id); return sc ? sc.name.replace(/ Domain$/, "") : id; };
 const parentName = p => { const g = godById(p); return g ? g.name : p; };
 /* the cleric's domain must be one of the god's: returns the problem, or "" */
 function domainProblem() {
-  if (!isDomainClass()) return "";
-  if (D.faith.clericNeedsGod !== false && noGod()) return `${cls().name}s need a god to draw power from`;
-  const g = god(), sc = S.cls.sub;
-  if (g && sc && !(g.domains || []).includes(sc)) return `${subclass().name} isn't one of ${g.name}'s domains`;
+  const e = domainEntry(); if (!e) return "";
+  if (D.faith.clericNeedsGod !== false && noGod()) return `${e.c.name}s need a god to draw power from`;
+  const g = god();
+  if (g && e.sc && !(g.domains || []).includes(e.sc.id)) return `${e.sc.name} isn't one of ${g.name}'s domains`;
   return "";
 }
-/* the slots the Feats step shows: race feat (Variant Human), background feat, then one per ASI level reached */
+/* the slots the Feats step shows: race feat (Variant Human), background feat, then one per ASI level reached in each class.
+   An extra class's slot ids start with its uid. Its "level" (for feat prerequisites) assumes the first class's levels came first. */
 function featSlots() {
-  const out = [], m = mergedRace(), b = bg(), c = cls();
+  const out = [], m = mergedRace(), b = bg(), many = isMulti(), firstL = firstEntry().level;
   if (m && m.featChoice) out.push({ id: "race", label: m.subName || m.name, level: 1, featOnly: true, note: "Your race grants a feat." });
   if (b && b.grantsFeat && featById(b.grantsFeat)) out.push({ id: "bg", label: b.name, level: 1, fixedFeat: b.grantsFeat, note: "Your background grants this feat." });
-  if (c) upTo(c.features).filter(f => /^Ability Score Improvement/i.test(f.name)).forEach(f =>
-    out.push({ id: "asi-" + f.level, label: `Level ${f.level}`, level: f.level }));
+  classEntries().forEach(e => upTo(e.c.features, e.level).filter(f => /^Ability Score Improvement/i.test(f.name)).forEach(f =>
+    out.push({ id: e.pre + "asi-" + f.level, label: many ? `${e.c.name} ${f.level}` : `Level ${f.level}`, level: e.first ? f.level : firstL + f.level })));
   return out;
 }
 const slotState = id => S.feats[id] || (S.feats[id] = {});
@@ -618,8 +697,8 @@ function benefitHTML(b, ri, bi, live) {
       const opts = resolveList(b.from), n = b.count || 1, key = benefitKey(ri, bi);
       const head = `<b>${esc(b.label || profLabel(b.category))}:</b> choose ${n}${live ? ` · ${arr(S.faction.prof[key]).length} of ${n} chosen` : ` from ${esc(opts.length > 10 ? `${opts.length} options` : opts.join(", "))}`}`;
       if (!live) return `<li>${head}</li>`;
-      const cur = arr(S.faction.prof[key]), c = cls();
-      const taken = lc([...raceGranted(), ...originGranted(), ...bgGranted(), ...(c ? [...allProfs(c.proficiencies), ...Object.values(S.cls.prof).flat()] : []),
+      const cur = arr(S.faction.prof[key]);
+      const taken = lc([...raceGranted(), ...originGranted(), ...bgGranted(), ...classGranted(),
         ...activeSets().flatMap(({ r }) => r.benefits.filter(x => x.type === "proficiency").flatMap(x => x.items || [])),
         ...factionProfChoices().filter(x => x.key !== key).flatMap(x => arr(S.faction.prof[x.key]))]);
       return `<li>${head}<div class="chips">${opts.map(o => `<button type="button" class="chip" data-act="fprof" data-k="${esc(key)}" data-v="${esc(o)}" data-max="${n}" aria-pressed="${cur.includes(o)}"${taken.has(o.toLowerCase()) && !cur.includes(o) ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div></li>`;
@@ -715,9 +794,9 @@ function proficiencySets() {
   const put = (cat, v) => { v = String(v || "").trim(); if (!v) return; if (cat === "languages") { langs.add(v); return; }
     (skills.has(v.toLowerCase()) ? P.skills : P[cat] || P.other).add(v); };
   const fixed = o => Object.entries(o || {}).forEach(([k, v]) => arr(v).forEach(x => put(k, x)));
-  const m = mergedRace(), c = cls(), b = bg();
+  const m = mergedRace(), b = bg();
   if (m) { fixed(m.profs); m.profChoices.forEach(ch => arr(S.race.prof[ch.key]).forEach(x => put(ch.category || "tools", x))); }
-  if (c) { fixed(c.proficiencies); arr(c.proficiencyChoices).forEach(ch => arr(S.cls.prof[ch.id]).forEach(x => put(ch.category || "tools", x))); }
+  classEntries().forEach(e => { fixed(classFixedProfs(e)); classProfChoices(e).forEach(ch => arr((e.st.prof || {})[ch.id]).forEach(x => put(ch.category || "tools", x))); });
   if (b && !b.custom) { fixed(b.proficiencies); bgChoices().forEach(ch => arr(S.bg.prof[ch.key]).forEach(x => put(ch.category || "tools", x))); }
   [nation(), origin()].filter(Boolean).forEach(x => fixed(x.proficiencies));
   originChoices().forEach(ch => arr(S.origin.prof[ch.key]).forEach(x => put(ch.category || "tools", x)));
@@ -736,7 +815,7 @@ function buildSheet() {
   const name = S.name.trim() || "Unnamed character";
   const o = origin(), n = nation(), fa = faction(), al = alignment(), g = god(), p = patron();
   sec("overview", "Character", "welcome", [["Name", name], ["Player", S.player.trim()], ["Level", S.level != null ? String(S.level) : ""],
-    ["Race", m ? m.name + (m.subName ? ` (${m.subName})` : "") : ""], ["Class", c ? c.name + (sc ? ` (${sc.name})` : "") : ""],
+    ["Race", m ? m.name + (m.subName ? ` (${m.subName})` : "") : ""], [isMulti() ? "Classes" : "Class", classesText()],
     ["Background", b ? (b.custom ? S.bg.custom.name.trim() || b.name : b.name) : ""],
     ["Origin", o ? `${o.name}${o.region ? ` (${o.region})` : ""}, ${n.name}` : n ? n.name : ""],
     ["Faction", fa ? `${fa.name}, rank ${factionRank()} (${fa.ranks[factionRank() - 1].name})` : noFaction() ? "None" : ""],
@@ -745,14 +824,17 @@ function buildSheet() {
   sec("details", "Personal details", "details", arr((D.settings.details || {}).fields).map(f => [f.label, S.details[f.id] || ""]));
   const abil = abilities().map(a => ({ id: a.id, name: a.name, score: totalScore(a.id), mod: abilityMod(a.id) }));
   const saves = c ? arr(c.abilityProficiencies) : [];
-  const hp = c && c.hitDie ? c.hitDie + (L - 1) * (c.hitDie / 2 + 1) + abilityMod("CON") * L : null;
+  /* average hit points: the first class's die in full at level 1, then the average roll (half + 1) for every other level */
+  const es = classEntries(), hpOk = es.length && es.every(e => e.c.hitDie);
+  const hp = hpOk ? es.reduce((t, e) => t + (e.first ? e.c.hitDie + (e.level - 1) * (e.c.hitDie / 2 + 1) : e.level * (e.c.hitDie / 2 + 1)), 0) + abilityMod("CON") * L : null;
+  const dice = hpOk ? es.map(e => `${e.level}d${e.c.hitDie}`).join(" + ") : "";
   const spd = m ? ["walk", "climb", "swim", "fly", "burrow"].filter(k => m.speed[k]).map(k => `${k === "walk" ? "" : k + " "}${m.speed[k]} ft.`).join(", ") : "";
   sec("abilities", "Ability scores", "abilities", [
     ["Saving throws", abil.map(a => `${a.id} ${sign(a.mod + (saves.includes(a.id) ? pb : 0))}${saves.includes(a.id) ? "*" : ""}`).join("  ")],
-    ["Hit points", hp != null ? `${hp} (average; d${c.hitDie} hit die)` : ""], ["Speed", spd], ["Size", m ? m.size.category : ""],
+    ["Hit points", hp != null ? `${hp} (average; hit dice ${dice})` : ""], ["Speed", spd], ["Size", m ? m.size.category : ""],
     ["Initiative", sign(abilityMod("DEX"))], ["Passive Perception", String(10 + abilityMod("WIS"))]], { abilities: abil });
   const { P, langs } = proficiencySets();
-  const expertise = new Set(classChoices().filter(x => x.type === "expertise").flatMap(x => arr(S.cls.feat[x.key])));
+  const expertise = new Set(es.flatMap(e => classChoices(e).filter(x => x.type === "expertise").flatMap(x => arr(featOf(e)[x.key]))));
   const skillRows = Object.entries(SKILL_AB).map(([sk, ab]) => { const prof = P.skills.has(sk), ex = expertise.has(sk);
     return [sk, `${sign(abilityMod(ab) + (prof ? pb * (ex ? 2 : 1) : 0))} (${ab})${ex ? " expertise" : prof ? " proficient" : ""}`]; });
   const pp = P.skills.has("Perception") ? pb * (expertise.has("Perception") ? 2 : 1) : 0;
@@ -761,11 +843,11 @@ function buildSheet() {
   sec("profs", "Proficiencies & languages", "class", [["Armor", [...P.armor].join(", ")], ["Weapons", [...P.weapons].join(", ")], ["Tools", [...P.tools].join(", ")],
     ["Other", [...P.other].join(", ")], ["Languages", [...langs].join(", ")]]);
   if (m) sec("race", "Racial traits", "race", [...m.features.map(f => [f.name + (f.from ? ` (${f.from})` : ""), f.text || ""]), ...m.tables.map(t => [t.name, tableValue(t, S.race.tables)])]);
-  if (c) {
-    const byL = {}; [...upTo(c.features), ...(sc ? upTo(sc.features) : [])].forEach(f => (byL[f.level || 1] = byL[f.level || 1] || []).push(f.name));
-    sec("class", "Class features", "features", [...Object.keys(byL).sort((a, b2) => a - b2).map(l => [`Level ${l}`, byL[l].join(", ")]),
-      ...classChoices().map(x => [x.label, arr(S.cls.feat[x.key]).join(", ")])]);
-  }
+  if (es.length) sec("class", "Class features", "features", es.flatMap(e => {
+    const byL = {}; [...upTo(e.c.features, e.level), ...(e.sc ? upTo(e.sc.features, e.level) : [])].forEach(f => (byL[f.level || 1] = byL[f.level || 1] || []).push(f.name));
+    return [...Object.keys(byL).sort((a, b2) => a - b2).map(l => [isMulti() ? `${e.c.name} ${l}` : `Level ${l}`, byL[l].join(", ")]),
+      ...classChoices(e).map(x => [x.label, arr(featOf(e)[x.key]).join(", ")])];
+  }));
   const boon = boonOf(o);
   sec("bgo", "Background & origin", "background", [["Background feature", b && !b.custom ? b.feature || "" : ""],
     ...bgTables().map(t => [t.name, tableValue(t, S.bg.tables)]), [boon ? boonLabel() + (boon.name ? `: ${boon.name}` : "") : "", boon ? boon.text : ""]]);
@@ -778,10 +860,15 @@ function buildSheet() {
       : st.mode === "rank" && fa ? `${fa.name} rank up` : "";
     return [sl.label, val];
   }));
-  const ctx = spellCtx(), ct = ctx.targets.find(t => t.kind === "class"), lv = {};
+  const ctx = spellCtx(), cts = ctx.targets.filter(t => t.kind === "class"), lv = {};
   ctx.granted.filter(x => x.sp).forEach(x => (lv[x.sp.level] = lv[x.sp.level] || new Set()).add(x.sp.name + "*"));
   ctx.targets.forEach(t => picksOf(t.key).map(spellById).filter(Boolean).forEach(x => (lv[x.level] = lv[x.level] || new Set()).add(x.name)));
-  const castRows = ct ? [["Spellcasting ability", abilityName(ct.ability)], ["Spell save DC", String(8 + pb + abilityMod(ct.ability))], ["Spell attack", sign(pb + abilityMod(ct.ability))]] : [];
+  const castRows = cts.length === 1
+    ? [["Spellcasting ability", abilityName(cts[0].ability)], ["Spell save DC", String(8 + pb + abilityMod(cts[0].ability))], ["Spell attack", sign(pb + abilityMod(cts[0].ability))]]
+    : cts.map(t => [`${t.cname} spellcasting`, `${abilityName(t.ability)} · save DC ${8 + pb + abilityMod(t.ability)} · attack ${sign(pb + abilityMod(t.ability))}`]);
+  const SL = spellSlots();
+  if (SL.slots.length) castRows.push(["Spell slots", SL.slots.map((n, i) => `${levelName(i + 1)}: ${n}`).join(", ")]);
+  if (SL.pact) castRows.push(["Pact Magic slots", `${SL.pact.n} × ${levelName(SL.pact.level)} level`]);
   sec("spells", "Spells", "spells", [...castRows, ...Object.keys(lv).sort((a, b2) => a - b2).map(l => [+l ? `${levelName(+l)} level` : "Cantrips", [...lv[l]].sort().join(", ")]),
     Object.keys(lv).some(l => [...lv[l]].some(x => x.endsWith("*"))) ? ["", "* granted"] : null].filter(Boolean).map(r => r[0] === "" ? ["Note", r[1]] : r));
   sec("equipment", "Equipment", "equipment", equipmentGroups().map(gr => [gr.source, gr.items.join("; ")]));
@@ -792,7 +879,7 @@ function buildSheet() {
   const pts = personaTables();
   sec("persona", "Personality", "background", PERSONA.map(([k, label]) => { const t = pts.find(x => x.key === k);
     return [label, t ? tableValue(t, S.bg.persona) : String((S.bg.persona[k] || {}).text || "").trim()]; }));
-  const sub = [L ? `Level ${S.level ?? "?"}` : "", m ? m.subName || m.name : "", c ? c.name + (sc ? ` (${sc.name})` : "") : "", al ? al.name : ""].filter(Boolean).join(" · ");
+  const sub = [L ? `Level ${S.level ?? "?"}` : "", m ? m.subName || m.name : "", classesText(), al ? al.name : ""].filter(Boolean).join(" · ");
   return { title: name, subtitle: sub, player: S.player.trim(), sections };
 }
 function sheetText(sh) {
@@ -829,13 +916,37 @@ const blankKey = s => JSON.stringify({ ...s, step: 0, stepId: "", level: null, s
 const isBlank = () => blankKey(S) === blankKey(fresh());
 function applyImport(st) {
   S = st; pendingImport = null; pendingReset = false; clampState(); spellIndex = spellNameIndex = null;
-  reviewMsg = "Character loaded."; topMsg = "";
+  reviewMsg = "Character loaded."; topMsg = ""; levelNote = levelUndo = null;
   go(stepIdx("review"));
 }
 function startOver() {
   S = fresh(); pendingImport = null; pendingReset = false; clampState(); spellIndex = spellNameIndex = null;
-  reviewMsg = ""; topMsg = "";
+  reviewMsg = ""; topMsg = ""; levelNote = levelUndo = null;
   go(0);
+}
+
+/* ---------- level up (Review step) ----------
+   Adds one character level to an existing class, or a first level in a new one. Earlier choices are kept;
+   the steps that now need something show up under "Still to finish". One undo is kept until the next level up or load. */
+let levelNote = null, levelUndo = null, subView = "";
+function levelUp(uid, newId) {
+  if (S.level == null || S.level >= MAX_LEVEL || !cls()) return;
+  levelUndo = JSON.stringify(S);
+  let target = uid;
+  if (newId) { const m = freshMulti(newUid()); m.id = newId; S.multi.push(m); target = m.uid; }
+  else if (uid) { const m = multi().find(x => x.uid === uid); if (!m) return; m.level = (m.level || 1) + 1; }
+  S.level += 1;
+  const e = entryByUid(target), L = e.level;
+  levelNote = { level: S.level, label: `${e.c.name} ${L}`, newProfs: !!newId && classProfChoices(e).length > 0,
+    gained: [...upTo(e.c.features, L), ...(e.sc ? upTo(e.sc.features, L) : [])].filter(f => (f.level || 1) === L).map(f => f.name),
+    subclassNow: !e.sc && (e.c.subclasses || []).length && e.c.subclassLevel === L ? e.c.subclassLabel || "subclass" : "" };
+  reviewMsg = "";
+  go(stepIdx("review"));
+}
+function undoLevelUp() {
+  if (!levelUndo) return;
+  S = normalizeState(JSON.parse(levelUndo)); clampState(); levelUndo = levelNote = null; reviewMsg = "Level up undone.";
+  go(stepIdx("review"));
 }
 function exportData() {
   return JSON.stringify({ app: "erie-character-creator", format: 1, exported: new Date().toISOString(), setting: D.settings.title || "", character: S }, null, 2);
@@ -910,24 +1021,96 @@ function makePdf(sh) {
   return bytes;
 }
 
+/* ---------- multiclassing (on the Class step) ---------- */
+function mcSummary(c) {
+  const mc = c.multiclass || {}, req = mc.requires || {}, ks = Object.keys(req);
+  const need = ks.length ? `Needs ${ks.map(k => `${abilityName(k)} ${req[k]}`).join(mc.requiresAny ? " or " : " and ")}.` : "";
+  const P = mc.proficiencies || {}, got = Object.keys(P).filter(k => arr(P[k]).length).map(k => `${profLabel(k).toLowerCase()}: ${P[k].join(", ")}`);
+  const ch = arr(mc.proficiencyChoices).map(pc => `${pc.count || 1} ${pc.label.toLowerCase()} of your choice`);
+  return `${need} As an extra class it gives ${[...got, ...ch].join("; ") || "no new proficiencies"}.`.trim();
+}
+function multiclassHTML() {
+  const f = firstEntry(); if (!f.c || S.level == null) return "";
+  const ms = multi(), room = f.level - 1;
+  if (!ms.length && lvl() < 2) return `<section class="mc"><h3>Multiclassing${tag("optional")}</h3><p class="hint">From level 2 you can split your levels between more than one class.</p></section>`;
+  const used = new Set([S.cls.id, ...ms.map(m => m.id)]);
+  let h = `<section class="mc" id="multiclass"><h3>Multiclassing${tag("optional")}</h3>
+    <p class="hint">Split your ${lvl()} levels between classes. ${esc(f.c.name)} keeps the rest${ms.length ? `: level ${f.level}` : ""}. Your first class sets your saving throws, your hit points at level 1 and your starting equipment.</p>`;
+  const leave = ms.length ? mcReqProblem(f.c) : "";
+  if (leave) h += `<p class="hint warn-t">To multiclass out of ${esc(f.c.name)} you normally need ${esc(leave)}. Check with your DM.</p>`;
+  ms.forEach(m => {
+    const e = entryByUid(m.uid);
+    h += `<div class="mc-entry"><div class="mc-row">
+      <label class="field sel"><span>Class</span><select data-change="mc-class" data-uid="${esc(m.uid)}" aria-label="Extra class"><option value="">Choose a class</option>${D.classes.classes.map(x => {
+        const why = x.id !== m.id ? mcReqProblem(x) : "";
+        return `<option value="${esc(x.id)}"${x.id === m.id ? " selected" : ""}${used.has(x.id) && x.id !== m.id ? " disabled" : ""}>${esc(x.name)}${why ? ` (needs ${esc(why)})` : ""}</option>`; }).join("")}</select></label>
+      <div class="mc-lv"><span>Level</span><span class="pb-ctl">
+        <button type="button" class="pb-btn" data-act="mc-level" data-k="${esc(m.uid)}" data-v="-1" aria-label="Lower ${esc(e.c ? e.c.name : "class")} level"${m.level <= 1 ? " disabled" : ""}>−</button>
+        <output class="pb-val">${m.level}</output>
+        <button type="button" class="pb-btn" data-act="mc-level" data-k="${esc(m.uid)}" data-v="1" aria-label="Raise ${esc(e.c ? e.c.name : "class")} level"${room < 1 ? " disabled" : ""}>+</button></span></div>
+      <button type="button" class="btn ghost sm" data-act="mc-remove" data-k="${esc(m.uid)}">Remove</button></div>`;
+    if (e.c) {
+      const why = mcReqProblem(e.c);
+      if (why) h += `<p class="hint warn-t">Multiclassing into ${esc(e.c.name)} normally needs ${esc(why)}. Check with your DM.</p>`;
+      const P = classFixedProfs(e), got = Object.keys(P).filter(k => arr(P[k]).length).map(k => `${profLabel(k).toLowerCase()}: ${P[k].join(", ")}`);
+      h += `<p class="hint">${got.length ? `Gives ${esc(got.join("; "))}.` : "No new armor, weapon or tool proficiencies."} Its subclass, features and spells are on the next steps.</p>`;
+      classProfChoices(e).forEach(pc => {
+        const n = pc.count || 1, cur = arr(m.prof[pc.id]);
+        const taken = lc([...otherGranted(), ...classEntries().filter(x => x.uid !== e.uid).flatMap(entryGranted), ...allProfs(P),
+          ...classProfChoices(e).filter(x => x.id !== pc.id).flatMap(x => arr(m.prof[x.id]))]);
+        h += `<p class="sub-h">${esc(e.c.name)}: ${esc(pc.label.toLowerCase())}</p><p class="hint">Choose ${n} · ${cur.length} of ${n} chosen</p>
+          <div class="chips">${resolveList(pc.from).map(o => `<button type="button" class="chip" data-act="mprof" data-scope="${esc(m.uid)}" data-k="${esc(pc.id)}" data-v="${esc(o)}" data-max="${n}" aria-pressed="${cur.includes(o)}"${taken.has(o.toLowerCase()) && !cur.includes(o) ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div>`;
+      });
+    }
+    h += `</div>`;
+  });
+  h += `<div class="row"><button type="button" class="btn ghost" data-act="mc-add"${room < 1 ? " disabled" : ""}>Add another class</button>${room < 1
+    ? `<span class="hint">All ${lvl()} levels are in use. Lower another class, or raise your level on the Welcome step.</span>` : ""}</div>`;
+  return h + "</section>";
+}
+
+/* the Level up panel on the Review step, with a note about the last level gained */
+function levelUpHTML() {
+  const es = classEntries(); if (!es.length || S.level == null) return "";
+  let h = "";
+  if (levelNote) {
+    const n = levelNote;
+    h += `<div class="note lvl-note" role="status"><p><b>Now level ${n.level}: ${esc(n.label)}.</b>${n.gained.length ? ` New: ${esc(n.gained.join(", "))}.` : ""}</p>
+      <p>${n.newProfs ? "Choose its proficiencies on the Class step. " : ""}${n.subclassNow ? `It's time to choose your ${esc(n.subclassNow.toLowerCase())}. ` : ""}Hit points and other numbers below are already updated. Finish anything under “Still to finish”, then save your character again.</p>
+      ${levelUndo ? `<p><button type="button" class="btn ghost sm" data-act="levelup-undo">Undo this level up</button></p>` : ""}</div>`;
+  }
+  if (S.level >= MAX_LEVEL) return h + `<section class="export levelup"><h3>Level up</h3><p class="hint">Level ${MAX_LEVEL} is the highest level.</p></section>`;
+  const used = new Set(es.map(e => e.c.id)), newOpts = D.classes.classes.filter(c => !used.has(c.id));
+  h += `<section class="export levelup"><h3>Level up</h3>
+    <p class="hint">Take ${esc(S.name.trim() || "your character")} from level ${S.level} to ${S.level + 1}. Choose which class gains the level. Your earlier choices stay as they are.</p>
+    <div class="row">${es.map(e => `<button type="button" class="btn" data-act="levelup" data-k="${esc(e.uid)}">${esc(e.c.name)} ${e.level} → ${e.level + 1}</button>`).join("")}</div>
+    ${newOpts.length ? `<div class="row lu-new"><label class="field sel"><span>Or take a first level in a new class</span><select id="lu-new">
+      <option value="">Choose a class</option>${newOpts.map(c => { const why = mcReqProblem(c); return `<option value="${esc(c.id)}">${esc(c.name)}${why ? ` (needs ${esc(why)})` : ""}</option>`; }).join("")}</select></label>
+      <button type="button" class="btn ghost" data-act="levelup-new">Multiclass</button></div>` : ""}
+    ${mcReqProblem(es[0].c) ? `<p class="hint">Multiclassing out of ${esc(es[0].c.name)} normally needs ${esc(mcReqProblem(es[0].c))}. Check with your DM.</p>` : ""}</section>`;
+  return h;
+}
+
 /* ---------- step views ---------- */
 const VIEWS = {
   /* ===== Welcome ===== */
   welcome: {
     body() {
-      const L = D.settings.startingLevel || {};
+      const L = D.settings.startingLevel || {}, minL = 1 + multi().length;
+      const opts = levelOptions().includes(S.level) || S.level == null ? levelOptions() : [...levelOptions(), S.level].sort((a, b) => a - b);
       return `<p class="intro">${esc(D.settings.welcome || "")}</p>
         ${field("name", "Character name")}${field("player", "Player name")}
-        <h3>Starting level</h3>${L.note ? `<p class="hint">${esc(L.note)}</p>` : ""}
-        <div class="levels" role="group" aria-label="Starting level">${levelOptions().map(n =>
-          `<button type="button" data-act="level" data-v="${n}" aria-pressed="${S.level === n}">${n}</button>`).join("")}</div>
+        <h3>Character level</h3>${L.note ? `<p class="hint">${esc(L.note)}</p>` : ""}
+        ${multi().length ? `<p class="hint">Your level is shared between your ${multi().length + 1} classes, so it can't go below ${minL}. Change the split on the Class step.</p>` : ""}
+        <div class="levels" role="group" aria-label="Character level">${opts.map(n =>
+          `<button type="button" data-act="level" data-v="${n}" aria-pressed="${S.level === n}"${n < minL ? " disabled" : ""}>${n}</button>`).join("")}</div>
         ${WARN.length ? `<details class="warn"><summary>Data file warnings (${WARN.length})</summary><ul>${WARN.map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}`;
     },
     issues() {
       const o = [];
       if (!S.name.trim()) o.push("Character name");
       if (!S.player.trim()) o.push("Player name");
-      if (S.level == null) o.push("Starting level");
+      if (S.level == null) o.push("Character level");
       return o;
     }
   },
@@ -1014,7 +1197,7 @@ const VIEWS = {
         optCard("class", c, [c.hitDie ? `d${c.hitDie}` : "", (c.abilityProficiencies || []).join(" · ")].filter(Boolean).join(" · "), S.cls.id === c.id)).join("")}</div>`;
       const c = cls(); if (!c) return h;
       const granted = lc(otherGranted());
-      h += `<section class="choices" id="choices"><h3>${esc(c.name)}</h3>${detailsBtn(c.name)}`;
+      h += `<section class="choices" id="choices"><h3>${esc(c.name)}${isMulti() ? tag(`first class · level ${firstEntry().level}`) : ""}</h3>${detailsBtn(c.name)}`;
       const pcs = c.proficiencyChoices || [];
       pcs.forEach(pc => {
         const n = pc.count || 1, cur = arr(S.cls.prof[pc.id]), opts = resolveList(pc.from);
@@ -1043,12 +1226,18 @@ const VIEWS = {
           if (E.text) h += `<p class="hint">${esc(E.text)}</p>`;
         }
       }
-      return h + "</section>";
+      return h + "</section>" + multiclassHTML();
     },
     issues() {
       const c = cls(); if (!c) return ["Pick a class"];
       const o = [];
       (c.proficiencyChoices || []).forEach(pc => { const n = (pc.count || 1) - arr(S.cls.prof[pc.id]).length; if (n > 0) o.push(`${pc.label}: choose ${n} more`); });
+      multi().forEach(m => {
+        const e = entryByUid(m.uid);
+        if (!e.c) { o.push("Multiclass: choose a class"); return; }
+        if (e.c.id === c.id || multi().some(x => x !== m && x.id === m.id)) o.push(`You have ${e.c.name} twice. Raise its level instead`);
+        classProfChoices(e).forEach(pc => { const n = (pc.count || 1) - arr(m.prof[pc.id]).length; if (n > 0) o.push(`${e.c.name} ${pc.label.toLowerCase()}: choose ${n} more`); });
+      });
       const E = c.startingEquipment || {};
       if (!S.cls.gold) (E.choices || []).forEach(ch => {
         const pick = S.cls.equip[ch.id] || {}, chosen = ch.options[pick.opt];
@@ -1074,7 +1263,8 @@ const VIEWS = {
           <div${c.hitDie ? "" : ' class="wide"'}><dt>Ability score proficiencies</dt><dd>${esc((c.abilityProficiencies || []).map(abilityName).join(", ") || "None")}</dd></div>
           ${profRows}${choiceRows}
         </dl>
-        ${featureList(c.features, "Class features")}
+        ${featureList(c.features, "Class features", c.id === S.cls.id ? firstEntry().level : lvl())}
+        ${c.multiclass ? `<h3>Multiclassing</h3><p class="hint">${esc(mcSummary(c))}</p>` : ""}
         ${equip.length || E.goldAlternative ? `<h3>Starting equipment</h3><ul class="plist">${equip.map(x => `<li>${x}</li>`).join("")}</ul>
           ${E.goldAlternative ? `<p class="hint">Or take ${esc(E.goldAlternative)} instead.</p>` : ""}${E.text ? `<p class="hint">${esc(E.text)}</p>` : ""}` : ""}
         ${(c.subclasses || []).length ? `<h3>${esc(c.subclassLabel || "Subclasses")}${c.subclassLevel ? tag("level " + c.subclassLevel) : ""}</h3><p class="hint">${c.subclasses.length} options. You'll choose one on the next step.</p>` : ""}` };
@@ -1084,28 +1274,34 @@ const VIEWS = {
   /* ===== Subclass ===== */
   subclass: {
     body() {
-      const c = cls();
-      if (!c) return `<div class="empty"><p>Pick a class first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "class")}">Go to Class</button></p></div>`;
-      if (!(c.subclasses || []).length) return `<p class="intro">${esc(c.name)}s don't have subclasses. Nothing to choose here.</p>`;
-      const intro = subclassLater(c)
-        ? `${esc(c.name)}s choose a subclass at level ${c.subclassLevel}. You can pick one now or leave it for later.`
-        : `Choose your ${esc(c.name)} ${esc((c.subclassLabel || "subclass").toLowerCase())}. Selecting one shows its details.`;
-      return `<p class="intro">${intro}</p>${subclassNeeded(c) ? "" : `<p class="hint">${tag("optional")}</p>`}
-        ${isDomainClass() && god() ? `<p class="hint gap">${esc(god().name)} offers: ${esc(god().domains.map(domainName).join(", "))}. ${esc(D.faith.domainNote || "")} To see others, change your god on the Faith step.</p>` : ""}
-        <div class="cards">${c.subclasses.map(x => {
-          const off = isDomainClass() && god() && !(god().domains || []).includes(x.id) && S.cls.sub !== x.id;
-          return optCard("subclass", x, [x.source, x.blurb].filter(Boolean).join(" · "), S.cls.sub === x.id, off ? " disabled" : ""); }).join("")}</div>
-        ${subclass() ? `<section class="choices" id="choices"><h3>${esc(c.name)} · ${esc(subclass().name)}</h3>${detailsBtn(subclass().name)}</section>` : ""}`;
+      const es = classEntries(), many = es.length > 1;
+      if (!es.length) return `<div class="empty"><p>Pick a class first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "class")}">Go to Class</button></p></div>`;
+      return es.map(e => {
+        const c = e.c, head = many ? `<h3 class="mc-h">${esc(c.name)}${tag("level " + e.level)}</h3>` : "";
+        if (!(c.subclasses || []).length) return head + `<p class="intro">${esc(c.name)}s don't have subclasses. Nothing to choose here.</p>`;
+        const intro = subclassLater(e)
+          ? `${esc(c.name)}s choose a subclass at level ${c.subclassLevel}. You can pick one now or leave it for later.`
+          : `Choose your ${esc(c.name)} ${esc((c.subclassLabel || "subclass").toLowerCase())}. Selecting one shows its details.`;
+        const d = domainEntry(), dom = !!d && d.uid === e.uid;
+        return `${head}<p class="intro">${intro}</p>${subclassNeeded(e) ? "" : `<p class="hint">${tag("optional")}</p>`}
+          ${dom && god() ? `<p class="hint gap">${esc(god().name)} offers: ${esc(god().domains.map(domainName).join(", "))}. ${esc(D.faith.domainNote || "")} To see others, change your god on the Faith step.</p>` : ""}
+          <div class="cards">${c.subclasses.map(x => {
+            const off = dom && god() && !(god().domains || []).includes(x.id) && e.st.sub !== x.id;
+            return optCard("subclass", x, [x.source, x.blurb].filter(Boolean).join(" · "), e.st.sub === x.id, ` data-k="${esc(e.uid)}"${off ? " disabled" : ""}`); }).join("")}</div>
+          ${e.sc ? `<section class="choices"${e.uid === subView || (!many && !e.uid) ? ' id="choices"' : ""}><h3>${esc(c.name)} · ${esc(e.sc.name)}</h3><button type="button" class="btn ghost details-btn" data-act="sub-details" data-k="${esc(e.uid)}">View ${esc(e.sc.name)} details</button></section>` : ""}`;
+      }).join("");
     },
     issues() {
-      const c = cls(); if (!c) return ["Pick a class first"];
-      const o = subclassNeeded(c) && !subclass() ? ["Pick a subclass"] : [];
-      if (subclass() && god() && domainProblem()) o.push(domainProblem());
+      const es = classEntries(); if (!es.length) return ["Pick a class first"];
+      const o = [];
+      es.forEach(e => { if (subclassNeeded(e) && !e.sc) o.push(es.length > 1 ? `${e.c.name}: pick your ${(e.c.subclassLabel || "subclass").toLowerCase()}` : "Pick a subclass"); });
+      const d = domainEntry(); if (d && d.sc && god() && domainProblem()) o.push(domainProblem());
       return o;
     },
     preview() {
-      const c = cls(); if (!c || !(c.subclasses || []).length) return null;
-      const sc = subclass();
+      const es = classEntries().filter(e => (e.c.subclasses || []).length); if (!es.length) return null;
+      /* the class whose subclass was picked or viewed last, else the first one with a subclass */
+      const e = es.find(x => x.uid === subView) || es.find(x => x.sc) || es[0], c = e.c, sc = e.sc;
       if (!sc) return empty("Subclass");
       const others = c.subclasses.filter(x => x.id !== sc.id);
       return { label: "Subclass details", html: `
@@ -1113,7 +1309,7 @@ const VIEWS = {
         ${sc.source ? `<p class="hint">${esc((D.classes.sources || {})[sc.source] || sc.source)}</p>` : ""}
         ${sc.blurb ? `<p class="blurb">${esc(sc.blurb)}</p>` : ""}
         ${figs(sc.images, sc.name)}
-        ${featureList(sc.features, (c.subclassLabel || "Subclass") + " features")}
+        ${featureList(sc.features, (c.subclassLabel || "Subclass") + " features", e.level)}
         ${c.blurb ? `<h3>About the ${esc(c.name)}</h3><p class="blurb sub">${esc(c.blurb)}</p>` : ""}
         ${others.length ? `<h3>Other options</h3><div class="sublist">${others.map(x => `<p><b>${esc(x.name)}</b>${x.blurb ? ` ${esc(x.blurb)}` : ""}</p>`).join("")}</div>` : ""}` };
     }
@@ -1122,46 +1318,49 @@ const VIEWS = {
   /* ===== Class features ===== */
   features: {
     body() {
-      const c = cls();
-      if (!c) return `<div class="empty"><p>Pick a class first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "class")}">Go to Class</button></p></div>`;
-      const sc = subclass(), xs = classChoices();
-      let h = `<p class="intro">Choices your ${esc(c.name)}${sc ? ` (${esc(sc.name)})` : ""} makes at level ${lvl()}.</p>`;
-      if (!xs.length) return h + `<p class="hint">Nothing to choose here at level ${lvl()}.</p>`;
-      h += xs.map(x => {
-        const head = `<h3>${esc(x.label)}${x.src !== c.name ? tag(x.src) : ""}${x.optional ? tag("optional") : ""}</h3>`;
-        if (x.type === "text") return head + (x.hint ? `<p class="hint">${esc(x.hint)}</p>` : "") +
-          `<input type="text" data-k="cls.feat.${esc(x.key)}" value="${esc(S.cls.feat[x.key] || "")}" aria-label="${esc(x.label)}" autocomplete="off">`;
-        const n = countAt(x), cur = arr(S.cls.feat[x.key]);
-        const others = arr(x.notSameAs).flatMap(key => arr(S.cls.feat[key]));
-        const list = x.type === "expertise" ? expertiseOptions(x).map(name => ({ name })) : (x.options || []).map(o => (typeof o === "string" ? { name: o } : o));
-        const hint = `${x.hint ? esc(x.hint) + " " : ""}Choose ${n} · ${cur.length} of ${n} chosen`;
-        if (!list.length) return head + `<p class="hint">${esc(x.hint || "")} No options yet — pick skills on the Class step first.</p>`;
-        return head + `<p class="hint">${hint}</p><div class="chips">${list.map(o => {
-          const why = optionBlocked(o), on = cur.includes(o.name), dup = !on && others.includes(o.name);
-          return `<button type="button" class="chip" data-act="feat" data-k="${esc(x.key)}" data-v="${esc(o.name)}" data-max="${n}" aria-pressed="${on}"${(why || dup) && !on ? " disabled" : ""}${o.note ? ` title="${esc(o.note)}"` : ""}>${esc(o.name)}${why ? ` <small class="why">${esc(why)}</small>` : ""}</button>`;
-        }).join("")}</div>${list.some(o => o.note) && x.type !== "expertise" ? `<p class="hint gap">Some options have other requirements; hover or long-press to see them.</p>` : ""}`;
+      const es = classEntries(), many = es.length > 1;
+      if (!es.length) return `<div class="empty"><p>Pick a class first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "class")}">Go to Class</button></p></div>`;
+      return es.map(e => {
+        const c = e.c, sc = e.sc, xs = classChoices(e), F = featOf(e), path = e.first ? "cls.feat" : `multi.${multi().indexOf(e.st)}.feat`;
+        let h = `${many ? `<h3 class="mc-h">${esc(c.name)}${tag("level " + e.level)}</h3>` : ""}<p class="intro">Choices your ${esc(c.name)}${sc ? ` (${esc(sc.name)})` : ""} makes at level ${e.level}.</p>`;
+        if (!xs.length) return h + `<p class="hint">Nothing to choose here at level ${e.level}.</p>`;
+        return h + xs.map(x => {
+          const head = `<h3>${esc(x.label)}${x.src !== c.name ? tag(x.src) : ""}${x.optional ? tag("optional") : ""}</h3>`;
+          if (x.type === "text") return head + (x.hint ? `<p class="hint">${esc(x.hint)}</p>` : "") +
+            `<input type="text" data-k="${path}.${esc(x.key)}" value="${esc(F[x.key] || "")}" aria-label="${esc(x.label)}" autocomplete="off">`;
+          const n = countAt(x, e.level), cur = arr(F[x.key]);
+          const others = arr(x.notSameAs).flatMap(key => arr(F[key]));
+          const list = x.type === "expertise" ? expertiseOptions(x).map(name => ({ name })) : (x.options || []).map(o => (typeof o === "string" ? { name: o } : o));
+          const hint = `${x.hint ? esc(x.hint) + " " : ""}Choose ${n} · ${cur.length} of ${n} chosen`;
+          if (!list.length) return head + `<p class="hint">${esc(x.hint || "")} No options yet — pick skills on the Class step first.</p>`;
+          return head + `<p class="hint">${hint}</p><div class="chips">${list.map(o => {
+            const why = optionBlocked(o, e), on = cur.includes(o.name), dup = !on && others.includes(o.name);
+            return `<button type="button" class="chip" data-act="feat" data-scope="${esc(e.uid)}" data-k="${esc(x.key)}" data-v="${esc(o.name)}" data-max="${n}" aria-pressed="${on}"${(why || dup) && !on ? " disabled" : ""}${o.note ? ` title="${esc(o.note)}"` : ""}>${esc(o.name)}${why ? ` <small class="why">${esc(why)}</small>` : ""}</button>`;
+          }).join("")}</div>${list.some(o => o.note) && x.type !== "expertise" ? `<p class="hint gap">Some options have other requirements; hover or long-press to see them.</p>` : ""}`;
+        }).join("");
       }).join("");
-      return h;
     },
     issues() {
-      const c = cls(); if (!c) return ["Pick a class first"];
+      const es = classEntries(); if (!es.length) return ["Pick a class first"];
       const o = [];
-      classChoices().forEach(x => {
+      es.forEach(e => classChoices(e).forEach(x => {
         if (x.optional) return;
-        if (x.type === "text") { if (!String(S.cls.feat[x.key] || "").trim()) o.push(x.label); return; }
-        const n = countAt(x) - arr(S.cls.feat[x.key]).length; if (n > 0) o.push(`${x.label}: choose ${n} more`);
-      });
+        const F = featOf(e), label = es.length > 1 ? `${e.c.name}: ${x.label}` : x.label;
+        if (x.type === "text") { if (!String(F[x.key] || "").trim()) o.push(label); return; }
+        const n = countAt(x, e.level) - arr(F[x.key]).length; if (n > 0) o.push(`${label}: choose ${n} more`);
+      }));
       return o;
     },
     preview() {
-      const c = cls(); if (!c) return null;
-      const sc = subclass(), xs = classChoices();
-      return { label: "Your features", html: `
-        <h2>${esc(c.name)}${sc ? ` <span class="pv-sub">· ${esc(sc.name)}</span>` : ""}</h2>
-        <p class="hint">Level ${lvl()}</p>
-        ${xs.length ? `<dl class="stats">${xs.map(x => `<div class="wide"><dt>${esc(x.label)}</dt><dd>${esc(x.type === "text" ? S.cls.feat[x.key] || "—" : arr(S.cls.feat[x.key]).join(", ") || "—")}</dd></div>`).join("")}</dl>` : ""}
-        ${featureList(c.features, "Class features")}
-        ${sc ? featureList(sc.features, (c.subclassLabel || "Subclass") + " features") : ""}` };
+      const es = classEntries(); if (!es.length) return null;
+      return { label: "Your features", html: es.map(e => {
+        const c = e.c, sc = e.sc, xs = classChoices(e), F = featOf(e);
+        return `<h2>${esc(c.name)}${sc ? ` <span class="pv-sub">· ${esc(sc.name)}</span>` : ""}</h2>
+          <p class="hint">Level ${e.level}</p>
+          ${xs.length ? `<dl class="stats">${xs.map(x => `<div class="wide"><dt>${esc(x.label)}</dt><dd>${esc(x.type === "text" ? F[x.key] || "—" : arr(F[x.key]).join(", ") || "—")}</dd></div>`).join("")}</dl>` : ""}
+          ${featureList(c.features, "Class features", e.level)}
+          ${sc ? featureList(sc.features, (c.subclassLabel || "Subclass") + " features", e.level) : ""}`;
+      }).join("") };
     }
   },
 
@@ -1274,7 +1473,7 @@ const VIEWS = {
         const P = b.proficiencies || {};
         const fixed = Object.keys(P).filter(k => (P[k] || []).length).map(k => `${profLabel(k)}: ${P[k].join(", ")}`);
         if (fixed.length) h += `<p class="hint gap">${esc(fixed.join(" · "))}</p>`;
-        const c = cls(), mine = c ? [...allProfs(c.proficiencies), ...Object.values(S.cls.prof).flat()] : [];
+        const mine = classGranted();
         bgChoices().forEach(pc => {
           const n = pc.count || 1, cur = arr(S.bg.prof[pc.key]);
           const taken = lc([...allProfs(P), ...raceGranted(), ...originGranted(), ...mine, ...bgChoices().filter(x => x.key !== pc.key).flatMap(x => arr(S.bg.prof[x.key]))]);
@@ -1437,11 +1636,12 @@ const VIEWS = {
   /* ===== Patron (warlocks only) ===== */
   patron: {
     body() {
-      const P = D.patrons, c = cls();
-      if (!isPatronClass()) return `<div class="empty"><p>${esc(P.notWarlockText || "")}</p></div>`;
-      if (!S.cls.sub) return `<p class="intro">${esc(P.intro || "")}</p><div class="empty"><p>Pick your ${esc((c.subclassLabel || "subclass").toLowerCase())} first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "subclass")}">Go to Subclass</button></p></div>`;
+      const P = D.patrons, e = patronEntry();
+      if (!e) return `<div class="empty"><p>${esc(P.notWarlockText || "")}</p></div>`;
+      const c = e.c;
+      if (!e.sc) return `<p class="intro">${esc(P.intro || "")}</p><div class="empty"><p>Pick your ${esc((c.subclassLabel || "subclass").toLowerCase())} first.</p><p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "subclass")}">Go to Subclass</button></p></div>`;
       const list = patronsFor(), R = patronRule(), weapon = R.kind === "weapon", al = alignment();
-      let h = `<p class="intro">${esc(P.intro || "")}</p><p class="hint">${esc(subclass().name)}</p>`;
+      let h = `<p class="intro">${esc(P.intro || "")}</p><p class="hint">${esc(e.sc.name)}</p>`;
       if (!list.length) return h + `<div class="empty"><p>${esc(P.noPatronsText || "")}</p></div>`;
       if (R.alignmentMustShareAxis) h += `<p class="hint gap">${esc(R.alignmentText || "")}${al ? ` Yours is ${esc(al.name)}.` : ""}</p>`
         + (al ? "" : `<p><button type="button" class="btn ghost" data-act="go" data-v="${STEPS.findIndex(x => x.id === "alignment")}">Pick your alignment first</button></p>`);
@@ -1456,21 +1656,21 @@ const VIEWS = {
       return h + "</section>";
     },
     issues() {
-      if (!isPatronClass()) return [];
-      if (!S.cls.sub) return ["Pick a subclass first"];
+      const e = patronEntry(); if (!e) return [];
+      if (!e.sc) return ["Pick a subclass first"];
       if (!patronsFor().length) return [];
       if (!patron()) return ["Choose a patron"];
       return patronAlignProblem() ? [patronAlignProblem()] : [];
     },
     preview() {
-      if (!isPatronClass() || !S.cls.sub || !patronsFor().length) return null;
+      const e = patronEntry(); if (!e || !e.sc || !patronsFor().length) return null;
       const p = patron(); if (!p) return empty("Patron");
       const R = patronRule(), xa = byId(D.alignments.alignments, p.alignment);
       return { label: "Patron details", html: `
         <h2>${esc(p.name)}</h2>${p.title ? `<p class="axis-q">${esc(p.title)}</p>` : ""}
         ${figs(p.images, p.name, true)}
         ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
-        <dl class="stats"><div class="wide"><dt>Pact</dt><dd>${esc(subclass().name)}</dd></div>
+        <dl class="stats"><div class="wide"><dt>Pact</dt><dd>${esc(e.sc.name)}</dd></div>
           <div class="wide"><dt>Alignment</dt><dd>${esc(xa ? xa.name : p.alignment || "—")}</dd></div>
           ${R.kind !== "weapon" ? `<div class="wide"><dt>${esc(D.patrons.spellsLabel || "Extra spells")}</dt><dd>${esc((p.spells || []).join(", ") || "None")}</dd></div>` : ""}</dl>
         ${R.kind === "weapon" ? statBlock(p.statBlock, p.name) : ""}` };
@@ -1498,6 +1698,7 @@ const VIEWS = {
       let h = `<p class="intro">A summary of every choice. Save your character to a file to keep it or move it to another device, or export a character sheet.</p>`;
       h += todo.length ? `<div class="need"><b>Still to finish</b><div class="chips">${todo.map(x => `<button type="button" class="chip" data-act="go" data-v="${x.i}">${esc(x.st.nav || x.st.title)} <small class="why">${x.n}</small></button>`).join("")}</div></div>`
         : `<p class="done-note">✓ Every step is complete.</p>`;
+      h += levelUpHTML();
       h += `<section class="export"><h3>Save &amp; export</h3>
         <div class="row">
           <button type="button" class="btn" data-act="exp-erie">Save character (.erie)</button>
@@ -1521,11 +1722,12 @@ const VIEWS = {
   /* ===== Spellcasting ===== */
   spells: {
     body() {
-      const P = D.spells, ctx = spellCtx(), own = ownSpellList(), list = spellListFilter(), lv = S.spellUI.level, shown = spellsShown(), q = (S.spellUI.q || "").toLowerCase();
+      const P = D.spells, ctx = spellCtx(), list = spellListFilter(), lv = S.spellUI.level, shown = spellsShown(), q = (S.spellUI.q || "").toLowerCase();
+      const own = new Set(classEntries().map(ownSpellList).filter(Boolean));
       let h = `<p class="intro">${esc(P.intro || "")}</p><div id="spell-top">${spellTopHTML(ctx)}</div>
         <h3>All spells</h3><div class="sfilters"><label class="field sel"><span>Class</span><select data-change="spell-list">
           <option value=""${!list ? " selected" : ""}>All classes</option>
-          ${Object.entries(P.classLists).map(([id, L]) => `<option value="${esc(id)}"${list === id ? " selected" : ""}>${esc(L.name)}${id === own ? " (yours)" : ""}</option>`).join("")}</select></label>
+          ${Object.entries(P.classLists).map(([id, L]) => `<option value="${esc(id)}"${list === id ? " selected" : ""}>${esc(L.name)}${own.has(id) ? " (yours)" : ""}</option>`).join("")}</select></label>
           <input type="search" class="search" data-filter="spell" value="${esc(S.spellUI.q || "")}" placeholder="Search spell names" aria-label="Search spells" autocomplete="off"></div>
         <div class="chips lvls" role="group" aria-label="Spell level"><button type="button" class="chip" data-act="spell-level" data-v="" aria-pressed="${lv === ""}">All</button>${P.levels.map((n, i) =>
           `<button type="button" class="chip${ctx.cur && ctx.cur.kind === "class" && i > ctx.cur.maxLevel ? " dim" : ""}" data-act="spell-level" data-v="${i}" aria-pressed="${lv === String(i)}">${i ? i : esc(n)}</button>`).join("")}</div>
@@ -1563,7 +1765,7 @@ const VIEWS = {
   faith: {
     body() {
       const F = D.faith, NG = F.noGod || {}, HS = F.holySymbol || {}, g = god(), none = noGod();
-      const cleric = isDomainClass(), sc = cleric ? subclass() : null, needGod = cleric && F.clericNeedsGod !== false;
+      const de = domainEntry(), cleric = !!de, sc = cleric ? de.sc : null, needGod = cleric && F.clericNeedsGod !== false;
       let h = `<p class="intro">${esc(F.intro || "")}</p>`;
       if (cleric) h += `<p class="hint">${esc(F.domainNote || "")}${sc ? ` Gods offering ${esc(domainName(sc.id))} are marked ✓.` : ""}</p>`;
       h += `<input type="search" class="search" data-filter="god" placeholder="Search ${F.gods.length} gods" aria-label="Search gods" autocomplete="off">`;
@@ -1577,7 +1779,7 @@ const VIEWS = {
           return optCard("god", { ...x, name: (fits ? "✓ " : "") + x.name }, meta, S.faith.god === x.id, ` data-filter-item="god" data-name="${esc([x.name, ...(x.titles || [])].join(" ").toLowerCase())}"`);
         }).join("")}</div></div>`;
       });
-      if (NG.enabled !== false) h += `<div class="fgroup" data-filter-group="god"><h3>Or</h3><div class="cards">${optCard("god", { id: NO_GOD, name: NG.name || "No patron god" }, needGod ? `Not for ${cls().name}s` : "Don't worship any one god", none, ` data-filter-item="god" data-name="none no god"${needGod && !none ? " disabled" : ""}`)}</div></div>`;
+      if (NG.enabled !== false) h += `<div class="fgroup" data-filter-group="god"><h3>Or</h3><div class="cards">${optCard("god", { id: NO_GOD, name: NG.name || "No patron god" }, needGod ? `Not for ${de.c.name}s` : "Don't worship any one god", none, ` data-filter-item="god" data-name="none no god"${needGod && !none ? " disabled" : ""}`)}</div></div>`;
       if (!g && !none) return h;
       h += `<section class="choices" id="choices"><h3>${esc(g ? g.name : NG.name || "No patron god")}</h3>${g ? detailsBtn(g.name) : ""}`;
       if (domainProblem()) h += `<p class="hint warn-t">${esc(domainProblem())}.</p>`;
@@ -1604,7 +1806,7 @@ const VIEWS = {
       const F = D.faith, g = god();
       if (noGod()) return { label: "Faith details", html: `<h2>${esc(F.noGod.name || "No patron god")}</h2><p class="blurb">${esc(F.noGod.blurb || "")}</p>` };
       if (!g) return empty("God");
-      const al = byId(D.alignments.alignments, g.alignment), pa = byId(F.pantheons || [], g.pantheon), mine = isDomainClass() ? S.cls.sub : "";
+      const al = byId(D.alignments.alignments, g.alignment), pa = byId(F.pantheons || [], g.pantheon), mine = isDomainClass() ? domainEntry().st.sub : "";
       return { label: "God details", html: `
         <h2>${esc(g.name)}</h2>${(g.titles || []).length ? `<p class="axis-q">${esc(g.titles.join(" · "))}</p>` : ""}
         ${figs(g.images, g.name, true)}
@@ -1707,9 +1909,8 @@ function renderNav() {
   if (cur && matchMedia("(max-width:860px)").matches) cur.scrollIntoView({ block: "nearest", inline: "center" });
 }
 function renderHeader() {
-  const m = mergedRace(), c = cls();
-  const sc = subclass();
-  const bits = [S.level != null ? `Level ${S.level}` : "", m ? m.subName || m.name : "", c ? c.name + (sc ? ` (${sc.name})` : "") : "", alignment() ? `· ${alignment().abbr}` : ""].filter(Boolean).join(" ");
+  const m = mergedRace();
+  const bits = [S.level != null ? `Level ${S.level}` : "", m ? m.subName || m.name : "", classesText(), alignment() ? `· ${alignment().abbr}` : ""].filter(Boolean).join(" ");
   $("who").innerHTML = S.name ? `<b>${esc(S.name)}</b>${esc(bits)}` : esc(bits);
   $("pos").textContent = `Step ${S.step + 1} of ${STEPS.length}`;
   $("back").disabled = S.step === 0;
@@ -1837,12 +2038,27 @@ document.addEventListener("click", e => {
     }
     case "class": if (S.cls.id !== v) { S.cls = fresh().cls; S.cls.id = v; S.patron = ""; dropSpellPicks(/^(class|class-opt|subclass)/); } break;
     case "subclass": {
-      S.cls.sub = S.cls.sub === v ? "" : v; S.patron = ""; dropSpellPicks(/^subclass/);
-      Object.keys(S.cls.feat || {}).forEach(key => { if (key.startsWith("s-")) delete S.cls.feat[key]; });
+      const e = entryByUid(k); if (!e || !e.c) return;
+      e.st.sub = e.st.sub === v ? "" : v; subView = e.uid;
+      if (e.c.id === (D.patrons.patronClass || "warlock")) S.patron = "";
+      dropSpellPicks(new RegExp("^" + reEsc(e.pre) + "subclass"));
+      Object.keys(featOf(e)).forEach(key => { if (key.startsWith("s-")) delete e.st.feat[key]; });
       break;
     }
-    case "feat": S.cls.feat[k] = toggleIn(S.cls.feat[k], v, +b.dataset.max || 1); break;
+    case "sub-details": subView = k || ""; renderPreview(); openPreview(); return;
+    case "feat": { const e = entryByUid(scope); if (!e) return; featOf(e)[k] = toggleIn(featOf(e)[k], v, +b.dataset.max || 1); break; }
     case "prof": S.cls.prof[k] = toggleIn(S.cls.prof[k], v, +b.dataset.max || 1); break;
+    case "mprof": { const m = multi().find(x => x.uid === scope); if (!m) return; m.prof[k] = toggleIn(m.prof[k], v, +b.dataset.max || 1); break; }
+    case "mc-add": if (firstEntry().level < 2) return; S.multi.push(freshMulti(newUid())); break;
+    case "mc-level": {
+      const m = multi().find(x => x.uid === k); if (!m) return;
+      if (+v > 0 && firstEntry().level < 2) return;
+      m.level = Math.max(1, (m.level || 1) + +v); break;
+    }
+    case "mc-remove": S.multi = multi().filter(x => x.uid !== k); dropEntryData(k); break;
+    case "levelup": levelUp(k || "", ""); return;
+    case "levelup-new": { const id = ($("lu-new") || {}).value; if (!id) { $("lu-new").focus(); return; } levelUp("", id); return; }
+    case "levelup-undo": undoLevelUp(); return;
     case "equip": { const prev = S.cls.equip[k] || {}; S.cls.equip[k] = { opt: +v, spec: prev.opt === +v ? prev.spec || "" : "" }; break; }
     case "gold": S.cls.gold = v === "1"; break;
 
@@ -1891,6 +2107,11 @@ document.addEventListener("change", e => {
     return;
   }
   if (D && t.dataset.change === "spell-list") { S.spellUI.list = t.value; render(); }
+  if (D && t.dataset.change === "mc-class") {
+    const m = multi().find(x => x.uid === t.dataset.uid);
+    if (m && m.id !== t.value) { Object.assign(m, { id: t.value, sub: "", prof: {}, feat: {} }); dropEntryData(m.uid); }
+    render();
+  }
 });
 
 document.addEventListener("input", e => {
@@ -1965,6 +2186,12 @@ function validate() {
       if (ch.type === "pick" && !(ch.options || []).length) w.push(`${x.name}: choice “${ch.label}” has no options`);
       (ch.options || []).forEach(o => { if (o.requires && !allOpts.has(o.requires)) w.push(`${x.name}: “${o.name}” requires “${o.requires}”, which isn't an option anywhere`); });
     }); });
+    const MC = c.multiclass;
+    if (!MC) w.push(`${c.name}: no multiclass rules (it can still be taken, with no prerequisites or proficiencies)`);
+    else {
+      Object.keys(MC.requires || {}).forEach(k => { if (!ab.has(k)) w.push(`${c.name} multiclass: unknown ability “${k}”`); });
+      arr(MC.proficiencyChoices).forEach(pc => { checkList(pc.from, `${c.name} multiclass`); if (resolveList(pc.from).length < (pc.count || 1)) w.push(`${c.name} multiclass: “${pc.label}” has too few options`); });
+    }
     const E = c.startingEquipment || {}; uniq(E.choices, `${c.name} equipment choices`);
     (E.choices || []).forEach(ch => { if (!(ch.options || []).length) w.push(`${c.name}: equipment choice “${ch.label}” has no options`); });
   });
@@ -1981,7 +2208,9 @@ function validate() {
       [...arr(g.spells), ...arr(g.names)].forEach(n => { if (!spellByName(n)) w.push(`${where}: spell “${n}” isn't in spells.json`); });
       arr(g.lists).forEach(l => { if (!(D.spells.classLists || {})[l]) w.push(`${where}: unknown spell list “${l}”`); });
     });
-    Object.entries(SC().classes).forEach(([k, c]) => chkG(c.grants, `spellcasting.json ${k}`));
+    Object.entries(SC().classes).forEach(([k, c]) => { chkG(c.grants, `spellcasting.json ${k}`);
+      if (c.caster && !["full", "half", "halfUp", "third", "pact"].includes(c.caster)) w.push(`spellcasting.json ${k}: unknown caster type “${c.caster}”`);
+      if (!c.caster) w.push(`spellcasting.json ${k}: no caster type, so it adds no spell slots`); });
     Object.entries(SC().subclasses).forEach(([k, c]) => chkG(c.grants, `spellcasting.json ${k}`));
     Object.entries(SC().feats).forEach(([k, g]) => { chkG(g, `spellcasting.json feat ${k}`); if (!featById(k)) w.push(`spellcasting.json: feat “${k}” isn't in feats.json`); });
     D.races.races.forEach(r => { chkG(r.spellGrants, r.name); arr(r.subraces).forEach(x => chkG(x.spellGrants, x.name)); });
@@ -2051,9 +2280,20 @@ function validate() {
 function clampState() {
   const L = D.settings.startingLevel || {};
   if (S.level == null && L.default != null) S.level = L.default;
-  if (S.level != null && !levelOptions().includes(S.level)) S.level = null;
+  /* any level 1–20 is kept: a levelled-up character can be outside the starting-level options */
+  if (S.level != null && !(Number.isInteger(S.level) && S.level >= 1 && S.level <= MAX_LEVEL)) S.level = null;
   if (S.race.id && !race()) S.race = fresh().race;
   if (S.cls.id && !cls()) S.cls = fresh().cls;
+  if (!Array.isArray(S.multi)) S.multi = [];
+  const seenUid = new Set();
+  S.multi.forEach(m => {
+    if (!m.uid || seenUid.has(m.uid)) m.uid = newUid(); seenUid.add(m.uid);
+    if (m.id && !classById(m.id)) Object.assign(m, { id: "", sub: "", prof: {}, feat: {} });
+    const c = classById(m.id); if (m.sub && !(c && byId(c.subclasses, m.sub))) m.sub = "";
+    if (!m.prof || typeof m.prof !== "object") m.prof = {};
+    if (!m.feat || typeof m.feat !== "object") m.feat = {};
+  });
+  clampLevels();
   if (S.origin.nation && !nation()) S.origin = fresh().origin;
   if (S.bg.id && !bg()) S.bg = fresh().bg;
   if (!S.abil || typeof S.abil !== "object") S.abil = {};

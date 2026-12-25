@@ -369,7 +369,24 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "INT": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+     ],
+     "tools": [
+      "Thieves' tools",
+      "Tinker's tools"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "barbarian",
@@ -796,7 +813,22 @@
     }
    ],
    "images": [],
-   "choices": []
+   "choices": [],
+   "multiclass": {
+    "requires": {
+     "STR": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Shields"
+     ],
+     "weapons": [
+      "Simple weapons",
+      "Martial weapons"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "bard",
@@ -1215,7 +1247,31 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "CHA": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor"
+     ]
+    },
+    "proficiencyChoices": [
+     {
+      "id": "skills",
+      "label": "Skill",
+      "count": 1,
+      "from": "list:skills"
+     },
+     {
+      "id": "instruments",
+      "label": "Musical instrument",
+      "count": 1,
+      "from": "list:musicalInstruments"
+     }
+    ]
+   }
   },
   {
    "id": "cleric",
@@ -2030,7 +2086,20 @@
     }
    ],
    "images": [],
-   "choices": []
+   "choices": [],
+   "multiclass": {
+    "requires": {
+     "WIS": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "druid",
@@ -2411,7 +2480,20 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "WIS": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields (non-metal)"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "fighter",
@@ -3028,7 +3110,26 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "STR": 13,
+     "DEX": 13
+    },
+    "requiresAny": true,
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+     ],
+     "weapons": [
+      "Simple weapons",
+      "Martial weapons"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "monk",
@@ -3465,7 +3566,20 @@
     }
    ],
    "images": [],
-   "choices": []
+   "choices": [],
+   "multiclass": {
+    "requires": {
+     "DEX": 13,
+     "WIS": 13
+    },
+    "proficiencies": {
+     "weapons": [
+      "Simple weapons",
+      "Shortswords"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "paladin",
@@ -3938,7 +4052,25 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "STR": 13,
+     "CHA": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+     ],
+     "weapons": [
+      "Simple weapons",
+      "Martial weapons"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "ranger",
@@ -4463,7 +4595,41 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "DEX": 13,
+     "WIS": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+     ],
+     "weapons": [
+      "Simple weapons",
+      "Martial weapons"
+     ]
+    },
+    "proficiencyChoices": [
+     {
+      "id": "skills",
+      "label": "Skill",
+      "count": 1,
+      "from": [
+       "Animal Handling",
+       "Athletics",
+       "Insight",
+       "Investigation",
+       "Nature",
+       "Perception",
+       "Stealth",
+       "Survival"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "rogue",
@@ -4908,7 +5074,40 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "DEX": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor"
+     ],
+     "tools": [
+      "Thieves' tools"
+     ]
+    },
+    "proficiencyChoices": [
+     {
+      "id": "skills",
+      "label": "Skill",
+      "count": 1,
+      "from": [
+       "Acrobatics",
+       "Athletics",
+       "Deception",
+       "Insight",
+       "Intimidation",
+       "Investigation",
+       "Perception",
+       "Performance",
+       "Persuasion",
+       "Sleight of Hand",
+       "Stealth"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "sorcerer",
@@ -5355,7 +5554,14 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "CHA": 13
+    },
+    "proficiencies": {},
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "warlock",
@@ -6014,7 +6220,21 @@
      ]
     }
    ],
-   "images": []
+   "images": [],
+   "multiclass": {
+    "requires": {
+     "CHA": 13
+    },
+    "proficiencies": {
+     "armor": [
+      "Light armor"
+     ],
+     "weapons": [
+      "Simple weapons"
+     ]
+    },
+    "proficiencyChoices": []
+   }
   },
   {
    "id": "wizard",
@@ -6504,7 +6724,14 @@
     }
    ],
    "images": [],
-   "choices": []
+   "choices": [],
+   "multiclass": {
+    "requires": {
+     "INT": 13
+    },
+    "proficiencies": {},
+    "proficiencyChoices": []
+   }
   }
  ]
 }

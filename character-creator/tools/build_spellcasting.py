@@ -43,6 +43,11 @@ classes = {
  "rogue/arcane-trickster": {"ability":"INT","type":"known","list":"wizard","cantrips":steps(3,{3:3,10:4}),"known":TQ,"maxSpellLevel":THIRD,
    "schools":["Enchantment","Illusion"],"anySchoolAt":[3,8,14,20]}
 }
+# How each class adds to spell slots when multiclassed (PHB chapter 6): full level, half (round down),
+# halfUp (artificer, round up), third (round down), or pact (Pact Magic slots, kept separate)
+CASTER = {"artificer":"halfUp","bard":"full","cleric":"full","druid":"full","paladin":"half","ranger":"half","sorcerer":"full",
+          "warlock":"pact","wizard":"full","fighter/eldritch-knight":"third","rogue/arcane-trickster":"third"}
+for k, v in CASTER.items(): classes[k]["caster"] = v
 
 cleric = {
  "arcana":"Detect Magic, Magic Missile | Magic Weapon, Nystul's Magic Aura | Dispel Magic, Magic Circle | Arcane Eye, Leomund's Secret Chest | Planar Binding, Teleportation Circle",
